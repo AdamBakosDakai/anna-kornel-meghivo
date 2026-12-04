@@ -1356,9 +1356,9 @@ const Cast = (() => {
   $$("main h2").forEach(h => [...h.childNodes].forEach(n => { if (n.nodeType !== 3 || !n.textContent.trim()) return; const f = document.createDocumentFragment();
     n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { f.append(" "); return; } const ws = document.createElement("span"); ws.style.whiteSpace = "nowrap"; ws.style.display = "inline-block";
       [...w].forEach(c => { const cs = document.createElement("span"); cs.className = "ch"; cs.style.display = "inline-block"; cs.textContent = c; ws.append(cs); }); f.append(ws); }); n.replaceWith(f); }));
-  let hold = false; const stopEv = (e) => { if (hold && e.cancelable) e.preventDefault(); };
+  let hold = false, holdY = 0; const stopEv = (e) => { if (hold && e.cancelable) e.preventDefault(); };
   addEventListener("wheel", stopEv, { passive: false }); addEventListener("touchmove", stopEv, { passive: false });
-  const setHold = (v) => { if (hold === v) return; hold = v; if (lenis) v ? lenis.stop() : lenis.start(); if (matchMedia("(pointer:coarse)").matches) document.documentElement.classList.toggle("held", v); }, seenH = new Set(), catSpots = ["#rsvp h2"].map(q => $(q)).filter(Boolean);
+  const setHold = (v) => { if (hold === v) return; hold = v; holdY = scrollY; if (lenis) v ? lenis.stop() : lenis.start(); if (matchMedia("(pointer:coarse)").matches) document.documentElement.classList.toggle("held", v); }, seenH = new Set(), catSpots = ["#rsvp h2"].map(q => $(q)).filter(Boolean);
   Object.assign(cat, { next: 7, act: null, poke: false, fall: [], pw: kEl.querySelector(".pw"), ar: kEl.querySelector(".ar"), pp: kEl.querySelector(".pp"), sw: kEl.querySelector(".sw"), mo: [...kEl.querySelectorAll(".mo")], mn: kEl.querySelector(".mn"), lean: 0, leanT: 0 }); kEl.style.pointerEvents = "auto"; kEl.style.cursor = "pointer"; kEl.addEventListener("pointerdown", () => { cat.poke = true; });
   function update(time) {
     if (!document.body.classList.contains("open")) { Sky.draw(REDUCED ? 0 : time / 1000, 0, 0, innerWidth / 2, 1, innerHeight / 2); return; }
@@ -1503,7 +1503,7 @@ const Cast = (() => {
       if (e > 1.06 && !A.hit) { A.hit = true; const el = A.el, r = el.getBoundingClientRect(); if (A.visit) say("Miau!", r.left - 30, r.top - kb.height * 1.2); else { el.dataset.off = 1; const st = getComputedStyle(el).position === "static", bigEl = r.width > 90; if (st) el.style.position = "relative"; el.style.zIndex = 5;
         if (window.FX) FX.burst(r.left + r.width / 2, r.top + r.height * .4, 10);
         cat.fall.push({ el, st, t0: t, oy: r.top - w.top, h: r.height, sx: bigEl ? 14 + Math.random() * 20 : 45 + Math.random() * 45, sr: bigEl ? (Math.random() < .5 ? -1 : 1) * (7 + Math.random() * 12) : 190 + Math.random() * 120 }); } }
-      setHold(e < 1.75 && !A.visit);
+      setHold(e < 2.65 && !A.visit); if (hold && Math.abs(scrollY - holdY) > 1) scrollTo(0, holdY);
       if (e > 2.7) cat.act = null; }
     // a lelökött betű a képernyő alján marad akkor is, ha közben görgetsz, aztán visszaugrik a helyére
     cat.fall = cat.fall.filter(F => { const e = t - F.t0, w = F.el.parentElement.getBoundingClientRect(), d = vh - 6 - (w.top + F.oy + F.h); let x = F.sx, y = d, r = F.sr;
