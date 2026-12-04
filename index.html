@@ -312,7 +312,8 @@ body.open h1 .et{opacity:1}
 .arch-tag b{font-family:var(--serif);font-weight:400}
 .arch .bq{z-index:2}
 .arch-line{border-width:1.5px}
-@media(max-width:860px){.crest{left:-14%;width:42%}.arch-tag{right:-14%;top:-6%}}
+@media(max-width:860px){.crest{left:-14%;width:42%}.arch-tag{right:-20%;top:auto;bottom:7%}}
+@media(max-width:860px) and (max-height:700px){.arch-tag{right:-36%;bottom:2%;padding:.45em .7em}.arch-tag b{font-size:1.05rem}.arch-tag small{font-size:.45rem}}
 
 /* szalag */
 .ribbon{position:relative;z-index:1;overflow:hidden;padding:1.1rem 0;margin:clamp(10px,3vh,30px) 0;transform:rotate(-1.6deg) scale(1.04);border-top:1px solid var(--gold2);border-bottom:1px solid var(--gold2);background:linear-gradient(180deg,rgba(251,248,241,.85),rgba(239,231,216,.85))}
@@ -465,14 +466,72 @@ canvas.sky{width:100%;height:100%;display:block;opacity:0}
 .i-cat{right:auto;left:var(--cx,72%);animation:none;transform:translateZ(-8px) translateY(98%);transition:transform .5s cubic-bezier(.3,.9,.3,1.12)}
 .i-cat.up{transform:translateZ(-8px) translateY(6%)}
 .i-cat.fast{transition:transform .3s cubic-bezier(.5,0,.8,.5)}
+
+/* ================= TÁJ-TÉMA: lapos, puha, pasztell üvegkártyák a festett Duna-táj előtt ================= */
+:root{--glass:rgba(252,250,245,.72);--glass-line:rgba(255,255,255,.65);--r:18px}
+#intro{background:radial-gradient(70% 60% at 50% 46%,rgba(252,248,240,.5) 0%,rgba(252,248,240,.18) 55%,transparent 80%)}
+.rays{opacity:.7}
+.pill,#music{background:var(--glass);border-color:var(--glass-line);box-shadow:0 10px 24px -14px rgba(70,50,60,.4)}
+.fc>div{border-radius:var(--r);box-shadow:0 28px 50px -30px rgba(70,50,60,.45)}
+.fc .ff{background:var(--glass);backdrop-filter:blur(12px) saturate(1.1);-webkit-backdrop-filter:blur(12px) saturate(1.1);border:1px solid var(--glass-line)}
+.fc .ff::before{inset:10px;border:1px solid rgba(178,138,79,.3);border-radius:calc(var(--r) - 7px)}
+.fc .fb{background:linear-gradient(180deg,#a9c6d6,#8fb0c2)}
+.fc .fb .liner{display:none}
+.arch-tag{background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--glass-line);border-radius:14px}
+.sheet{background:var(--glass);backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1);border:1px solid var(--glass-line);border-radius:22px;box-shadow:0 44px 80px -48px rgba(70,50,60,.5)}
+.sheet::before{inset:10px;border:1px solid rgba(178,138,79,.28);border-radius:15px}
+.sheet::after{display:none}
+.chip span{background:rgba(255,255,255,.7);border-color:rgba(47,42,37,.25)}
+textarea{background:rgba(255,255,255,.45)}
+.summary{background:rgba(244,238,225,.8)}
+.ribbon{background:var(--glass);border-color:rgba(210,178,124,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#count-sec{background:none;color:var(--ink);border:0;border-radius:0;box-shadow:none;margin:0}
+#count-sec::before,#count-sec::after{display:none}
+#count-sec .fine{color:var(--soft)}
+.cu b{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);color:var(--ink);border-radius:16px;box-shadow:0 22px 34px -26px rgba(70,50,60,.5)}
+.cu b::after{background:rgba(47,42,37,.08)}
+.cu small{color:var(--soft)}
+.prog li::before{background:#fff;border:2px solid var(--gold);box-shadow:0 0 0 5px rgba(255,255,255,.45)}
+.orn{opacity:.9}
+.i-top small,.i-hint{text-shadow:0 0 14px rgba(255,255,255,.8)}
+#end .orn{color:#e3c98f}
+
+/* tartalom mögötti puha, elmosott háttér: a látkép sziluettjei nem ütköznek a szöveggel */
+.wrap{position:relative}
+section .wrap::before,#hero .hero-grid>div:first-child::before{content:"";position:absolute;inset:-10% -14%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,var(--glass),transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  -webkit-mask-image:radial-gradient(closest-side,#000 45%,transparent 100%);mask-image:radial-gradient(closest-side,#000 45%,transparent 100%);opacity:.8}
+#hero .hero-grid>div:first-child{position:relative}
+#end .wrap::before{background:radial-gradient(closest-side,rgba(8,10,34,.4),transparent)}
+#hero{padding-bottom:clamp(80px,15vh,160px)}
+#end{padding-bottom:calc(27vh + 30px + env(safe-area-inset-bottom))}
+.fc>div{box-shadow:0 22px 40px -30px rgba(70,50,60,.3)}
+
+/* kártyák hátoldala: ugyanaz a matt, krémes üveg, mint az előlapok */
+.fc .fb{background:linear-gradient(160deg,rgba(255,252,247,.88),rgba(246,237,224,.82));border:1px solid var(--glass-line)}
+.fc .fb span{color:var(--gold)}
+#count-sec{padding-bottom:calc(24vh + 48px)}
+@media(max-width:520px){
+  #hero{padding-top:64px;padding-bottom:0}
+  .arch-scene{width:min(46vw,190px)}
+  h1{font-size:clamp(3.7rem,16.5vw,4.8rem)}
+  .eyebrow{margin-bottom:.7rem}
+  .hero-meta{font-size:.68rem;letter-spacing:.24em}
+  .hero-say{font-size:1.12rem;margin-top:.8rem}
+  #hero .btn-hero{margin-top:.2rem}
+}
+@media(max-width:520px) and (max-height:700px){
+  #hero{padding-top:56px}
+  .arch-scene{width:min(34vw,140px)}
+  h1{font-size:clamp(3rem,14vw,3.7rem)}
+  .hero-meta{font-size:.62rem;letter-spacing:.18em}
+  .hero-say{font-size:.98rem;margin-top:.5rem;line-height:1.35}
+}
 </style>
 </head>
 <body>
 <canvas id="petals" aria-hidden="true"></canvas>
 
 <div id="intro" hidden>
-  <div class="bq" data-bq="1,a" style="width:min(62vw,520px);left:-13%;top:-12%;--bd:.5s"></div>
-  <div class="bq" data-bq="2,b" style="width:min(58vw,480px);right:-12%;bottom:-13%;--bd:.8s;rotate:180deg"></div>
   <div class="i-top"><small id="i-names"></small><p class="foil">Meghívód érkezett</p></div>
   <div class="rays"></div>
   <div class="env-stage">
@@ -488,8 +547,6 @@ canvas.sky{width:100%;height:100%;display:block;opacity:0}
         </div>
         <div class="fold f-l"><i></i></div><div class="fold f-r"><i></i></div><div class="fold f-b"><i></i></div>
         <div class="flap" id="flap"><div class="fl-out"><i></i></div><div class="fl-in"><i class="liner"></i></div></div>
-        <div class="seal-leaf sprig" data-sprig="5,7" style="--ox:50%;--oy:100%;rotate:96deg;animation:none;opacity:.9"></div>
-        <div class="seal-leaf sprig" data-sprig="5,8" style="--ox:50%;--oy:100%;rotate:-84deg;animation:none;opacity:.9"></div>
         <div class="seal" id="seal"></div>
       </div>
     </div>
@@ -516,8 +573,6 @@ canvas.sky{width:100%;height:100%;display:block;opacity:0}
 
 <main>
   <section id="hero">
-    <div class="sprig" data-sprig="9,1" style="width:min(34vw,300px);left:-3%;top:-2%;--ox:20%;--oy:0%;rotate:140deg"></div>
-    <div class="sprig" data-sprig="8,2" style="width:min(28vw,250px);right:-2%;bottom:-3%;--ox:80%;--oy:100%"></div>
     <div class="hero-grid">
       <div>
         <p class="eyebrow hf" style="--dl:.2s">Összeházasodunk</p>
@@ -530,8 +585,6 @@ canvas.sky{width:100%;height:100%;display:block;opacity:0}
         <div class="arch" id="arch">
           <div class="arch-line b"></div><div class="arch-line"></div>
           <div class="arch-img"><img src="kornel-anna.jpg" alt="Anna és Kornél összebújva nevet"></div>
-          <div class="bq" data-bq="3,c" style="width:58%;left:-36%;top:-17%;transform:translateZ(54px);--bd:1.4s"></div>
-          <div class="bq" data-bq="4,d" style="width:52%;right:-22%;bottom:-11%;transform:translateZ(84px);--bd:1.8s;rotate:170deg"></div>
           <div class="crest" id="crest"></div>
           <div class="arch-tag"><b id="tag-year"></b><small id="tag-month"></small></div>
         </div>
@@ -542,7 +595,7 @@ canvas.sky{width:100%;height:100%;display:block;opacity:0}
 
   <section id="invite" class="center">
     <div class="wrap">
-      <svg class="orn rise" data-p viewBox="0 0 150 22" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M0 11h54M96 11h54"/><path d="M75 3c5 4 5 12 0 16c-5-4-5-12 0-16z"/><path d="M63 11c3-3 7-3 9 0c-2 3-6 3-9 0zM87 11c-3-3-7-3-9 0c2 3 6 3 9 0z"/></svg>
+      <svg class="orn rise" data-p viewBox="0 0 150 22" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M0 14h52M98 14h52"/><path d="M63 14a12 12 0 0 1 24 0"/><path d="M60 18q3-2.5 6 0t6 0t6 0t6 0t6 0t6 0"/></svg>
       <p class="eyebrow rise" data-p>Meghívó</p>
       <h2 class="tilt-up" data-p>Egy nap, amit <em>veled</em><br>szeretnénk megélni</h2>
       <p class="lead tilt-up" data-p>Anna és Kornél <span id="s-date"></span> kimondja az igent. Gyere el, koccints velünk, és táncolj hajnalig.</p>
@@ -553,9 +606,8 @@ canvas.sky{width:100%;height:100%;display:block;opacity:0}
   <div class="ribbon" aria-hidden="true"><div class="rb" id="rb"></div></div>
 
   <section id="details" class="center">
-    <div class="bq" data-bq="5,b" style="width:min(40vw,330px);left:-7%;top:-4%"></div>
-    <div class="sprig" data-sprig="7,3" style="width:min(22vw,200px);right:1%;top:4%;--ox:90%;--oy:0%;rotate:200deg"></div>
     <div class="wrap">
+      <svg class="orn rise" data-p viewBox="0 0 150 22" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 18h150"/><path d="M52 18V6M98 18V6M52 6c0 0 0 0 0 0"/><path d="M34 17Q44 6 52 6Q75 20 98 6Q106 6 116 17"/><path d="M62 18v-4M75 18v-1M88 18v-4"/></svg>
       <p class="eyebrow rise" data-p>Mikor és hol</p>
       <h2 class="tilt-up" data-p>Írd be a <em>naptárba</em></h2>
       <div class="cards" data-p>
@@ -573,8 +625,8 @@ canvas.sky{width:100%;height:100%;display:block;opacity:0}
   </section>
 
   <section id="program" class="center">
-    <div class="sprig" data-sprig="8,4" style="width:min(24vw,210px);left:0;bottom:6%;--ox:10%;--oy:100%;rotate:20deg"></div>
     <div class="wrap">
+      <svg class="orn rise" data-p viewBox="0 0 150 22" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 21h60M90 21h60"/><circle cx="75" cy="11" r="9"/><circle cx="75" cy="11" r="1.5"/><path d="M75 2v18M66 11h18M68.6 4.6l12.8 12.8M81.4 4.6L68.6 17.4M75 11l-6 10M75 11l6 10"/></svg>
       <p class="eyebrow rise" data-p>Program</p>
       <h2 class="tilt-up" data-p>A nap <em>menete</em></h2>
       <ol class="prog" id="prog" data-p></ol>
@@ -584,6 +636,7 @@ canvas.sky{width:100%;height:100%;display:block;opacity:0}
 
   <section id="count-sec" class="center">
     <div class="wrap">
+      <svg class="orn rise" data-p viewBox="0 0 150 22" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 11h58M92 11h58"/><ellipse cx="75" cy="8" rx="6.5" ry="7.5"/><path d="M70 13l2.5 5M80 13l-2.5 5M75 .5V15"/><rect x="72" y="18" width="6" height="3.5" rx=".8"/></svg>
       <p class="eyebrow rise" data-p>Visszaszámlálás</p>
       <h2 class="tilt-up" data-p>Már csak <em>ennyi</em></h2>
       <div class="count rise" data-p role="timer" aria-live="off">
@@ -597,11 +650,10 @@ canvas.sky{width:100%;height:100%;display:block;opacity:0}
   </section>
 
   <section id="rsvp">
-    <div class="bq" data-bq="6,a" style="width:min(44vw,380px);right:-8%;top:2%;rotate:90deg"></div>
-    <div class="bq" data-bq="7,d" style="width:min(36vw,300px);left:-7%;bottom:4%;rotate:-60deg"></div>
     <div class="wrap">
       <div class="center" style="margin-bottom:clamp(26px,5vh,48px)">
-        <p class="eyebrow rise" data-p>Visszajelzés</p>
+        <svg class="orn rise" data-p viewBox="0 0 150 22" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 14h52M98 14h52"/><path d="M63 14a12 12 0 0 1 24 0"/><path d="M60 18q3-2.5 6 0t6 0t6 0t6 0t6 0t6 0"/></svg>
+      <p class="eyebrow rise" data-p>Visszajelzés</p>
         <h2 class="tilt-up" data-p>Ott <em>leszel?</em></h2>
         <p class="lead rise" data-p id="rsvp-lead"></p>
       </div>
@@ -669,7 +721,7 @@ canvas.sky{width:100%;height:100%;display:block;opacity:0}
             </form>
           </div>
           <div id="done" hidden>
-            <svg class="orn" viewBox="0 0 150 22" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M0 11h54M96 11h54"/><path d="M75 3c5 4 5 12 0 16c-5-4-5-12 0-16z"/></svg>
+            <svg class="orn" viewBox="0 0 150 22" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M0 14h52M98 14h52"/><path d="M63 14a12 12 0 0 1 24 0"/><path d="M60 18q3-2.5 6 0t6 0t6 0t6 0t6 0t6 0"/></svg>
             <p class="tk-status" id="tk-status"></p>
             <h2 id="tk-title" style="margin:.3em 0 0"></h2>
             <p class="tk-code" id="tk-code"></p>
@@ -790,65 +842,9 @@ $("#end-line").textContent = `${CONFIG.date} · ${CONFIG.place}, ${CONFIG.countr
   $("#seal").innerHTML = `<div class="h1" style="position:absolute;inset:0">${svg(1)}</div><div class="h2" style="position:absolute;inset:0">${svg(2)}</div><div class="glint"></div>`;
 }
 
-/* ---------- eukaliptuszágak ---------- */
-{
-  const cols = ["#8fa283", "#7c9070", "#a9b89c", "#6d8463", "#b9c5ad"];
-  $$("[data-sprig]").forEach(el => {
-    const [n, seed] = el.dataset.sprig.split(",").map(Number); let s = seed * 9973;
-    const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-    const L = 300, bend = 46 + r() * 30; let out = "", stem = `M100 320 Q ${100 + bend} ${320 - L / 2} ${100 + bend * .35} ${320 - L}`;
-    for (let i = 0; i < n; i++) {
-      const t = (i + 1) / (n + .6), u = 1 - t, x = u * u * 100 + 2 * u * t * (100 + bend) + t * t * (100 + bend * .35), y = u * u * 320 + 2 * u * t * (320 - L / 2) + t * t * (320 - L);
-      const ang = Math.atan2(2 * u * (-L / 2) + 2 * t * (-L / 2), 2 * u * bend + 2 * t * (bend * .35 - bend)) * 180 / Math.PI;
-      for (const side of [-1, 1]) { if (r() < .12) continue;
-        const sz = (26 - t * 12) * (.8 + r() * .4), a = ang + side * (58 + r() * 26), c = cols[(r() * cols.length) | 0];
-        out += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})"><path d="M0 0 L${(sz * .35).toFixed(1)} 0" stroke="#6d8463" stroke-width="1"/><ellipse cx="${(sz * .35 + sz * .62).toFixed(1)}" cy="0" rx="${(sz * .62).toFixed(1)}" ry="${(sz * .5).toFixed(1)}" fill="${c}" fill-opacity="${(.62 + r() * .3).toFixed(2)}"/><path d="M${(sz * .35).toFixed(1)} 0 L${(sz * 1.45).toFixed(1)} 0" stroke="#fff" stroke-opacity=".28" stroke-width=".7"/></g>`; }
-    }
-    el.innerHTML = `<svg viewBox="30 0 200 330" aria-hidden="true"><path d="${stem}" fill="none" stroke="#6d8463" stroke-width="1.6" stroke-linecap="round"/>${out}</svg>`;
-    el.style.animationDelay = (-r() * 7) + "s";
-  });
-}
-
-
-/* ---------- akvarell virágcsokrok ---------- */
-{
-  const PALS = { blush: ["#d99a96", "#efc4bc", "#fbeae3"], cream: ["#dcc195", "#f2e2c2", "#fffaf0"], rose: ["#b3626c", "#d8959c", "#f3d2d3"], peach: ["#e0a887", "#f3cdb4", "#fdf0e4"] };
-  const defs = Object.entries(PALS).map(([k, c]) => [0, 1, 2].map(j => `<linearGradient id="g-${k}${j}" x1=".5" y1="1" x2=".5" y2="0"><stop offset="0" stop-color="${c[0]}"/><stop offset="${.45 - j * .1}" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>`).join("")).join("") +
-    `<linearGradient id="g-lf0" x1=".5" y1="1" x2=".5" y2="0"><stop offset="0" stop-color="#5f7a58"/><stop offset="1" stop-color="#a9bb9a"/></linearGradient><linearGradient id="g-lf1" x1=".5" y1="1" x2=".5" y2="0"><stop offset="0" stop-color="#7c9070"/><stop offset="1" stop-color="#c3cfb6"/></linearGradient><linearGradient id="g-lf2" x1=".5" y1="1" x2=".5" y2="0"><stop offset="0" stop-color="#4f6a4d"/><stop offset="1" stop-color="#8fa283"/></linearGradient>`;
-  const host = document.createElementNS("http://www.w3.org/2000/svg", "svg"); host.setAttribute("width", "0"); host.setAttribute("height", "0"); host.style.position = "absolute"; host.setAttribute("aria-hidden", "true");
-  host.innerHTML = `<defs>${defs}<filter id="wc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></defs>`;
-  document.body.prepend(host);
-  const petal = (h, w) => `M0 0C${w.toFixed(1)} ${(-h * .22).toFixed(1)} ${(w * 1.08).toFixed(1)} ${(-h * .92).toFixed(1)} 0 ${(-h).toFixed(1)}C${(-w * 1.08).toFixed(1)} ${(-h * .92).toFixed(1)} ${(-w).toFixed(1)} ${(-h * .22).toFixed(1)} 0 0Z`;
-  function flower(x, y, R, pal, r, d) {
-    let o = ""; const rings = 5, edge = PALS[pal][0];
-    for (let j = 0; j < rings; j++) { const n = 8 - j, h = R * (1 - j * .175), w = h * (.5 + .05 * j), off = r() * 360;
-      for (let i = 0; i < n; i++) o += `<path d="${petal(h * (.9 + r() * .2), w)}" transform="rotate(${(off + i * 360 / n + (r() - .5) * 16).toFixed(1)})" fill="url(#g-${pal}${j % 3})" fill-opacity="${(.8 + r() * .18).toFixed(2)}" stroke="${edge}" stroke-opacity=".3" stroke-width=".7"/>`; }
-    for (let i = 0; i < 11; i++) { const a = r() * 6.28, q = r() * R * .13; o += `<circle cx="${(Math.cos(a) * q).toFixed(1)}" cy="${(Math.sin(a) * q).toFixed(1)}" r="${(1.3 + r() * 1.5).toFixed(1)}" fill="${r() < .5 ? "#c9a460" : "#e6cf95"}"/>`; }
-    return `<g transform="translate(${x} ${y})"><g class="bl" style="--d:${d}">${o}</g></g>`;
-  }
-  const leaf = (x, y, a, h, w, r, d, gold) => `<g transform="translate(${x} ${y}) rotate(${a.toFixed(1)})"><g class="lf" style="--d:${d}">` + (gold
-    ? `<path d="${petal(h, w)}" fill="none" stroke="#c2a062" stroke-width="1.2"/><path d="M0 0L0 ${(-h * .92).toFixed(1)}" stroke="#c2a062" stroke-width=".9"/>`
-    : `<path d="${petal(h, w)}" fill="url(#g-lf${(r() * 3) | 0})" fill-opacity="${(.78 + r() * .2).toFixed(2)}"/><path d="M0 0L0 ${(-h * .9).toFixed(1)}" stroke="#fff" stroke-opacity=".3" stroke-width=".8"/>`) + `</g></g>`;
-  const SETS = { a: ["blush", "cream", "rose"], b: ["cream", "peach", "blush"], c: ["rose", "blush", "cream"], d: ["peach", "cream", "rose"] };
-  $$("[data-bq]").forEach(el => {
-    const [seed, set] = el.dataset.bq.split(","); let s = Number(seed) * 7919 + 13; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, P = SETS[set];
-    let back = "", front = "", d = 0;
-    for (let i = 0; i < 13; i++) { const a = -150 + i * 25 + (r() - .5) * 18; back += leaf(0, 0, a, 120 + r() * 70, 20 + r() * 12, r, d++, false); }
-    for (let i = 0; i < 6; i++) { const a = r() * 360; back += leaf(0, 0, a, 150 + r() * 50, 17 + r() * 6, r, d++, true); }
-    for (let i = 0; i < 4; i++) { const a = (r() * 360) * Math.PI / 180, L = 150 + r() * 50, ex = Math.cos(a) * L, ey = Math.sin(a) * L; back += `<g class="lf" style="--d:${d++}"><path d="M0 0Q${(ex * .5 - ey * .2).toFixed(1)} ${(ey * .5 + ex * .2).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="#8a6f5c" stroke-width="1"/>` +
-      [0.55, .75, .92, 1].map(t => `<circle cx="${(ex * t + (r() - .5) * 16).toFixed(1)}" cy="${(ey * t + (r() - .5) * 16).toFixed(1)}" r="${(4 + r() * 3).toFixed(1)}" fill="${r() < .5 ? "#9b4250" : "#c9a460"}" fill-opacity=".9"/>`).join("") + `</g>`; }
-    const spots = [[0, 0, 78], [92, -46, 54], [-84, 50, 48], [30, 92, 38], [-58, -74, 34]];
-    spots.forEach(([x, y, R], i) => { front += flower(x + (r() - .5) * 14, y + (r() - .5) * 14, R * (.9 + r() * .2), P[i % 3], r, i * 2 + 2); });
-    el.innerHTML = `<svg viewBox="-250 -250 500 500" aria-hidden="true"><g class="swy" style="animation-delay:${(-r() * 9).toFixed(1)}s"><g filter="url(#wc)">${back}${front}</g></g></svg>`;
-  });
-  const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" }) : null;
-  window.bloomAll = () => $$("main .bq").forEach(b => io ? io.observe(b) : b.classList.add("on"));
-  $$("#intro .bq").forEach(b => requestAnimationFrame(() => b.classList.add("on")));
-}
 /* ---------- díszsarkok, címer, szalag ---------- */
 {
   const c = `<svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M2 52V20C2 10 10 2 20 2H52"/><path d="M8 52V24C8 15 15 8 24 8H52" stroke-opacity=".5"/><path d="M14 30c0-7 5-12 11-12c5 0 8 3 8 7c0 3-2 6-6 6c-3 0-5-2-5-4"/><path d="M30 14c7 0 12 5 12 11" stroke-opacity=".6"/><circle cx="20" cy="20" r="1.6" fill="currentColor" stroke="none"/><path d="M2 14l3-3l3 3l-3 3zM14 2l3 3l-3 3l-3-3z" fill="currentColor" stroke="none"/></svg>`;
-  $$(".ornate").forEach(el => ["tl", "tr", "bl2", "br"].forEach(k => { const d = document.createElement("i"); d.className = "cnr " + k; d.innerHTML = c; el.append(d); }));
   const txt = `${K} & ${A} · ${CONFIG.date} · ${CONFIG.place} · `.toUpperCase();
   $("#crest").innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="crp" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0"/><radialGradient id="crg" cx="40%" cy="32%" r="80%"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#f3ead8"/></radialGradient></defs>
     <circle cx="100" cy="100" r="98" fill="url(#crg)"/><circle cx="100" cy="100" r="96" fill="none" stroke="#b28a4f" stroke-width="1.2"/><circle cx="100" cy="100" r="60" fill="none" stroke="#b28a4f" stroke-width=".8"/><circle cx="100" cy="100" r="56" fill="none" stroke="#b28a4f" stroke-opacity=".4" stroke-width=".6" stroke-dasharray="1 3"/>
@@ -941,7 +937,7 @@ function updateP() { if (REDUCED) return; const vh = innerHeight;
 (function () {
   if (REDUCED) return; const cv = $("#petals"), x = cv.getContext("2d"); let W, H, D = Math.min(devicePixelRatio || 1, 2), ps = [], last = 0;
   const size = () => { W = cv.width = innerWidth * D; H = cv.height = innerHeight * D; }; size(); addEventListener("resize", size);
-  const n = innerWidth < 700 ? 12 : 26, R = Math.random;
+  const n = 0, R = Math.random; // a lehulló szirmok kikerültek; a konfetti és a szikrák maradnak
   const mk = (init) => ({ x: R() * 1.2 - .1, y: init ? R() : -.08, z: .35 + R() * .65, vy: .018 + R() * .026, vx: (R() - .5) * .016, a: R() * 6.28, va: (R() - .5) * 1.2, f: R() * 6.28, vf: .8 + R() * 1.6, gold: R() < .3, hue: R() });
   for (let i = 0; i < n; i++) ps.push(mk(true));
   const fx = [], GC = ["#c9a460", "#e9d39c", "#b28a4f", "#f6e7bd", "#ecd2c9"];
@@ -970,55 +966,244 @@ const Sky = (() => {
   const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647, cl = (v) => Math.max(0, Math.min(1, v)), sm = (t) => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
   const hx = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)], K = (...a) => a.map(hx);
   // kulcsszínek: nappal · aranyóra · alkony · éjszaka
-  const C = { top: K("#f4eee3", "#f7e3c8", "#c2c3ea", "#040714"), up: K("#f5eee3", "#f8d5b2", "#d9c5e3", "#0b1336"), lo: K("#f6ece0", "#f6bd9f", "#f2c0c8", "#231f55"), hz: K("#f7ead9", "#f4a48a", "#f8bf9f", "#5b3a6e"),
+  const C = { top: K("#e3edf2", "#f7e3c8", "#c2c3ea", "#040714"), up: K("#ecf1ef", "#f8d5b2", "#d9c5e3", "#0b1336"), lo: K("#f6eee2", "#f6bd9f", "#f2c0c8", "#231f55"), hz: K("#f8ebd8", "#f4a48a", "#f8bf9f", "#5b3a6e"),
     hill: K("#b9c4a8", "#a2645f", "#655f97", "#050814"), cloud: K("#ffffff", "#ffd6bd", "#f2a3b4", "#2b3063") }, CA = [0, .62, .6, .28];
+  // hajnal: púderkék ég, barackos horizont (a scroll tetején; a nappali színekbe olvad)
+  C.rT = K("#d3e4ea", "#f6bfa6", "#e3b4c6", "#262c5e"); C.rB = K("#a9c6d6", "#c98d8a", "#7a74a8", "#0a0f2c"); C.sk = K("#b3bfd0", "#b07880", "#645f8d", "#0a0e22"); C.tr = K("#9fb592", "#96645f", "#575383", "#0e1630"); C.rp = K("#ffffff", "#ffd9bf", "#ffd2dc", "#7885c8");
+  const TK = [0, .3, .45, .8], TAU2 = 6.283185;
+  const DW = { riT: [250, 216, 190], riB: [190, 212, 228], sk: [190, 195, 216], tr: [176, 196, 170], top: [214, 229, 238], up: [233, 238, 238], lo: [250, 230, 214], hz: [251, 208, 176], hill: [196, 206, 186], sun: [255, 214, 160] };
+  const BAL = [[.575, .2, 1.75, [236, 184, 184], [252, 238, 224]], [.93, .46, .8, [160, 184, 152], [234, 240, 218]], [.4, .05, .7, [190, 178, 216], [250, 238, 204]]], BALN = [[.86, .55, 1.3, [236, 184, 184], [252, 238, 224]], [.1, .62, .8, [160, 184, 152], [234, 240, 218]]];
+  const FP = [.18, .34, .6, 1.15], LT = [];
+  // egyetlen kamera: a görgetés a szakaszok kikötőpontjai közt simán mozgatja a rétegeket, mélység szerint eltérő (k) mértékben
+  const KH = [.18, .32, .55, 1.55], KC = .08, KF = .14, KBB = .45, KMIST = [.4, .4, .8], KS = .02, FINE = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const TXS = ['h1 .nm', 'h2', '.lead', '.eyebrow', '.hero-meta', '.hero-say', '.btn-hero', '.fine', '.yes', '.big-mono', '.foot-links', '.ribbon'], TXB = ['.cards', '.sheet', '.prog', '.strips', '.count'];
+  let TXT = [], TXE = null, balA = [1, 1, 1], flockA = 1, DTt = .016, frameN = 0; const RG = document.createRange();
+  const gatherTxt = () => { if (!TXE) TXE = [...TXS.flatMap(q => [...document.querySelectorAll(q)].map(e => [e, 0])), ...TXB.flatMap(q => [...document.querySelectorAll(q)].map(e => [e, 1]))]; TXT.length = 0;
+    for (const [e, b] of TXE) { let r; if (b) r = e.getBoundingClientRect(); else { RG.selectNodeContents(e); r = RG.getBoundingClientRect(); } if (r.width > 0 && r.bottom > -60 && r.top < innerHeight + 60) TXT.push(r); } };
+  const hitTxt = (x0, y0, x1, y1, pad) => { for (const r of TXT) if (x1 > r.left - pad && x0 < r.right + pad && y1 > r.top - pad && y0 < r.bottom + pad) return true; return false; };
+  let camX = 0, lastT = 0, PMX = .5, PMY = .5, SPR = 0, MAXS = 6000, TRV = 1800, ANC = [0, 1, 2, 3, 4, 5], VAL = [0, 0, 0, 0, 0, 0], SLP = [0, 0, 0, 0, 0, 0];
+  const BCOL = [[238, 192, 160], [200, 186, 228], [246, 226, 150], [244, 178, 190], [176, 208, 226]];
   const mixK = (arr, tau) => { const i = Math.min(2, Math.floor(tau)), f = cl(tau - i), a = arr[i], b = arr[i + 1]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]; };
   const mixC = (a, b, f) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f], css = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a.toFixed(3)})`;
   const glow = (x, y, r, c, a, sx = 1, sy = 1) => { if (a <= .003) return; g.save(); g.translate(x, y); g.scale(sx, sy); const q = g.createRadialGradient(0, 0, 0, 0, 0, r); q.addColorStop(0, css(c, a)); q.addColorStop(.35, css(c, a * .42)); q.addColorStop(1, css(c, 0)); g.fillStyle = q; g.fillRect(-r, -r, r * 2, r * 2); g.restore(); };
   // dombvonulat: világkoordinátában számolt hullám, így a rétegek tetszőleges távolságra elcsúszhatnak egymáson
-  const ridge = (i, wx) => { const f = [.0021, .0031, .0044, .006][i], b = [.735, .79, .85, .915][i], a = [.05, .046, .04, .03][i]; return H * (b + a * (Math.sin(wx * f + i * 1.7) * .6 + Math.sin(wx * f * 2.3 + i * 4.1) * .28 + Math.sin(wx * f * 5.1 + i) * .12)); };
+  const ridge = (i, wx) => { const f = [.0021, .0031, .0044, .006][i], b = [.735, .79, .85, .955][i], a = [.05, .046, .04, .022][i]; return H * (b + a * (Math.sin(wx * f + i * 1.7) * .6 + Math.sin(wx * f * 2.3 + i * 4.1) * .28 + Math.sin(wx * f * 5.1 + i) * .12)); };
+  let flock = null, nextFlock = 2.2, mist = [], flys = [], rp = [], u = 1, hc = 1, nar = false, stone = null, nextStone = 3, rips = [];
+  const mkFlock = (t0, stat) => { const nar = W < 600, n = nar ? 4 : 6, dir = R() < .5 ? 1 : -1, sc = nar ? .75 : 1;
+    return { t0, dir, y: H * (.1 + R() * .2), x0: stat ? W * .5 : (dir > 0 ? -110 : W + 110), v: 30 + R() * 14, sc, b: Array.from({ length: n }, (_, i) => { const k = Math.ceil(i / 2), side = i % 2 ? 1 : -1; return { dx: -dir * k * 21 * sc, dy: side * k * 9 * sc + (R() - .5) * 5, ph: R() * 6.28, w: 8 + R() * 2.5, s: (6 + R() * 2.5) * sc }; }) }; };
   function build() { sd = 77; const n = Math.round(W * H / 4200);
+    mist = Array.from({ length: 9 }, (_, k) => ({ L: k % 3, x: R() * 1.4, v: .0045 + R() * .004, s: .7 + R() * .8 }));
+    flys = Array.from({ length: W < 600 ? 2 : 3 }, (_, i) => ({ x: .12 + R() * .76, y: .6 + R() * .11, ph: R() * 6.28, sp: .7 + R() * .6, c: BCOL[i % BCOL.length], s: (W < 600 ? 4.6 : 6) * (.85 + R() * .4) }));
+    flock = REDUCED ? mkFlock(0, true) : null; nextFlock = 2.2; u = Math.max(.62, Math.min(1.05, W / 1300)); hc = W < 700 ? .5 : 1; nar = W < 600; stone = null; rips = [];
+    rp = Array.from({ length: Math.round(W / 16) }, () => ({ x: R() * (W + 80), d: R(), l: 6 + R() * 16, sp: 2 + R() * 5 }));
     stars = Array.from({ length: n }, (_, i) => { let x, y; if (i % 5 < 2) { const u = R(), o = (R() + R() + R() - 1.5) * H * .13; x = lerp(W * .02, W * .98, u) + o * .5; y = lerp(H * .6, H * .02, u) + o; } else { x = R() * W; y = R() * H * .8; }
       return { x, y, r: .35 + Math.pow(R(), 3) * 1.6, ph: R() * 6.28, sp: .6 + R() * 2.2, warm: R() < .3 }; });
     flies = Array.from({ length: Math.round(14 + W / 70) }, () => ({ x: R(), y: .56 + R() * .4, ph: R() * 6.28, sp: .7 + R() * 1.3 }));
     clouds = Array.from({ length: 6 }, (_, i) => ({ x: R() * 1.4, y: .1 + R() * .42, s: .6 + R() * .9, v: .0035 + R() * .005, puffs: Array.from({ length: 6 }, () => [(R() - .5) * 2.2, (R() - .5) * .5, .6 + R() * .7]) })); }
   function resize() { D = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * D); cv.height = Math.round(H * D); build(); }
-  addEventListener("resize", resize); resize();
-  function draw(t, tau, sy, px) {
-    cv.style.opacity = cl(tau / .45).toFixed(3); if (tau < .004) return;
-    g.setTransform(D, 0, 0, D, 0, 0); const yH = H * .8, U = Math.min(W, H), top = mixK(C.top, tau), hz = mixK(C.hz, tau);
-    { const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, css(top)); q.addColorStop(.36, css(mixK(C.up, tau))); q.addColorStop(.64, css(mixK(C.lo, tau))); q.addColorStop(.8, css(hz)); q.addColorStop(1, css(hz)); g.fillStyle = q; g.fillRect(0, 0, W, H); }
+  const updMax = () => { MAXS = Math.max(H, document.documentElement.scrollHeight - H); TRV = (W < 700 ? 2.2 : 1.25) * W; const A = [0]; for (const id of ["invite", "details", "program", "rsvp", "end"]) { const e = document.getElementById(id); A.push(Math.max(A[A.length - 1] + 1, e ? e.getBoundingClientRect().top + scrollY : A[A.length - 1] + H)); }
+    A[5] = Math.max(A[4] + 1, Math.min(A[5], MAXS)); const V = [0, .17, .42, .58, .85, 1.25].map(v => v * TRV), d = []; for (let i = 0; i < 5; i++) d.push((V[i + 1] - V[i]) / (A[i + 1] - A[i]));
+    SLP = [d[0]]; for (let i = 1; i < 5; i++) SLP.push(d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i])); SLP.push(0); ANC = A; VAL = V; };
+  const camTarget = (sy) => { const A = ANC; if (sy <= A[0]) return VAL[0]; if (sy >= A[5]) return VAL[5]; let i = 0; while (sy > A[i + 1]) i++; const h = A[i + 1] - A[i], t = (sy - A[i]) / h, t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * VAL[i] + (t3 - 2 * t2 + t) * h * SLP[i] + (-2 * t3 + 3 * t2) * VAL[i + 1] + (t3 - t2) * h * SLP[i + 1]; };
+  const kk = (k) => REDUCED ? 1 : k, lx = (k) => camX * kk(k) + (REDUCED ? 0 : (PMX - .5) * 14 * Math.min(k, 1.55)), ly = (k) => REDUCED ? 0 : -(PMY - .5) * 5 * Math.min(k, 1.55) + (k > 1 ? (k - 1) * 10 : -(1 - k) * 6) * SPR;
+  addEventListener("resize", () => { resize(); updMax(); }); resize(); addEventListener("load", updMax); setInterval(updMax, 2000); setTimeout(updMax, 300);
+  // ---------- budapesti táj: Duna, látkép, Kacsakő, cserkészpark (mind lapos, rétegzett sziluett) ----------
+  let T = 0, NV = 0, SKC = [0, 0, 0], TKV = 0, YR = 0, RH = 0, TRC = [0, 0, 0], RIPC = [255, 255, 255], DAWN = 0, TAU = 0;
+  const tn = (c) => mixC(c, SKC, TKV), kc = (c, a = 1) => css(tn(c), a);
+  const lamp = (x, y, ym) => { LT.push(x, y, ym); };
+  const circ = (x, y, r) => { g.moveTo(x + r, y); g.arc(x, y, r, 0, TAU2); };
+  const tree = (x, yb, h, r, pop) => { g.fillStyle = css(mixC(TRC, SKC, .25)); g.fillRect(x - 1.1, yb - h * .5, 2.2, h * .5); g.fillStyle = css(TRC); g.beginPath();
+    if (pop) { g.moveTo(x + r * .5, yb - h * .55); g.ellipse(x, yb - h * .58, r * .5, h * .5, 0, 0, TAU2); } else { circ(x, yb - h, r); circ(x - r * .75, yb - h + r * .45, r * .78); circ(x + r * .75, yb - h + r * .4, r * .82); circ(x, yb - h - r * .45, r * .7); } g.fill(); };
+  const parl = (cx, yb, s) => { const M = (x, y) => g.moveTo(cx + x * s, yb + y * s), Ln = (x, y) => g.lineTo(cx + x * s, yb + y * s); g.fillStyle = css(SKC); g.beginPath();
+    M(-150, 0); Ln(-150, -26); Ln(150, -26); Ln(150, 0); g.closePath();
+    for (const sg of [-1, 1]) { M(sg * 126, -26); Ln(sg * 126, -42); Ln(sg * 141, -58); Ln(sg * 156, -42); Ln(sg * 156, -26); g.closePath(); M(sg * 52, -26); Ln(sg * 52, -50); Ln(sg * 44, -50); Ln(sg * 44, -26); g.closePath();
+      M(sg * 28, -44); Ln(sg * 32, -70); Ln(sg * 36, -44); g.closePath(); }
+    for (let x = -112; x <= 112; x += 14) { if (Math.abs(x) < 54) continue; M(x - 3.6, -26); Ln(x, -43); Ln(x + 3.6, -26); g.closePath(); }
+    M(-52, -26); Ln(-52, -46); Ln(52, -46); Ln(52, -26); g.closePath(); M(-21, -46); Ln(-21, -64); Ln(21, -64); Ln(21, -46); g.closePath();
+    M(-23, -64); g.arc(cx, yb - 64 * s, 23 * s, Math.PI, TAU2); g.closePath(); M(-4, -86); Ln(-4, -94); Ln(4, -94); Ln(4, -86); g.closePath(); M(-3, -94); Ln(0, -128); Ln(3, -94); g.closePath(); g.fill();
+    if (NV > .02) { for (let x = -140; x <= 140; x += 20) lamp(cx + x * s, yb - 11 * s, YR); lamp(cx, yb - 89 * s, YR); lamp(cx - 12 * s, yb - 56 * s, YR); lamp(cx + 12 * s, yb - 56 * s, YR); } };
+  const wheel = (cx, yb, s) => { const R = 44, hx = cx, hy = yb - (R + 10) * s, rot = T * .03; g.strokeStyle = css(SKC); g.lineWidth = Math.max(1, 1.5 * s); g.beginPath(); g.arc(hx, hy, R * s, 0, TAU2); g.moveTo(hx + R * .55 * s, hy); g.arc(hx, hy, R * .55 * s, 0, TAU2);
+    for (let k = 0; k < 12; k++) { const a = rot + k * Math.PI / 6; g.moveTo(hx, hy); g.lineTo(hx + Math.cos(a) * R * s, hy + Math.sin(a) * R * s); }
+    g.moveTo(hx - 30 * s, yb); g.lineTo(hx, hy); g.lineTo(hx + 30 * s, yb); g.moveTo(hx - 18 * s, yb - 16 * s); g.lineTo(hx + 18 * s, yb - 16 * s); g.stroke();
+    g.fillStyle = css(SKC); g.beginPath(); for (let k = 0; k < 12; k++) { const a = rot + k * Math.PI / 6, gx = hx + Math.cos(a) * R * s, gy = hy + Math.sin(a) * R * s; circ(gx, gy + 3.6 * s, 3.4 * s); if (NV > .02) lamp(gx, gy + 3.6 * s, YR); } g.fill(); };
+  const qy = (y0, cy, y1, t) => (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1;
+  const bridge = (cx, s) => { const dy = YR + 9 * s, top = dy - 66 * s, base = YR + 18 * s, tp = top - 2 * s, xl = cx - 115 * s, xr = cx + 115 * s, E = 215 * s; g.fillStyle = css(SKC); g.beginPath();
+    for (const sg of [-1, 1]) { const px = cx + sg * 115 * s; g.rect(px - 11 * s, top, 22 * s, base - top); g.moveTo(px - 14 * s, top); g.lineTo(px + 14 * s, top); g.lineTo(px + 10 * s, top - 6 * s); g.lineTo(px - 10 * s, top - 6 * s); g.closePath();
+      g.moveTo(px - 6 * s, dy + 5 * s); g.lineTo(px - 6 * s, dy - 14 * s); g.arc(px, dy - 14 * s, 6 * s, Math.PI, TAU2); g.lineTo(px + 6 * s, dy + 5 * s); g.closePath(); }
+    g.fill("evenodd"); g.fillRect(cx - E, dy, 2 * E, 3.6 * s);
+    g.strokeStyle = css(SKC); g.lineWidth = Math.max(1, 1.3 * s); const cy = 2 * (dy - 13 * s) - tp; g.beginPath(); g.moveTo(xl, tp); g.quadraticCurveTo(cx, cy, xr, tp);
+    for (const sg of [-1, 1]) { const x0 = cx + sg * 115 * s, x1 = cx + sg * E, y1 = dy - 2 * s, c1 = (tp + y1) / 2 + 14 * s; g.moveTo(x0, tp); g.quadraticCurveTo((x0 + x1) / 2, c1, x1, y1); }
+    g.stroke(); g.lineWidth = Math.max(.6, .8 * s); g.beginPath();
+    for (let x = xl + 9 * s; x < xr - 5 * s; x += 10 * s) { g.moveTo(x, qy(tp, cy, tp, (x - xl) / (xr - xl))); g.lineTo(x, dy); }
+    for (const sg of [-1, 1]) { const x0 = cx + sg * 115 * s, x1 = cx + sg * E, y1 = dy - 2 * s, c1 = (tp + y1) / 2 + 14 * s; for (let k = 1; k < 9; k++) { const t2 = k / 9; g.moveTo(x0 + (x1 - x0) * t2, qy(tp, c1, y1, t2)); g.lineTo(x0 + (x1 - x0) * t2, dy); } }
+    g.stroke();
+    if (NV > .02) { for (let x = -E + 6 * s; x <= E; x += 17 * s) lamp(cx + x, dy - 3 * s, dy + 6 * s); for (let x = xl + 20 * s; x < xr; x += 30 * s) lamp(x, qy(tp, cy, tp, (x - xl) / (xr - xl)), dy + 6 * s); } };
+  const castle = (x, y, s) => { const body = tn(mixC([236, 230, 224], SKC, .25)); g.fillStyle = css(body); g.beginPath(); g.rect(x - 40 * s, y - 9 * s, 80 * s, 10 * s);
+    for (const [dx, h] of [[-36, 17], [-18, 14], [0, 24], [18, 14], [36, 17]]) { g.moveTo(x + (dx - 5) * s, y - 8 * s); g.lineTo(x + dx * s, y - (8 + h) * s); g.lineTo(x + (dx + 5) * s, y - 8 * s); g.closePath(); }
+    g.rect(x + 58 * s, y - 40 * s, 10 * s, 41 * s); g.moveTo(x + 56 * s, y - 40 * s); g.lineTo(x + 63 * s, y - 70 * s); g.lineTo(x + 70 * s, y - 40 * s); g.closePath(); g.rect(x + 46 * s, y - 20 * s, 12 * s, 21 * s); g.moveTo(x + 44 * s, y - 20 * s); g.lineTo(x + 52 * s, y - 33 * s); g.lineTo(x + 60 * s, y - 20 * s); g.closePath(); g.fill(); };
+  const house = (x, yb, w, h, rh2, ci, s, gab) => { const wc = [[238, 208, 160], [232, 176, 164], [236, 226, 196], [176, 202, 182], [224, 192, 172]][ci];
+    g.fillStyle = kc(wc); g.fillRect(x, yb - h * s, w * s, h * s); g.fillStyle = kc([188, 108, 94]); g.beginPath(); if (gab) { g.moveTo(x - 2 * s, yb - h * s); g.lineTo(x + w * s * .2, yb - (h + rh2 * .7) * s); g.quadraticCurveTo(x + w * s * .5, yb - (h + rh2 * 1.5) * s, x + w * s * .8, yb - (h + rh2 * .7) * s); g.lineTo(x + w * s + 2 * s, yb - h * s); } else { g.moveTo(x - 2 * s, yb - h * s); g.lineTo(x + w * s / 2, yb - (h + rh2) * s); g.lineTo(x + w * s + 2 * s, yb - h * s); } g.closePath(); g.fill();
+    const wcol = css(mixC(tn([84, 92, 120]), [255, 206, 118], NV)); g.fillStyle = wcol; for (const fx of [.2, .62]) { g.fillRect(x + w * s * fx, yb - (h - 5) * s, 4.2 * s, 6 * s); if (NV > .02) lamp(x + w * s * fx + 2.1 * s, yb - (h - 8) * s, YR); } };
+  const church = (x, yb, s) => { g.fillStyle = kc([236, 226, 200]); g.fillRect(x - 15 * s, yb - 30 * s, 30 * s, 30 * s); g.fillRect(x - 6 * s, yb - 58 * s, 12 * s, 58 * s);
+    g.fillStyle = kc([128, 156, 146]); g.beginPath(); g.moveTo(x - 7 * s, yb - 58 * s); g.bezierCurveTo(x - 11 * s, yb - 64 * s, x - 3 * s, yb - 66 * s, x - 1.6 * s, yb - 78 * s); g.lineTo(x + 1.6 * s, yb - 78 * s); g.bezierCurveTo(x + 3 * s, yb - 66 * s, x + 11 * s, yb - 64 * s, x + 7 * s, yb - 58 * s); g.closePath(); g.fill();
+    g.fillStyle = kc([160, 130, 90]); g.fillRect(x - .7 * s, yb - 90 * s, 1.4 * s, 12 * s); g.fillRect(x - 3 * s, yb - 86 * s, 6 * s, 1.3 * s); g.fillStyle = css(mixC(tn([84, 92, 120]), [255, 206, 118], NV)); g.fillRect(x - 2 * s, yb - 50 * s, 4 * s, 7 * s); if (NV > .02) lamp(x, yb - 47 * s, YR); };
+  const village = (x0, yb, s) => { for (const [dx, h] of [[40, 17], [118, 20], [170, 14]]) tree(x0 + dx * s, yb, h * s + 8, 8 * s + 3, false); church(x0 + 98 * s, yb, s);
+    [[0, 30, 22, 14, 0, 0], [34, 26, 28, 12, 1, 1], [64, 32, 22, 16, 2, 0], [118, 28, 25, 13, 3, 1], [150, 34, 21, 15, 4, 0], [186, 28, 26, 12, 0, 1]].forEach(([dx, w, h, r2, ci, gb]) => house(x0 + dx * s, yb, w, h, r2, ci, s, gb)); };
+  // a helyszín: a Csillagfény Bár tóparti, fehér fa szertartás-pergolája (vékony fehér vonalak, függönyök, székek, lombos fák, fűzfa)
+  const pergola = (cx, yb, s) => { const NW = NV, wt = mixC(tn([252, 250, 245]), [226, 228, 250], NW * .72), wsh = mixC(tn([214, 214, 214]), [120, 126, 176], NW * .5), P = (x) => cx + x * s, Yv = (y) => yb + y * s;
+    const lf = css(mixC(tn([150, 188, 120]), SKC, .2)); g.fillStyle = lf; g.beginPath(); g.ellipse(cx, yb, 330 * s, 6 * s, 0, 0, TAU2); g.fill();
+    // lombos fák és fűzfa
+    const big = (x, h, r) => tree(P(x), yb + 2 * s, h * s, r * s, false);
+    big(-318, 128, 44); big(-262, 92, 30); big(318, 138, 46); big(268, 96, 32);
+    { const wx = P(-352), wy = Yv(-104), wc = css(mixC(TRC, SKC, .06)); g.fillStyle = wc; g.beginPath(); circ(wx, wy, 34 * s); circ(wx - 20 * s, wy + 14 * s, 26 * s); circ(wx + 22 * s, wy + 12 * s, 26 * s); g.fill();
+      g.strokeStyle = css(mixC(TRC, [140, 176, 120], .25 * (1 - NW)), .9); g.lineWidth = Math.max(.8, 1.1 * s); g.lineCap = "round"; g.beginPath(); for (let k = -5; k <= 5; k++) { const x0 = wx + k * 7 * s, sw = Math.sin(T * .7 + k) * 1.6 * s; g.moveTo(x0, wy + 22 * s - Math.abs(k) * .8 * s); g.quadraticCurveTo(x0 + sw, wy + 52 * s, x0 + sw * 1.6, yb - 6 * s - (k & 1) * 10 * s); } g.stroke(); }
+    // tető alatti árnyék + a mögötte lévő táj átüt
+    g.fillStyle = css(wsh, .16); g.fillRect(P(-246), Yv(-58), 492 * s, 56 * s);
+    g.fillStyle = css(wsh, .1); g.fillRect(P(-62), Yv(-92), 124 * s, 34 * s);
+    // székek: két blokk, középen folyosó
+    g.fillStyle = css(wt, .96); g.strokeStyle = css(wsh, .5); g.lineWidth = Math.max(.5, .6 * s);
+    for (const [ry, cs, n] of [[-9, .72, 15], [-4, .86, 16], [2, 1, 17]]) for (const sg of [-1, 1]) for (let k = 0; k < n; k++) { const x = sg * (20 + k * 13.2 * cs), cw = 5 * s * cs; g.fillRect(P(x) - cw / 2, Yv(ry) - 6.4 * s * cs, cw, 1.1 * s * cs); g.fillRect(P(x) - cw / 2, Yv(ry) - 6.4 * s * cs, .9 * s * cs, 6.4 * s * cs); g.fillRect(P(x) - cw / 2, Yv(ry) - 2.6 * s * cs, cw, 1 * s * cs); }
+    // oszlopok
+    g.fillStyle = css(wt); const post = (x, h, w = 3) => g.fillRect(P(x) - w * s / 2, Yv(-h), w * s, h * s);
+    for (const sg of [-1, 1]) { for (const x of [246, 168, 62]) post(sg * x, 58, x === 62 ? 3.4 : 3); post(sg * 50, 92, 3.2); }
+    // tartók / rácsos szarufák
+    g.fillStyle = css(wt); for (const sg of [-1, 1]) { g.fillRect(sg > 0 ? P(62) : P(-250), Yv(-60), 188 * s, 2.6 * s); g.fillRect(sg > 0 ? P(62) : P(-250), Yv(-63.4), 188 * s, 1.1 * s); for (let x = 70; x < 250; x += 11) g.fillRect(P(sg * x) - .6 * s, Yv(-66.4), 1.2 * s, 3.4 * s); }
+    g.fillRect(P(-66), Yv(-93.5), 132 * s, 2.4 * s); g.fillRect(P(-66), Yv(-97), 132 * s, 1 * s);
+    g.strokeStyle = css(wt); g.lineWidth = Math.max(.8, 1.7 * s); g.lineCap = "butt"; g.beginPath(); g.moveTo(P(-70), Yv(-94)); g.lineTo(P(0), Yv(-116)); g.lineTo(P(70), Yv(-94)); g.stroke();
+    g.lineWidth = Math.max(.5, .9 * s); g.beginPath(); for (let x = -56; x <= 56; x += 14) { g.moveTo(P(x), Yv(-95)); g.lineTo(P(x), Yv(-112 + Math.abs(x) * .31)); } g.moveTo(P(-34), Yv(-105)); g.lineTo(P(34), Yv(-105)); g.stroke();
+    g.lineWidth = Math.max(.6, 1.2 * s); g.beginPath(); for (const sg of [-1, 1]) { g.moveTo(P(sg * 168), Yv(-60)); g.lineTo(P(sg * 200), Yv(-78) + 0); g.moveTo(P(sg * 50), Yv(-84)); g.lineTo(P(sg * 78), Yv(-64)); } g.stroke();
+    // összefogott függönyök
+    const cur = (x, h) => { g.fillStyle = css(mixC(wt, [255, 255, 255], .2 * (1 - NW)), .88); g.beginPath(); g.moveTo(P(x - 7), Yv(-60)); g.lineTo(P(x + 7), Yv(-60)); g.quadraticCurveTo(P(x + 4), Yv(-42), P(x + 1.5), Yv(-32)); g.quadraticCurveTo(P(x + 11), Yv(-20), P(x + 9), Yv(-60 + h)); g.lineTo(P(x - 9), Yv(-60 + h)); g.quadraticCurveTo(P(x - 11), Yv(-20), P(x - 1.5), Yv(-32)); g.quadraticCurveTo(P(x - 4), Yv(-42), P(x - 7), Yv(-60)); g.closePath(); g.fill(); };
+    for (const sg of [-1, 1]) { cur(sg * 242, 56); cur(sg * 64, 56); }
+    // meleg fények a gerendák mentén + csillagfény a tető alatt és fölötte
+    if (NW > .02) { for (let x = -246; x <= 246; x += 12) { if (Math.abs(x) < 64) continue; lamp(P(x), Yv(-57.5 + Math.sin(x * .5) * .6), YR + 2); } for (let x = -66; x <= 66; x += 11) lamp(P(x), Yv(-91), YR + 2); for (let x = -60; x <= 60; x += 15) lamp(P(x), Yv(-95 - (60 - Math.abs(x)) * .36 + 14), YR + 2);
+      g.fillStyle = "rgb(255,236,176)"; for (let k = 0; k < 46; k++) { const hx = Math.sin(k * 12.9898) * 43758.5453, hy = Math.sin(k * 78.233) * 24634.6345, rx = hx - Math.floor(hx), ry = hy - Math.floor(hy), x = (rx - .5) * 500, y = -118 + ry * 70, a = NW * (.35 + .65 * Math.pow(Math.sin(T * (1 + rx * 1.6) + k * 2.3), 2)); if (y > -64 && Math.abs(x) > 64 && y > -62) continue; g.globalAlpha = a; g.beginPath(); g.arc(P(x), Yv(y), (.7 + ry * .8) * Math.max(.8, s), 0, TAU2); g.fill(); } g.globalAlpha = 1; glow(cx, Yv(-62), 300 * s, [255, 206, 130], .17 * NW, 1, .42); } };
+  const SC = [[56, 104, 172], [246, 248, 250]];
+  const kiosk = (x0, yb, s) => { const tk0 = TKV; TKV = Math.min(TKV, .38); const B = (x, y, w, h, c) => { g.fillStyle = kc(c); g.fillRect(x0 + x * s, yb + y * s, w * s, h * s); }, BL = SC[0], WH = SC[1], DK = [44, 46, 58];
+    for (const [tx, h, r, pop] of [[-22, 48, 18, 0], [10, 62, 10, 1], [58, 54, 20, 0], [96, 66, 11, 1], [136, 50, 18, 0], [170, 60, 10, 1]]) tree(x0 + tx * s, yb - 8 * s, h * s, r * s, pop);
+    g.fillStyle = kc([236, 222, 190]); g.beginPath(); g.ellipse(x0 + 78 * s, yb - 1, 100 * s, 5 * s, 0, 0, TAU2); g.fill();
+    B(-4, -10, 158, 3.2, BL); B(-4, -6.8, 158, 6.8, [34, 54, 92]); for (let k = 0; k < 4; k++) B(-2 + k * 1.5, -6.4 + k * 1.8, 154 - k * 3, 1.3, k % 2 ? [88, 138, 202] : [72, 124, 192]);
+    for (let i = 0; i < 14; i++) B(i * 4, -34, 4, 24, i % 2 ? WH : BL); B(-2, -36.5, 60, 3, [228, 232, 236]); B(14, -29, 22, 12, DK); B(16, -17.5, 22, 2, [40, 84, 150]);
+    g.fillStyle = kc([150, 160, 180]); g.beginPath(); g.moveTo(x0 + 14 * s, yb - 29 * s); g.lineTo(x0 + 38 * s, yb - 29 * s); g.lineTo(x0 + 35 * s, yb - 35 * s); g.lineTo(x0 + 17 * s, yb - 35 * s); g.closePath(); g.fill(); B(2, -22, 10, 9, DK);
+    for (let i = 0; i < 23; i++) B(58 + i * 4, -44, 4, 34, i % 2 ? WH : BL); B(56, -47.5, 98, 3.4, [228, 232, 236]); B(82, -39, 66, 17, [92, 66, 48]); B(80, -22, 70, 3, [40, 84, 150]); B(80, -41, 2.2, 22, BL); B(147, -41, 2.2, 22, BL); B(60, -38, 18, 12, DK);
+    B(92, -35, 5, 8, [200, 176, 130]); B(104, -35, 4, 9, [180, 150, 110]); B(116, -34, 6, 7, [210, 190, 150]); B(130, -35, 4, 8, [190, 160, 120]); if (NV > .05) { g.globalAlpha = NV * .5; B(82, -39, 66, 17, [255, 196, 110]); g.globalAlpha = 1; }
+    B(90, -52.5, 62, 1.2, BL); B(90, -52.5, 1.2, 5, BL); B(150, -52.5, 1.2, 5, BL);
+    const sign = (cx, cy, rx, ry, fs) => { g.fillStyle = css(mixC(tn([252, 252, 255]), [247, 236, 212], NV * .92)); g.strokeStyle = css(mixC(tn([48, 92, 160]), [30, 62, 122], NV)); if (NV > .05) glow(x0 + cx * s, yb + cy * s, rx * s * 1.25, [255, 190, 110], .1 * NV); g.lineWidth = Math.max(.8, .9 * s); g.beginPath(); g.ellipse(x0 + cx * s, yb + cy * s, rx * s, ry * s, 0, 0, TAU2); g.fill(); g.stroke();
+      g.fillStyle = css(mixC(tn([44, 96, 168]), [22, 52, 112], NV)); g.strokeStyle = g.fillStyle; g.lineWidth = Math.max(.4, fs * s * .045); g.font = `${Math.max(6, fs * s)}px "Pinyon Script",cursive`; g.textAlign = "center"; g.textBaseline = "middle"; g.strokeText("Kacsakő", x0 + (cx - rx * .06) * s, yb + (cy - ry * .12) * s); g.fillText("Kacsakő", x0 + (cx - rx * .06) * s, yb + (cy - ry * .12) * s);
+      g.strokeStyle = kc([48, 92, 160]); g.lineWidth = Math.max(.6, .7 * s); g.beginPath(); g.ellipse(x0 + (cx + rx * .56) * s, yb + (cy + ry * .42) * s, rx * .17 * s, ry * .13 * s, 0, 0, TAU2); g.ellipse(x0 + (cx + rx * .56) * s, yb + (cy + ry * .42) * s, rx * .3 * s, ry * .22 * s, 0, .2, 4.6); g.stroke(); };
+    B(27, -39, 1.6, 4, BL); B(41, -39, 1.6, 4, BL); sign(34, -44, 17, 6.5, 9); B(110, -53, 1.6, 4, BL); B(134, -53, 1.6, 4, BL); sign(122, -60, 28, 10.5, 15);
+    if (NV > .02) { for (let x = 0; x <= 152; x += 8) { lamp(x0 + x * s, yb + (x < 58 ? -35.5 : -46.5) * s + Math.sin(x * .8) * 1.2 * s, YR); } } TKV = tk0; };
+  const park = (pc, s, off1, W2) => { const Y = () => YR - 1, wob = Math.sin(T * 2.2);
+    const body = (c) => tn(mixC(c, SKC, .12));
+    if (!nar) { const mx = pc - 70 * s, my = Y(mx) + 4 * s; g.fillStyle = css(body([238, 228, 208])); g.fillRect(mx - 45 * s, my - 18 * s, 90 * s, 20 * s); g.fillStyle = css(body([168, 118, 104])); g.beginPath(); g.moveTo(mx - 51 * s, my - 18 * s); g.lineTo(mx - 38 * s, my - 29 * s); g.lineTo(mx + 38 * s, my - 29 * s); g.lineTo(mx + 51 * s, my - 18 * s); g.closePath(); g.fill();
+      g.fillStyle = css(body([244, 236, 218])); g.beginPath(); g.moveTo(mx - 13 * s, my - 18 * s); g.lineTo(mx - 13 * s, my - 26 * s); g.lineTo(mx, my - 37 * s); g.lineTo(mx + 13 * s, my - 26 * s); g.lineTo(mx + 13 * s, my - 18 * s); g.closePath(); g.fill();
+      g.fillStyle = css(mixC(tn([84, 92, 120]), [255, 206, 118], NV)); for (const wx of [-38, -26, -14, 8, 20, 32]) { g.fillRect(mx + wx * s, my - 13 * s, 4 * s, 6 * s); } g.fillRect(mx - 2 * s, my - 15 * s, 4 * s, 7 * s); }
+    const tx = [pc + 4 * s, pc + 36 * s, pc + 66 * s], tc = [[222, 214, 176], [198, 206, 160], [232, 204, 160]];
+    for (let k = 0; k < 3; k++) { const ty = Y(tx[k]) + 2 * s, ts = s * (k === 1 ? 1.1 : .95); g.fillStyle = css(body(tc[k])); g.beginPath(); g.moveTo(tx[k] - 14 * ts, ty); g.lineTo(tx[k], ty - 21 * ts); g.lineTo(tx[k] + 14 * ts, ty); g.closePath(); g.fill(); g.fillStyle = css(tn([70, 64, 70])); g.beginPath(); g.moveTo(tx[k] - 3.8 * ts, ty); g.lineTo(tx[k], ty - 10 * ts); g.lineTo(tx[k] + 3.8 * ts, ty); g.closePath(); g.fill(); }
+    const fx = pc + 100 * s, fy = Y(fx) + 2 * s; { const fx0 = pc - (nar ? 28 : 128) * s, fy0 = Y(fx0) + 2 * s; g.fillStyle = css(tn([160, 160, 168])); g.fillRect(fx0 - .7 * s, fy0 - 46 * s, 1.4 * s, 46 * s); g.fillStyle = css(tn([214, 90, 84])); g.beginPath(); g.moveTo(fx0 + .7 * s, fy0 - 45 * s); g.quadraticCurveTo(fx0 + 9 * s, fy0 + (-44 + wob * 1.2) * s, fx0 + (19 + wob * 1.5) * s, fy0 + (-41 + wob * 2) * s); g.quadraticCurveTo(fx0 + 9 * s, fy0 + (-39 + wob) * s, fx0 + .7 * s, fy0 - 38 * s); g.closePath(); g.fill(); }
+    glow(fx, fy - 7 * s, 22 * s, [255, 170, 70], .26 + .5 * NV); g.fillStyle = css(tn([112, 104, 110])); g.beginPath(); for (let k = 0; k < 6; k++) circ(fx + Math.cos(k * 1.05) * 5 * s, fy - 1 + Math.sin(k * 1.05) * 1.6 * s, 1.5 * s); g.fill();
+    const fl = Math.sin(T * 13) * 1.4 + Math.sin(T * 8.3) * 1.1; g.fillStyle = "rgba(255,172,68,.95)"; g.beginPath(); g.moveTo(fx - 4 * s, fy); g.quadraticCurveTo(fx - 4.5 * s, fy - 8 * s, fx + fl * .5 * s, fy - (15 + fl) * s); g.quadraticCurveTo(fx + 4.5 * s, fy - 8 * s, fx + 4 * s, fy); g.closePath(); g.fill(); g.fillStyle = "rgba(255,230,150,.95)"; g.beginPath(); g.moveTo(fx - 2 * s, fy); g.quadraticCurveTo(fx - 2 * s, fy - 5 * s, fx + fl * .3 * s, fy - (9 + fl * .6) * s); g.quadraticCurveTo(fx + 2 * s, fy - 5 * s, fx + 2 * s, fy); g.closePath(); g.fill();
+    g.lineCap = "round"; g.lineWidth = Math.max(1, 1.5 * s); for (let k = 0; k < 8; k++) { g.strokeStyle = css([200, 198, 206], .3 * (1 - k / 8)); g.beginPath(); g.moveTo(fx + Math.sin(T * .8 + (k - 1) * .7) * (k - 1) * 1.6 * s, fy - (15 + (k - 1) * 5.5) * s); g.lineTo(fx + Math.sin(T * .8 + k * .7) * k * 1.6 * s, fy - (15 + k * 5.5) * s); g.stroke(); }
+    if (NV > .05) { g.fillStyle = "rgb(255,200,104)"; for (let k = 0; k < 7; k++) { const ph = (T * .6 + k * .31) % 1; g.globalAlpha = (1 - ph) * NV; g.beginPath(); g.arc(fx + Math.sin(k * 7 + ph * 5) * 9 * s * ph, fy - 14 * s - ph * 36 * s, 1.1 * s + .3, 0, TAU2); g.fill(); } g.globalAlpha = 1; } };
+  // a Duna: gradiens, hullámfodrok, a nap/hold fényoszlopa, a lámpák tükröződése, kavicshajítás
+  const river = (yR, rh, W2) => { const q = g.createLinearGradient(0, yR, 0, yR + rh); q.addColorStop(0, css(mixC(mixK(C.rT, TAU), DW.riT, DAWN))); q.addColorStop(1, css(mixC(mixK(C.rB, TAU), DW.riB, DAWN))); g.fillStyle = q; g.fillRect(0, yR, W2, rh + 80);
+    g.fillStyle = css(RIPC, .22); g.fillRect(0, yR, W2, 1.2);
+    for (let par = 0; par < 2; par++) { g.strokeStyle = css(RIPC, .3 * (.65 + .35 * Math.sin(T * 1.3 + par * 3))); g.lineWidth = 1.2; g.beginPath(); for (let k = par; k < rp.length; k += 2) { const o = rp[k], y = yR + 5 + (rh - 10) * Math.pow(o.d, 1.3), x = ((((o.x + T * o.sp * (.3 + o.d) - camX * kk(1 + .45 * o.d)) % (W2 + 80)) + W2 + 80) % (W2 + 80)) - 40, l = o.l * (.5 + o.d); g.moveTo(x, y); g.lineTo(x + l, y); } g.stroke(); } };
+  const refl = (x, c, al, w, yR, rh) => { if (al < .02) return; g.fillStyle = css(c); for (let j = 0; j < 14; j++) { const f = j / 13, y = yR + 3 + (rh - 8) * f, ww = w * (.35 + f * .9) * (.75 + .25 * Math.sin(T * 1.7 + j * 2.1)), xo = Math.sin(T * .9 + j * 1.3) * (2 + f * 4); g.globalAlpha = al * (1 - f * .4) * (.55 + .45 * Math.pow(Math.sin(T * 2.3 + j * 1.7), 2)); g.fillRect(x + xo - ww / 2, y, ww, 1.4 + f * 1.6); } g.globalAlpha = 1; };
+  const flush = (yR, rh) => { if (NV > .02 && LT.length) { g.fillStyle = "rgb(255,208,128)"; g.globalAlpha = .2 * NV; g.beginPath(); for (let k = 0; k < LT.length; k += 3) circ(LT[k], LT[k + 1], 3.6); g.fill(); g.globalAlpha = NV; g.beginPath(); for (let k = 0; k < LT.length; k += 3) circ(LT[k], LT[k + 1], 1.25); g.fill();
+      g.globalAlpha = .38 * NV; for (let k = 0; k < LT.length; k += 3) { const y2 = 2 * LT[k + 2] - LT[k + 1], sh = Math.sin(T * 2 + k); if (y2 > yR + rh) continue; g.fillRect(LT[k] - .7 + sh * 1.2, y2, 1.4, 4 + Math.abs(sh) * 4); } g.globalAlpha = 1; } LT.length = 0; };
+  const skip = (kx, yR, rh) => { const col = RIPC;
+    if (REDUCED) { g.strokeStyle = css(col, .4); g.lineWidth = 1; for (let k = 0; k < 3; k++) { g.beginPath(); g.ellipse(kx - 60 * u, yR + rh * .45, (8 + k * 8) * u, (2.4 + k * 2.4) * u, 0, 0, TAU2); g.stroke(); } return; }
+    if (!stone && T > nextStone && kx > W * .1 && kx < W * .92) { const n = 3 + (Math.random() * 3 | 0), sx = Math.max(24, kx - 170 * u), y0 = yR + rh * .94, dx = Math.min(W * .3, 300), dy = rh * .74, tot = (1 - Math.pow(.62, n)) / .38, xs = [sx], ys = [y0], ts = [0]; let tt = 0;
+      for (let k = 1; k <= n; k++) { const f = (1 - Math.pow(.62, k)) / .38 / tot; xs.push(sx + dx * f); ys.push(y0 - dy * Math.pow(f, .9)); tt += .62 * Math.pow(.8, k - 1); ts.push(tt); } stone = { t0: T, xs, ys, ts, n, landed: 1 }; }
+    if (stone) { const tt = T - stone.t0, n = stone.n; while (stone.landed <= n && tt >= stone.ts[stone.landed]) { rips.push({ x: stone.xs[stone.landed], y: stone.ys[stone.landed], t0: T }); stone.landed++; }
+      if (tt >= stone.ts[n]) { stone = null; nextStone = T + 6 + Math.random() * 6; } else { let j = 1; while (tt > stone.ts[j]) j++; const f = (tt - stone.ts[j - 1]) / (stone.ts[j] - stone.ts[j - 1]), x = lerp(stone.xs[j - 1], stone.xs[j], f), y = lerp(stone.ys[j - 1], stone.ys[j], f) - 4 * f * (1 - f) * 26 * Math.pow(.62, j - 1) * (.5 + u * .5);
+        g.fillStyle = css(tn([88, 90, 102])); g.beginPath(); g.ellipse(x, y, 3.4, 1.7, -.2, 0, TAU2); g.fill(); } }
+    rips = rips.filter(r => T - r.t0 < 1.8); g.lineWidth = 1.1; for (const r of rips) { const a = (T - r.t0) / 1.8, rx = (4 + a * 30) * (.6 + u * .4); g.strokeStyle = css(col, .6 * (1 - a)); g.beginPath(); g.ellipse(r.x, r.y, rx, rx * .3, 0, 0, TAU2); g.stroke(); if (a > .18) { g.strokeStyle = css(col, .4 * (1 - a)); g.beginPath(); g.ellipse(r.x, r.y, rx * .55, rx * .165, 0, 0, TAU2); g.stroke(); } } };
+  function scene(bv, W2) { g.globalAlpha = 1; const yb = YR + 1, vs = nar ? .8 : u, ks = Math.max(1, 1.3 * u), cx = (w) => (w + 60) * u * hc - lx(1), vx = TRV * 1.25 + (nar ? -W2 * .78 : W2 * .01) - lx(1), kx0 = vx + 228 * vs, cs = nar ? .8 : 1, ps = nar ? .72 : 1.15 * u, pgx = TRV * 1.25 + (nar ? .5 : .67) * W2 - lx(1);
+    const wX = (nar ? cx(110) : W2 * .055 - lx(1)), bX = (nar ? cx(450) : W2 * .42 - lx(1)), pX = (nar ? W2 * .8 : W2 * .21) - lx(1);
+    if (wX > -90 && wX < W2 + 90) wheel(wX, yb, u * (nar ? .66 : .85)); if (pX > -240 && pX < W2 + 240) parl(pX, yb, u * (nar ? .62 : .72));
+    { const pcx = (nar ? .6 : .8) * W2 + .58 * TRV - lx(1); if (pcx > -260 && pcx < W2 + 260) park(pcx, Math.max(.8, u), 0, W2); }
+    if (vx < W2 + 20) { village(vx, yb, vs); kiosk(kx0, yb - 1, ks); }
+    if (pgx > -330 * ps && pgx < W2 + 400 * ps) pergola(pgx, yb, ps);
+    river(YR, RH, W2); refl(sunRX, sunRC, sunRA * .65, 8 * u, YR, RH); refl(W2 * .17, [225, 232, 255], moonRA * .5, 6 * u, YR, RH);
+    if (bX > -300 && bX < W2 + 300) bridge(bX, u * (nar ? .58 : .74)); flush(YR, RH); if (vx < W2) skip(kx0 + 40 * ks, YR, RH); g.globalAlpha = 1; }
+  const GL = K("#fcfaf5", "#fff0e2", "#fbeaf0"); let glassKey = "";
+  let shown = false, sunRX = 0, sunRA = 0, sunRC = [255, 240, 200], moonRA = 0;
+  function draw(t, tau, sy, px, dawn = 0, py = 0) {
+    const first = !shown; if (first) { shown = true; cv.style.opacity = 1; updMax(); }
+    g.setTransform(D, 0, 0, D, 0, 0); const yH = H * .8, U = Math.min(W, H), hz = mixC(mixK(C.hz, tau), DW.hz, dawn), bv = 1 - cl((tau - .45) / .5);
+    { const gc = mixK(GL, Math.min(tau, 1.999)), gk = (gc[0] | 0) + "," + (gc[1] | 0) + "," + (gc[2] | 0); if (gk !== glassKey) { glassKey = gk; document.documentElement.style.setProperty("--glass", `rgba(${gk},.74)`); } }
+    { const dt = Math.min(.1, Math.max(.001, t - lastT)); DTt = dt; if ((frameN++ % 3) === 0) gatherTxt(); lastT = t; const tg = camTarget(sy); camX = (first || REDUCED) ? tg : camX + (tg - camX) * (1 - Math.exp(-dt * 8)); const pe = 1 - Math.exp(-dt * 3.6), on = FINE && !REDUCED; PMX += ((on ? px / W : .5) - PMX) * pe; PMY += ((on ? py / H : .5) - PMY) * pe; SPR = Math.min(1, sy / MAXS); }
+    T = t; TAU = tau; DAWN = dawn; NV = cl((tau - 1.2) / 1); SKC = mixC(mixK(C.sk, tau), nar ? [206, 209, 225] : DW.sk, dawn); { const i = Math.min(2, Math.floor(tau)); TKV = Math.max(lerp(TK[i], TK[i + 1], cl(tau - i)), dawn * .32); }
+    YR = H * (nar ? .875 : .85); RH = H * .935 - YR; SKC = mixC(SKC, hz, .12); TRC = mixC(mixK(C.tr, tau), DW.tr, dawn); RIPC = mixK(C.rp, tau);
+    { const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, css(mixC(mixK(C.top, tau), DW.top, dawn))); q.addColorStop(.36, css(mixC(mixK(C.up, tau), DW.up, dawn))); q.addColorStop(.64, css(mixC(mixK(C.lo, tau), DW.lo, dawn))); q.addColorStop(.8, css(hz)); q.addColorStop(1, css(hz)); g.fillStyle = q; g.fillRect(0, 0, W, H); }
     // csillagok, tejút, hullócsillagok
     const sv = cl((tau - 1.85) / .9);
     if (sv > 0) { g.save(); g.translate(W * .5, H * .3); g.rotate(-Math.atan2(H * .58, W)); glow(0, 0, W * .62, [150, 160, 255], .16 * sv, 1, .2); glow(W * .1, 0, W * .3, [255, 190, 220], .08 * sv, 1, .22); g.restore();
-      for (const s of stars) { const a = sv * (.4 + .6 * Math.sin(t * s.sp + s.ph) ** 2) * (1 - cl((s.y - H * .5) / (H * .28))); if (a < .02) continue; g.globalAlpha = a; g.fillStyle = s.warm ? "#ffe6bd" : "#ffffff";
-        g.beginPath(); g.arc(s.x, s.y, s.r, 0, 6.283); g.fill(); if (s.r > 1.45) { g.globalAlpha = a * .5; g.fillRect(s.x - s.r * 4, s.y - .35, s.r * 8, .7); g.fillRect(s.x - .35, s.y - s.r * 4, .7, s.r * 8); } }
+      for (const s of stars) { const a = sv * (.4 + .6 * Math.sin(t * s.sp + s.ph) ** 2) * (1 - cl((s.y - H * .5) / (H * .28))); if (a < .02) continue; const sx = (((s.x - lx(KS)) % W) + W) % W; g.globalAlpha = a; g.fillStyle = s.warm ? "#ffe6bd" : "#ffffff";
+        g.beginPath(); g.arc(sx, s.y, s.r, 0, 6.283); g.fill(); if (s.r > 1.45) { g.globalAlpha = a * .5; g.fillRect(sx - s.r * 4, s.y - .35, s.r * 8, .7); g.fillRect(sx - .35, s.y - s.r * 4, .7, s.r * 8); } }
       g.globalAlpha = 1;
       if (tau > 2.7 && t > nextShoot && t > 0) { nextShoot = t + 2.2 + Math.random() * 4; shoots.push({ x: W * (.25 + Math.random() * .7), y: H * (.04 + Math.random() * .3), vx: -(360 + Math.random() * 260), vy: 150 + Math.random() * 120, t0: t }); }
       shoots = shoots.filter(o => { const u = (t - o.t0) / .95; if (u >= 1 || u < 0) return false; const x = o.x + o.vx * (t - o.t0), y = o.y + o.vy * (t - o.t0), l = 150 + 90 * Math.sin(Math.PI * u), n = Math.hypot(o.vx, o.vy), tx = x - o.vx / n * l, ty = y - o.vy / n * l, a = Math.sin(Math.PI * u) * sv;
         const q = g.createLinearGradient(x, y, tx, ty); q.addColorStop(0, `rgba(255,255,255,${a.toFixed(3)})`); q.addColorStop(.3, `rgba(190,210,255,${(a * .5).toFixed(3)})`); q.addColorStop(1, "rgba(190,210,255,0)"); g.strokeStyle = q; g.lineWidth = 2; g.lineCap = "round"; g.beginPath(); g.moveTo(x, y); g.lineTo(tx, ty); g.stroke(); glow(x, y, 10, [255, 255, 255], a); return true; }); }
     // nap: a jobb oldalon ereszkedik, és a dombok mögött nyugszik le
-    { const s = cl(tau / 2), x = W * lerp(.84, .7, s), y = lerp(H * .15, yH + H * .07, Math.pow(s, 1.25)), a = 1 - cl((tau - 1.9) / .35), c = s < .5 ? mixC([255, 242, 196], [255, 196, 118], s * 2) : mixC([255, 196, 118], [255, 118, 92], s * 2 - 1);
+    // a felkelő nap balról indul (a scroll tetején), ívben átér a jobb oldali, megszokott helyére
+    { const s = cl(tau / 2), mp = cl(sy / (H * 1.9)), ex = sm(mp), ey = 1 - (1 - mp) * (1 - mp), x0 = W * lerp(.84, .7, s), y0 = lerp(H * .15, yH + H * .07, Math.pow(s, 1.25)),
+        x = lerp(W * (nar ? .12 : .045), x0, ex), y = lerp(H * .75, y0, ey), a = 1 - cl((tau - 1.9) / .35), c0 = s < .5 ? mixC([255, 242, 196], [255, 196, 118], s * 2) : mixC([255, 196, 118], [255, 118, 92], s * 2 - 1), c = mixC(c0, DW.sun, dawn), rs = U * .038 * (1 + .3 * dawn);
       const bloom = cl((tau - .7) / .8) * (1 - cl((tau - 2.25) / .6)); glow(x, yH, W * .7, [255, 142, 104], .5 * bloom, 1, .22); glow(x, yH + H * .02, W * .32, [255, 206, 140], .55 * bloom, 1, .3);
-      glow(x, y, U * .36, c, .8 * a); if (a > 0) { g.globalAlpha = a; g.fillStyle = css(mixC([255, 252, 232], c, .35)); g.beginPath(); g.arc(x, y, U * .038, 0, 6.283); g.fill(); g.globalAlpha = 1; } }
+      if (dawn > .02) { glow(x, H * .74, W * .62, [255, 176, 130], .5 * dawn, 1, .26); glow(x, H * .76, W * .3, [255, 214, 160], .5 * dawn, 1, .3); }
+      // égből legyezőző fénysugarak
+      const rv = Math.pow(dawn, 1.3) * .95;
+      if (rv > .02) { const Rr = Math.max(W, H) * 1.15, q = g.createRadialGradient(x, y, rs, x, y, Rr); q.addColorStop(0, "rgba(255,224,170,.34)"); q.addColorStop(.35, "rgba(255,228,184,.13)"); q.addColorStop(1, "rgba(255,230,190,0)"); g.fillStyle = q;
+        for (let grp = 0; grp < 2; grp++) { g.globalAlpha = rv * (.62 + .38 * Math.sin(t * .55 + grp * 2.4)); g.beginPath();
+          for (let k = grp; k < 12; k += 2) { const an = -Math.PI * (.04 + .92 * k / 11) + Math.sin(t * .13 + k) * .012, hw = .05 + .02 * Math.sin(k * 2.7); g.moveTo(x, y); g.lineTo(x + Math.cos(an - hw) * Rr, y + Math.sin(an - hw) * Rr); g.lineTo(x + Math.cos(an + hw) * Rr, y + Math.sin(an + hw) * Rr); } g.fill(); } g.globalAlpha = 1; }
+      sunRX = x; sunRA = a * (1 - cl((y - yH) / (H * .12))); sunRC = mixC(c, [255, 255, 255], .3);
+      glow(x, y, U * .36 * (1 + .2 * dawn), c, .8 * a); if (a > 0) { g.globalAlpha = a; g.fillStyle = css(mixC(mixC([255, 252, 232], c, .35), [255, 238, 204], dawn * .55)); g.beginPath(); g.arc(x, y, rs, 0, 6.283); g.fill(); g.globalAlpha = 1; } }
     // hold
-    { const mv = sm(cl((tau - 2.15) / .85)); if (mv > 0) { const x = W * .17, y = lerp(yH, H * .2, mv), r = U * .042; glow(x, y, r * 7, [200, 214, 255], .34 * mv); g.globalAlpha = mv; g.fillStyle = "#fdf6de"; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill();
+    { const mv = sm(cl((tau - 2.15) / .85)); moonRA = mv; if (mv > 0) { const x = W * .17, y = lerp(yH, H * .2, mv), r = U * .042; glow(x, y, r * 7, [200, 214, 255], .34 * mv); g.globalAlpha = mv; g.fillStyle = "#fdf6de"; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill();
         g.fillStyle = "rgba(170,160,150,.16)"; for (const [dx, dy, q] of [[-.3, -.2, .22], [.25, .1, .3], [-.1, .4, .16], [.35, -.4, .12]]) { g.beginPath(); g.arc(x + dx * r, y + dy * r, r * q, 0, 6.283); g.fill(); } g.globalAlpha = 1; } }
     // felhők: az alkony fénye alulról festi meg őket
-    { const col = mixK(C.cloud, tau), i = Math.min(2, Math.floor(tau)), ca = lerp(CA[i], CA[i + 1], cl(tau - i));
-      for (const c of clouds) { const x = (((c.x + t * c.v) % 1.5) - .25) * W, y = c.y * H, u = U * .09 * c.s; for (const [dx, dy, q] of c.puffs) { glow(x + dx * u, y + dy * u, u * q * 1.5, col, ca * .8, 2.4, 1); glow(x + dx * u, y + dy * u + u * .3, u * q, hz, ca * .35, 2.2, .8); } } }
+    { const col = mixC(mixK(C.cloud, tau), [255, 228, 208], dawn * .75), i = Math.min(2, Math.floor(tau)), ca = lerp(CA[i], CA[i + 1], cl(tau - i)) + .4 * dawn * (1 - cl(tau));
+      for (const c of clouds) { const x = (((((c.x + t * c.v - lx(KC) / W) % 1.5) + 1.5) % 1.5) - .25) * W, y = c.y * H, u = U * .09 * c.s; for (const [dx, dy, q] of c.puffs) { glow(x + dx * u, y + dy * u, u * q * 1.5, col, ca * .8, 2.4, 1); glow(x + dx * u, y + dy * u + u * .3, u * q, hz, ca * .35, 2.2, .8); } } }
+    // távoli hőlégballonok: lassan sodródnak, picit ringanak
+    if (bv > .02) { const nb = W < 600 ? 1 : 2, bs0 = Math.max(12, Math.min(28, U * .034)), BB = W < 600 ? BALN : BAL;
+      for (let k = 0; k < nb; k++) { const [fx, fy, sc, bc, sc2] = BB[k], r = bs0 * sc, x = (((fx + t * .0007 * (1 + k * .3) - lx(k ? KF : KBB) / W + 1.1 + 3.6) % 1.2) - .1) * W, y = fy * H + ly(k ? KF : KBB) + Math.sin(t * .5 + k * 2.1) * 3;
+        balA[k] += ((hitTxt(x - r * 1.15, y - r * 1.2, x + r * 1.15, y + r * 2.4, 16) ? 0 : 1) - balA[k]) * (1 - Math.exp(-DTt * 3)); if (balA[k] < .02) continue;
+        g.save(); g.translate(x, y); g.rotate(Math.sin(t * .35 + k) * .035); g.globalAlpha = .92 * bv * balA[k];
+        g.fillStyle = css(bc); g.beginPath(); g.arc(0, 0, r, 0, 6.283); g.moveTo(-r * .97, r * .25); g.quadraticCurveTo(-r * .6, r * 1.45, -r * .3, r * 1.6); g.lineTo(r * .3, r * 1.6); g.quadraticCurveTo(r * .6, r * 1.45, r * .97, r * .25); g.closePath(); g.fill();
+        g.save(); g.clip(); g.fillStyle = css(sc2); for (const rx of [.8, .5, .22]) { g.beginPath(); g.ellipse(0, r * .3, r * rx, r * 1.5, 0, 0, 6.283); g.fill(); g.fillStyle = css(rx === .5 ? sc2 : bc); } g.restore();
+        g.strokeStyle = "rgba(120,100,90,.55)"; g.lineWidth = .7; g.beginPath(); g.moveTo(-r * .28, r * 1.6); g.lineTo(-r * .2, r * 1.95); g.moveTo(r * .28, r * 1.6); g.lineTo(r * .2, r * 1.95); g.stroke();
+        g.fillStyle = "#b99a7c"; g.fillRect(-r * .2, r * 1.95, r * .4, r * .26); g.restore(); } }
+    // madárraj: V-alakú, csapkodó szárnyakkal, időnként átszeli az eget
+    if (bv > .02) { if (!flock && t > nextFlock) flock = mkFlock(t, false);
+      if (flock) { const fx = flock.x0 + flock.dir * flock.v * (t - flock.t0) - lx(KF);
+        if (!REDUCED && (fx < -160 || fx > W + 160)) { flock = null; nextFlock = t + 8 + Math.random() * 12; }
+        else { flockA += ((hitTxt(fx - 80, flock.y - 40, fx + 80, flock.y + 40, 12) ? 0 : 1) - flockA) * (1 - Math.exp(-DTt * 3)); g.strokeStyle = css([116, 104, 116], .5 * bv * flockA); g.lineWidth = 1.3; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath();
+          for (const b of flock.b) { const f = Math.sin(t * b.w + b.ph), x = fx + b.dx, y = flock.y + b.dy + Math.sin(t * .5 + b.ph) * 2 + ly(KF), s2 = b.s;
+            g.moveTo(x - s2, y + f * s2 * .75); g.quadraticCurveTo(x - s2 * .45, y - s2 * .3 + f * s2 * .15, x, y); g.quadraticCurveTo(x + s2 * .45, y - s2 * .3 + f * s2 * .15, x + s2, y + f * s2 * .75); } g.stroke(); } } }
     // rétegzett dombok: a távoliak belevesznek az ég színébe, a közeliek sötétek, fenyőkkel
-    { const near = mixK(C.hill, tau), hv = cl((tau - .15) / .6);
-      for (let i = 0; i < 4; i++) { const d = (i + 1) / 4, off = sy * .035 * d + (px / W - .5) * 18 * d + i * 900, col = mixC(hz, near, .16 + d * .8);
-        g.globalAlpha = hv * lerp(.5, 1, cl(tau - 1.6)) * lerp(.7, 1, d); g.fillStyle = css(col); g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W + 8; x += 8) g.lineTo(x, ridge(i, x + off)); g.lineTo(W, H); g.closePath(); g.fill();
+    { const near = mixC(mixK(C.hill, tau), DW.hill, dawn * .55), hv = 1, md = Math.pow(dawn, .8) * .55;
+      for (let i = 0; i < 4; i++) { if (i === 3) { g.save(); g.translate(0, ly(1)); scene(bv, W); g.restore(); } g.save(); g.translate(0, ly(KH[i])); const d = (i + 1) / 4, off = lx(KH[i]) + i * 900, col = mixC(hz, near, [.45, .62, .78, 1][i]); if (i === 3) { col[0] *= .94; col[1] *= .94; col[2] *= .95; }
+        g.globalAlpha = hv * lerp([.5, .5, .7, .92][i], 1, cl(tau - 1.6)) * lerp(.7, 1, d); g.fillStyle = css(col); g.beginPath(); g.moveTo(0, H + 100); for (let x = 0; x <= W + 8; x += 8) g.lineTo(x, ridge(i, x + off)); g.lineTo(W, H + 100); g.closePath(); g.fill();
+        if (md > .02 && i < 3) { g.globalAlpha = 1; for (const o of mist) if (o.L === i) { const mx = (((((o.x + (i % 2 ? -1 : 1) * t * o.v * (1 + i * .5) - lx(KMIST[i]) / W) % 1.4) + 1.4) % 1.4) - .2) * W; glow(mx, ridge(i, mx + off) - H * .006, Math.max(W * .3, 280) * o.s, [255, 246, 236], md, 1, .2); } g.globalAlpha = hv * lerp([.5, .5, .7, .92][i], 1, cl(tau - 1.6)) * lerp(.7, 1, d); }
         if (i > 0) { const sp2 = [0, 46, 34, 26][i], n0 = Math.floor(off / sp2) - 1, n1 = Math.ceil((off + W) / sp2) + 1; g.beginPath();
           for (let n = n0; n <= n1; n++) { const h1 = Math.sin(n * 127.1 + i * 31.7) * 43758.5453, r1 = h1 - Math.floor(h1); if (r1 < .42) continue; const wx = n * sp2 + r1 * sp2 * .8, x = wx - off, y = ridge(i, wx) + 3, hh = (9 + r1 * 16) * (.5 + d * .9), ww = hh * .32;
-            g.moveTo(x - ww, y); g.lineTo(x, y - hh); g.lineTo(x + ww, y); } g.fill(); } }
+            g.moveTo(x - ww, y); g.lineTo(x, y - hh); g.lineTo(x + ww, y); } g.fill(); }
+        g.globalAlpha = 1;
+        if (i === 0 && !nar) { const bw = W * .84, cs = .9 * u; castle(bw - off, ridge(0, bw) + 3, cs); }
+        g.restore(); }
       g.globalAlpha = 1; }
+    // pillangók: késő délelőtt a dombok felett lebegnek
+    { const fa = cl((.55 - dawn) / .35) * bv; if (fa > .02) for (const b of flys) { const x = (b.x + .05 * Math.sin(t * .13 * b.sp + b.ph) + .02 * Math.sin(t * .41 + b.ph * 2)) * W, y = b.y * H + Math.sin(t * .6 * b.sp + b.ph) * H * .02 + Math.sin(t * 1.7 + b.ph) * 4 - sy * .01, fl = .3 + .7 * Math.abs(Math.sin(t * 9 + b.ph)), s2 = b.s;
+        g.save(); g.translate(x, y); g.rotate(Math.cos(t * .6 * b.sp + b.ph) * .4); g.globalAlpha = .85 * fa; g.fillStyle = css(b.c); g.beginPath();
+        for (const m of [-1, 1]) { g.ellipse(m * s2 * .55 * fl, -s2 * .3, s2 * .6 * fl, s2 * .5, m * -.5, 0, 6.283); g.moveTo(m * s2 * .4 * fl + s2 * .4 * fl, s2 * .3); g.ellipse(m * s2 * .4 * fl, s2 * .35, s2 * .4 * fl, s2 * .32, m * .5, 0, 6.283); }
+        g.fill(); g.strokeStyle = "rgba(90,70,70,.7)"; g.lineWidth = 1; g.beginPath(); g.moveTo(0, -s2 * .45); g.lineTo(0, s2 * .5); g.stroke(); g.restore(); } }
     // szentjánosbogarak
     { const fv = cl((tau - 1.35) / .8); if (fv > 0) for (const f of flies) { const a = fv * Math.pow(.5 + .5 * Math.sin(t * f.sp + f.ph), 2); glow((f.x + Math.sin(t * .31 + f.ph) * .03) * W, (f.y + Math.cos(t * .23 + f.ph * 2) * .025) * H, 9, [255, 228, 130], a * .95); } }
   }
-  return { draw };
+  return { draw, skip: () => { nextStone = 0; }, probe: () => ({ camX, maxS: MAXS, trv: TRV, anc: ANC, k: { ridge0: KH[0], ridge1: KH[1], ridge2: KH[2], bank: 1, near: KH[3] } }) };
 })();
 
 /* ---------- élő szereplők: a pár, a kutya és a cica ---------- */
@@ -1095,6 +1280,7 @@ const Cast = (() => {
   let L = 0, peek = 0, dance = 0, hearts = [], lastT = 0, burstDone = false;
   const dog = { x: -200, face: 1, ph: 0, legs: [...dEl.querySelectorAll(".lg")], tl: dEl.querySelector(".tl"), hd: dEl.querySelector(".hd"), er: dEl.querySelector(".er") };
   const cat = { hd: kEl.querySelector(".hd"), tl: kEl.querySelector(".tl"), ey: kEl.querySelector(".ey"), pu: kEl.querySelector(".pu"), a: 0 };
+  let heroQ = -1; const heroEls = [$("#arch"), $(".arch-tag"), $("#crest")];
   let px = innerWidth / 2, py = innerHeight / 2; addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; }, { passive: true });
   function pose(t, S) {
     const bob = Math.sin(t * 1.6) * 3 * L, wx = lerp(452, 446, L), wy = lerp(332, 232, L) + bob, rot = lerp(0, -7, L) + Math.sin(t * 1.1) * 1.5 * L;
@@ -1148,7 +1334,7 @@ const Cast = (() => {
   const setHold = (v) => { if (hold === v) return; hold = v; if (lenis) v ? lenis.stop() : lenis.start(); if (matchMedia("(pointer:coarse)").matches) document.documentElement.classList.toggle("held", v); }, seenH = new Set(), catSpots = ["#invite h2"].map(q => $(q)).filter(Boolean);
   Object.assign(cat, { next: 7, act: null, poke: false, fall: [], pw: kEl.querySelector(".pw"), ar: kEl.querySelector(".ar"), pp: kEl.querySelector(".pp"), sw: kEl.querySelector(".sw"), mo: [...kEl.querySelectorAll(".mo")], mn: kEl.querySelector(".mn"), lean: 0, leanT: 0 }); kEl.style.pointerEvents = "auto"; kEl.style.cursor = "pointer"; kEl.addEventListener("pointerdown", () => { cat.poke = true; });
   function update(time) {
-    if (!document.body.classList.contains("open")) return;
+    if (!document.body.classList.contains("open")) { Sky.draw(REDUCED ? 0 : time / 1000, 0, 0, innerWidth / 2, 1, innerHeight / 2); return; }
     const t = REDUCED ? 0 : time / 1000, dt = Math.min(.05, Math.max(.001, t - lastT)); lastT = t; const vh = innerHeight, vw = innerWidth, sy = scrollY;
     const R = (id) => sec[id].getBoundingClientRect(), inv = R("invite"), det = R("details"), prg = R("program"), cnt = R("count-sec"), rs = R("rsvp"), en = R("end");
     // a pár besétál, ahogy elindul a görgetés
@@ -1223,7 +1409,8 @@ const Cast = (() => {
     { const rw = rEl.offsetWidth; if (ring.on === 2 && t - ring.t > 8) ring.on = 0; rEl.style.opacity = ring.on ? 1 : 0;
       if (ring.on === 1) rEl.style.transform = `translate(${(c + dog.face * 54 * k - rw / 2).toFixed(1)}px,${(-mouthH * .9 + jy).toFixed(1)}px)`; else if (ring.on === 2) rEl.style.transform = `translate(${(ring.x - rw / 2).toFixed(1)}px,0px)`; }
     // égbolt: délelőtt → aranyóra a programnál → alkony az űrlapnál → csillagos este a végén
-    { const gold = sm(cl((vh - prg.top) / (vh * .9))), dusk = sm(cl((vh - rs.top) / (vh * .9))), night = sm(cl((vh * 1.15 - en.top) / (vh * .5))); Sky.draw(t, gold + dusk + night, sy, px); }
+    { const gold = sm(cl((vh - prg.top) / (vh * .9))), dusk = sm(cl((vh - rs.top) / (vh * .9))), night = sm(cl((vh * 1.15 - en.top) / (vh * .5))); Sky.draw(t, gold + dusk + night, sy, px, 1 - sm(cl(sy / (vh * 1.4))), py);
+      if (!REDUCED) { const q = Math.min(sy, vh * 1.15); if (q !== heroQ) { heroQ = q; heroEls[0].style.translate = `0 ${(q * .08).toFixed(2)}px`; heroEls[1].style.translate = `0 ${(-q * .14).toFixed(2)}px`; heroEls[2].style.translate = `0 ${(-q * .18).toFixed(2)}px`; } } }
     // csokordobás a záró résznél: a menyasszony eldobja, a vendég elkaphatja
     if (!REDUCED) { const T = toss, tw = tEl.offsetWidth, th = tEl.offsetHeight; let op = 0, sc = 1, rot = 0;
       if (!inEnd && T.st === "idle") T.n = 0;
@@ -1320,13 +1507,14 @@ const Cast = (() => {
 /* ---------- koszorú az intróhoz, fényfüzér és tűzijáték a záráshoz ---------- */
 {
   let s = 4242; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, cols = ["#8fa283", "#7c9070", "#a9b89c", "#6d8463", "#b9c5ad"], fc = ["#f3d3cc", "#fbf3e4", "#e7b7b5", "#f6e2c8", "#efc4bc"];
-  let o = "";
-  for (let i = 0; i < 96; i++) { const a = i / 96 * 6.283 + (r() - .5) * .05, R = 218 + (r() - .5) * 26, x = Math.cos(a) * R, y = Math.sin(a) * R, rot = a * 180 / Math.PI + 90 + (r() - .5) * 70, sz = 16 + r() * 16;
-    o += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})"><ellipse class="lf" style="--d:${i}" rx="${sz.toFixed(1)}" ry="${(sz * .42).toFixed(1)}" fill="${cols[(r() * 5) | 0]}" fill-opacity="${(.7 + r() * .28).toFixed(2)}"/></g>`; }
-  for (let i = 0; i < 26; i++) { const a = r() * 6.283, R = 218 + (r() - .5) * 22, x = Math.cos(a) * R, y = Math.sin(a) * R, sz = 9 + r() * 15, c = fc[(r() * 5) | 0]; let pt = "";
-    for (let j = 0; j < 6; j++) pt += `<ellipse cx="${(sz * .55).toFixed(1)}" rx="${(sz * .62).toFixed(1)}" ry="${(sz * .42).toFixed(1)}" transform="rotate(${j * 60})" fill="${c}" stroke="#d9a39f" stroke-opacity=".35" stroke-width=".6"/>`;
-    o += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="bl" style="--d:${(a / 6.283 * 96) | 0}">${pt}<circle r="${(sz * .28).toFixed(1)}" fill="#c9a460"/></g></g>`; }
-  $("#wreath").innerHTML = `<svg viewBox="-260 -260 520 520" aria-hidden="true"><circle r="218" fill="none" stroke="#c9a460" stroke-width="1.2" stroke-opacity=".7"/><circle r="205" fill="none" stroke="#c9a460" stroke-width=".6" stroke-opacity=".5" stroke-dasharray="2 5"/><g filter="url(#wc)">${o}</g></svg>`;
+  const G = {
+    sun: `<path d="M-13 5a13 13 0 0 1 26 0"/><path d="M-19 5h38M-9 11q3-3 6 0t6 0t6 0"/><path d="M0-14v-4M-11-9l-3-3M11-9l3-3M-17-1h-4M17-1h4"/>`,
+    balloon: `<ellipse cx="0" cy="-6" rx="9" ry="11"/><path d="M-7 3L-3 11M7 3L3 11M0-17v22"/><rect x="-4" y="11" width="8" height="5" rx="1"/>`,
+    wheel: `<circle cx="0" cy="-4" r="13"/><circle cx="0" cy="-4" r="2"/><path d="M0-17v26M-13-4h26M-9-13l18 18M9-13l-18 18M0-4l-8 17M0-4l8 17M-13 13h26"/>`,
+    bridge: `<path d="M-22 8h44M-12 8V-8M12 8V-8M-22 6Q-17-8-12-8Q0 8 12-8Q17-8 22 6"/><path d="M-20 8v-3M-6 8v-1M6 8v-1M20 8v-3"/><path d="M-26 12q3-3 6 0t6 0t6 0t6 0t6 0t6 0t6 0"/>` };
+  const mk = (k, ang, d) => `<g transform="rotate(${ang}) translate(0 -218) rotate(${-ang})"><g class="bl" style="--d:${d}"><circle r="25" fill="#f7efe1" fill-opacity=".92" stroke="none"/><g fill="none" stroke="#a07c3e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="scale(.9)">${G[k]}</g></g></g>`;
+  let o = ""; for (let i = 0; i < 48; i++) { const a = i / 48 * 6.283, R = 226, big = i % 4 === 0; if (big) continue; o += `<circle cx="${(Math.cos(a) * R).toFixed(1)}" cy="${(Math.sin(a) * R).toFixed(1)}" r="1.2" fill="#c9a460" fill-opacity=".6"/>`; }
+  $("#wreath").innerHTML = `<svg viewBox="-260 -260 520 520" aria-hidden="true"><defs><radialGradient id="halo"><stop offset="0" stop-color="#ffe3b8" stop-opacity=".55"/><stop offset=".62" stop-color="#ffd5b0" stop-opacity=".18"/><stop offset="1" stop-color="#ffd5b0" stop-opacity="0"/></radialGradient></defs><circle r="250" fill="url(#halo)"/><circle r="218" fill="none" stroke="#c9a460" stroke-width="1.2" stroke-opacity=".7"/><circle r="205" fill="none" stroke="#c9a460" stroke-width=".6" stroke-opacity=".5" stroke-dasharray="2 5"/>${o}${mk("sun", 0, 0)}${mk("balloon", 90, 4)}${mk("wheel", 180, 8)}${mk("bridge", 270, 12)}</svg>`;
   let lg = "", d = ""; const n = 30;
   for (let i = 0; i <= n; i++) { const t = i / n, x = t * 1200, y = 14 + Math.sin(Math.PI * t) * 86; d += (i ? "L" : "M") + x.toFixed(0) + " " + y.toFixed(1); if (i && i < n) lg += `<circle class="gl" cx="${x.toFixed(0)}" cy="${(y + 10).toFixed(1)}" r="15" fill="#ffd98a" style="animation-delay:${(-r() * 3).toFixed(2)}s"/><circle cx="${x.toFixed(0)}" cy="${(y + 10).toFixed(1)}" r="5" fill="#fff0b8"/>`; }
   $("#end-lights").innerHTML = `<path d="${d}" fill="none" stroke="#6f6658" stroke-width="1.2"/>${lg}`;
