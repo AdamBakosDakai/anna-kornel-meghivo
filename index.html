@@ -425,10 +425,18 @@ body.open .cast{opacity:1}
 .end-lights{position:absolute;left:0;right:0;top:0;width:100%;height:150px;pointer-events:none;overflow:visible}
 .end-lights circle.gl{animation:tw 2.4s ease-in-out infinite alternate}
 @keyframes tw{from{opacity:.35}to{opacity:.7}}
-.yes{display:block;font-family:var(--script);font-size:clamp(5rem,18vw,11rem);line-height:1;padding:.1em .3em .2em;filter:drop-shadow(0 0 24px rgba(240,210,140,.45));
+.yes,.yes-rf i{display:block;font-family:var(--script);font-size:clamp(5rem,18vw,11rem);line-height:1;padding:.1em .3em .2em;filter:drop-shadow(0 0 24px rgba(240,210,140,.45));
   background:linear-gradient(100deg,#c9a55f 0%,#f8ebc4 30%,#d9bd82 50%,#fff3cf 70%,#c9a55f 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:foil 6s linear infinite;
   clip-path:inset(-10% calc((1 - var(--p))*110%) -10% -5%)}
 #end .big-mono{font-size:clamp(2.6rem,8vw,4.4rem)}
+/* Igen! a Dunából emelkedik ki: vízvonal alatti rész maszkolva + halvány tükörkép */
+.yes.dm{-webkit-mask-image:linear-gradient(to bottom,#000 calc(var(--cut) - 13px),transparent var(--cut));mask-image:linear-gradient(to bottom,#000 calc(var(--cut) - 13px),transparent var(--cut))}
+.yes-rf{position:fixed;left:0;top:0;z-index:2;pointer-events:none;display:none;text-align:center;opacity:.24;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to bottom,transparent var(--c0),#000 calc(var(--c0) + 9px),rgba(0,0,0,.35) calc(var(--c0) + 60px),transparent calc(var(--c0) + 130px));mask-image:linear-gradient(to bottom,transparent var(--c0),#000 calc(var(--c0) + 9px),rgba(0,0,0,.35) calc(var(--c0) + 60px),transparent calc(var(--c0) + 130px))}
+.yes-rf.on{display:block}
+.yes-rf b{display:block;font-weight:400;animation:rfw 5.5s ease-in-out infinite alternate}
+.yes-rf i{font-style:normal;transform:scaleY(-1);filter:url(#rfrip);animation:none}
+@keyframes rfw{from{transform:translateX(-3px) skewX(-1.6deg)}to{transform:translateX(3px) skewX(1.6deg)}}
 .sheet.tilt-up{transform-origin:50% 0;transform:perspective(1600px) rotateX(calc((1 - var(--p))*16deg)) translateY(calc((1 - var(--p))*50px))}
 #end .wrap{position:relative;z-index:1}
 .cast-dog,.cast-cat,.i-dog,.i-cat{filter:drop-shadow(0 0 .7px #a8977c) drop-shadow(0 4px 5px rgba(60,45,20,.26))}
@@ -919,7 +927,26 @@ function updateP() { if (REDUCED) return; const vh = innerHeight;
   for (const el of pEls) { const r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) continue;
     const span = el.id === "prog" || el.classList.contains("cards") || el.id === "strips" ? vh * .8 : vh * .42;
     el.style.setProperty("--p", ease(Math.max(0, Math.min(1, (vh * .96 - r.top) / span))).toFixed(4)); } }
-(function loop(t) { if (lenis) lenis.raf(t); updateP(); if (window.LiftReady) Cast.update(t); requestAnimationFrame(loop); })(0);
+/* Igen! a vízből: maszk a vízvonal (Sky: window.WATERY) alatt + tükörkép */
+const Rise = (() => { const nop = { update() {} }; if (REDUCED || !CSS.supports("mask-image", "linear-gradient(#000,transparent)")) return nop;
+  const yes = $(".yes"), end = $("#end"); if (!yes || !end) return nop;
+  const rf = document.createElement("div"); rf.className = "yes-rf"; rf.setAttribute("aria-hidden", "true"); rf.innerHTML = '<b><i style="--p:1">Igen!</i></b>'; document.body.appendChild(rf);
+  const sv = document.createElementNS("http://www.w3.org/2000/svg", "svg"); sv.setAttribute("width", 0); sv.setAttribute("height", 0); sv.style.cssText = "position:absolute;pointer-events:none";
+  sv.innerHTML = '<filter id="rfrip" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.09" numOctaves="1" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>'; document.body.appendChild(sv);
+  let endTop = 0, n = 0, on = false, lastP = "";
+  const off = () => { if (on) { on = false; yes.classList.remove("dm"); rf.classList.remove("on"); } };
+  return { update() { const Y = window.WATERY, vh = innerHeight; if (!Y) return;
+    if (n++ % 30 === 0) endTop = end.getBoundingClientRect().top + scrollY;
+    if (scrollY + vh < endTop - 80 || yes.style.translate || yes.style.rotate || yes.dataset.off) { off(); return; }
+    const r = yes.getBoundingClientRect();
+    if (r.bottom <= Y + 1) { off(); return; }
+    on = true; yes.classList.add("dm");
+    if (r.top >= Y) { yes.style.setProperty("--cut", "0px"); rf.classList.remove("on"); return; }
+    const cut = Y - r.top; yes.style.setProperty("--cut", cut.toFixed(1) + "px");
+    rf.style.setProperty("--c0", cut.toFixed(1) + "px"); rf.style.transform = `translate(${r.left.toFixed(1)}px,${(2 * Y - r.bottom).toFixed(1)}px)`; rf.style.width = r.width + "px"; rf.style.height = r.height + "px";
+    const p = yes.style.getPropertyValue("--p"); if (p !== lastP) { lastP = p; rf.firstChild.firstChild.style.setProperty("--p", p || 1); }
+    rf.classList.add("on"); } }; })();
+(function loop(t) { if (lenis) lenis.raf(t); updateP(); if (window.LiftReady) Cast.update(t); Rise.update(); requestAnimationFrame(loop); })(0);
 
 /* ---------- hero: a kép követi az egeret ---------- */
 { const arch = $("#arch"); setTimeout(() => arch.classList.add("live"), 2600);
@@ -1137,7 +1164,7 @@ const Sky = (() => {
     { const gc = mixK(GL, Math.min(tau, 1.999)), gk = (gc[0] | 0) + "," + (gc[1] | 0) + "," + (gc[2] | 0); if (gk !== glassKey) { glassKey = gk; document.documentElement.style.setProperty("--glass", `rgba(${gk},.74)`); } }
     { const dt = Math.min(.1, Math.max(.001, t - lastT)); DTt = dt; if ((frameN++ % 3) === 0) gatherTxt(); lastT = t; const tg = camTarget(sy); camX = (first || REDUCED) ? tg : camX + (tg - camX) * (1 - Math.exp(-dt * 8)); const pe = 1 - Math.exp(-dt * 3.6), on = FINE && !REDUCED; PMX += ((on ? px / W : .5) - PMX) * pe; PMY += ((on ? py / H : .5) - PMY) * pe; SPR = Math.min(1, sy / MAXS); }
     T = t; TAU = tau; DAWN = dawn; NV = cl((tau - 1.2) / 1); SKC = mixC(mixK(C.sk, tau), nar ? [206, 209, 225] : DW.sk, dawn); { const i = Math.min(2, Math.floor(tau)); TKV = Math.max(lerp(TK[i], TK[i + 1], cl(tau - i)), dawn * .32); }
-    YR = H * (nar ? .875 : .85); RH = H * .935 - YR; SKC = mixC(SKC, hz, .12); TRC = mixC(mixK(C.tr, tau), DW.tr, dawn); RIPC = mixK(C.rp, tau);
+    YR = H * (nar ? .875 : .85); window.WATERY = YR + ly(1); RH = H * .935 - YR; SKC = mixC(SKC, hz, .12); TRC = mixC(mixK(C.tr, tau), DW.tr, dawn); RIPC = mixK(C.rp, tau);
     { const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, css(mixC(mixK(C.top, tau), DW.top, dawn))); q.addColorStop(.36, css(mixC(mixK(C.up, tau), DW.up, dawn))); q.addColorStop(.64, css(mixC(mixK(C.lo, tau), DW.lo, dawn))); q.addColorStop(.8, css(hz)); q.addColorStop(1, css(hz)); g.fillStyle = q; g.fillRect(0, 0, W, H); }
     // csillagok, tejút, hullócsillagok
     const sv = cl((tau - 1.85) / .9);
@@ -1331,7 +1358,7 @@ const Cast = (() => {
       [...w].forEach(c => { const cs = document.createElement("span"); cs.className = "ch"; cs.style.display = "inline-block"; cs.textContent = c; ws.append(cs); }); f.append(ws); }); n.replaceWith(f); }));
   let hold = false; const stopEv = (e) => { if (hold && e.cancelable) e.preventDefault(); };
   addEventListener("wheel", stopEv, { passive: false }); addEventListener("touchmove", stopEv, { passive: false });
-  const setHold = (v) => { if (hold === v) return; hold = v; if (lenis) v ? lenis.stop() : lenis.start(); if (matchMedia("(pointer:coarse)").matches) document.documentElement.classList.toggle("held", v); }, seenH = new Set(), catSpots = ["#invite h2"].map(q => $(q)).filter(Boolean);
+  const setHold = (v) => { if (hold === v) return; hold = v; if (lenis) v ? lenis.stop() : lenis.start(); if (matchMedia("(pointer:coarse)").matches) document.documentElement.classList.toggle("held", v); }, seenH = new Set(), catSpots = ["#rsvp h2"].map(q => $(q)).filter(Boolean);
   Object.assign(cat, { next: 7, act: null, poke: false, fall: [], pw: kEl.querySelector(".pw"), ar: kEl.querySelector(".ar"), pp: kEl.querySelector(".pp"), sw: kEl.querySelector(".sw"), mo: [...kEl.querySelectorAll(".mo")], mn: kEl.querySelector(".mn"), lean: 0, leanT: 0 }); kEl.style.pointerEvents = "auto"; kEl.style.cursor = "pointer"; kEl.addEventListener("pointerdown", () => { cat.poke = true; });
   function update(time) {
     if (!document.body.classList.contains("open")) { Sky.draw(REDUCED ? 0 : time / 1000, 0, 0, innerWidth / 2, 1, innerHeight / 2); return; }
@@ -1429,8 +1456,8 @@ const Cast = (() => {
     // a nyitás után egyszer: megpiszkálja Anna nevét, az körbefordul (visszafelé is Anna), meglepődik, visszabillenti, és a sarokba szalad
     if (cat.annaT === undefined) cat.annaT = t + 3.6;
     if (!cat.annaDone && t > cat.annaT && !cat.act) { cat.annaDone = true; const el = $("h1 .nm"); if (el && sy < 40 && !REDUCED) { const r = el.getBoundingClientRect(), h = el.parentElement.getBoundingClientRect(); cat.act = { kind: "anna", t0: t, el, ox: r.left - h.left, oy: r.top - h.top, w: r.width, h: r.height }; cat.next = t + 14; } }
-    if (!cat.act && !REDUCED && !inR && (cat.annaDone || sy > 40)) { const h = catSpots.find(x => { if (seenH.has(x)) return false; const r = x.getBoundingClientRect(); return r.top > 90 && r.bottom < vh * .7 && getComputedStyle(x).opacity > .95; });
-      if (h) { seenH.add(h); cat.annaDone = true; const c = [...h.querySelectorAll(".ch")].filter(e => !e.dataset.off && e.getBoundingClientRect().left > kb.width && e.getBoundingClientRect().width > 6);
+    if (!cat.act && !REDUCED && (cat.annaDone || sy > 40)) { const h = catSpots.find(x => { if (seenH.has(x)) return false; const r = x.getBoundingClientRect(); return r.top > 90 && r.bottom < vh * .7 && getComputedStyle(x).opacity > .95; });
+      if (h) { seenH.add(h); cat.annaDone = true; const c = [...h.querySelectorAll(".ch")].filter(e => !e.dataset.off && e.getBoundingClientRect().left > kb.width && e.getBoundingClientRect().width > 6 && e.previousElementSibling && /\p{L}/u.test(e.textContent));
         if (c.length) cat.act = { kind: "letter", t0: t, el: c[(Math.random() * c.length) | 0], hit: false }; } }
     if (!cat.act && !REDUCED && cat.annaDone && cat.poke) { cat.poke = false;
       if (!inR) { const c = $$(".ch, h1 .et, .eyebrow, .ico, .arch-tag, #crest, .btn-hero, .cu, .lead, .fc small, .fc b, .prog li, .foot-links a, .yes, #big-mono").filter(e => { if (e.dataset.off || e.closest("#intro")) return false; const r = e.getBoundingClientRect();
