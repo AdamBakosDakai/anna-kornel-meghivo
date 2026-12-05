@@ -409,7 +409,7 @@ body.open .cast{opacity:1}
 #intro .i-dog .tl{transform-box:fill-box;transform-origin:100% 100%;animation:wag .32s ease-in-out infinite alternate}
 #intro .i-cat .tl{display:none}
 @keyframes wag{from{transform:rotate(-16deg)}to{transform:rotate(22deg)}}
-#intro.opening .i-cat{animation:none;transform:translateZ(-8px) translateY(110%)}
+#intro.opening .i-cat{animation:none;transform:translateZ(-8px) rotate(var(--rot,0deg)) translateY(110%)}
 #intro.opening .i-dog{animation:hop .5s ease-in-out 3}
 @keyframes hop{50%{transform:translateZ(30px) translateY(-26%)}}
 @media(max-width:700px){.i-dog{left:-4%;bottom:-20%}.wreath{width:calc(var(--w)*1.24)}}
@@ -465,16 +465,25 @@ body.open .cast{opacity:1}
 .cast>.toast{top:30vh;bottom:auto;left:50%;right:auto;translate:-50% 0;width:max-content;max-width:92vw;background:rgba(13,22,34,.93);border:1px solid rgba(201,164,96,.6);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5);text-align:center;font-family:var(--script);font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.1;color:#f3d998;text-shadow:0 2px 18px rgba(0,0,0,.55);opacity:0;padding:.45em 1em .55em}
 .toast.go{animation:toast 4s ease-out}
 @keyframes toast{0%{opacity:0;scale:.6}12%{opacity:1;scale:1.06}20%{scale:1}80%{opacity:1}100%{opacity:0}}
-#intro .i-cat.shy{animation:none;transform:translateZ(-8px) translateY(98%);transition:transform .14s ease-in}
+#intro .i-cat.shy{animation:none;transform:translateZ(-8px) rotate(var(--rot,0deg)) translateY(98%);transition:transform .14s ease-in}
 canvas.sky{width:100%;height:100%;display:block;opacity:0}
+/* a nap lágyan elvonul a „A nap menete” cím mögött, és megvilágítja az arany írott szót */
+#program h2{position:relative}
+#program h2::after{content:"";position:absolute;inset:-60% -16%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 30% 46% at var(--sx,80%) 50%,rgba(255,214,150,.8),rgba(255,214,150,0));opacity:var(--lit,.5)}
+#program h2 em{filter:drop-shadow(0 0 calc(var(--lit,.5)*9px) rgba(255,190,100,calc(var(--lit,.5)*.9)))}
+/* előtér: a szöveg előtt gyorsan elsuhanó fűzfa/nád/fenyő, enyhe mélységélességgel */
+canvas.fg{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:0;transition:opacity .9s .6s}
+body.open canvas.fg{opacity:.95}
+body.open canvas.fg.dim{opacity:0;transition:opacity .45s}
+@media (prefers-reduced-motion:reduce){canvas.fg{display:none}}
 #end{background:none}
 .end-stars{display:none}
 .cast>.think{top:0;bottom:auto;left:0;width:clamp(50px,5.4vw,72px);aspect-ratio:1;opacity:0;z-index:2;filter:drop-shadow(0 4px 6px rgba(40,30,20,.3))}
 .cast>.treat{top:0;bottom:auto;left:0;opacity:0;z-index:2;filter:drop-shadow(0 3px 4px rgba(40,30,20,.35))}
 .treat.fish{width:clamp(36px,3.8vw,54px);aspect-ratio:46/24}
 .treat.bone{width:clamp(38px,3.8vw,56px);aspect-ratio:48/28}
-.i-cat{right:auto;left:var(--cx,72%);animation:none;transform:translateZ(-8px) translateY(98%);transition:transform .5s cubic-bezier(.3,.9,.3,1.12)}
-.i-cat.up{transform:translateZ(-8px) translateY(6%)}
+.i-cat{right:auto;left:var(--cx,72%);top:var(--cy,-23%);pointer-events:none;animation:none;transform:translateZ(-8px) rotate(var(--rot,0deg)) translateY(98%);transition:transform .5s cubic-bezier(.3,.9,.3,1.12)}
+.i-cat.up{transform:translateZ(-8px) rotate(var(--rot,0deg)) translateY(6%)}
 .i-cat.fast{transition:transform .3s cubic-bezier(.5,0,.8,.5)}
 
 /* ================= TÁJ-TÉMA: lapos, puha, pasztell üvegkártyák a festett Duna-táj előtt ================= */
@@ -607,7 +616,7 @@ textarea{resize:none}
   <div class="i-bot"><span class="i-hint">Koppints a pecsétre</span><button id="skip">Kihagyom</button></div>
 </div>
 
-<canvas class="sky" id="sky" aria-hidden="true"></canvas>
+<canvas class="sky" id="sky" aria-hidden="true"></canvas><canvas class="fg" id="fg" aria-hidden="true"></canvas>
 <div class="cast" aria-hidden="true"><div class="cast-ring" id="k-ring"><svg viewBox="0 0 40 26"><path d="M3 12Q3 5 10 5H30Q37 5 37 12V18Q37 24 30 24H10Q3 24 3 18Z" fill="#fbf3e4" stroke="#d5c8b2"/><path d="M3 14Q20 19 37 14" fill="none" stroke="#e6d9c2"/><path d="M3 8l-2 5M37 8l2 5" stroke="#c9a460" stroke-width="1.4" stroke-linecap="round"/><circle cx="16.5" cy="9" r="5" fill="none" stroke="#c9a460" stroke-width="2"/><circle cx="23.5" cy="9" r="5" fill="none" stroke="#e3c27c" stroke-width="2"/><circle cx="23.5" cy="3.6" r="1.5" fill="#fff"/></svg></div>
 <div class="toss" id="k-toss"><svg viewBox="0 0 60 72"><path d="M27 44L22 70M33 44L38 70M30 44V71" stroke="#6d8463" stroke-width="3" stroke-linecap="round"/><path d="M21 50Q30 56 39 50L37 56Q30 60 23 56Z" fill="#f3d3cc" stroke="#d9a39f" stroke-width=".8"/><g fill="#8fa283"><ellipse cx="9" cy="30" rx="9" ry="4.5" transform="rotate(-30 9 30)"/><ellipse cx="51" cy="30" rx="9" ry="4.5" transform="rotate(30 51 30)"/><ellipse cx="30" cy="8" rx="5" ry="8"/><ellipse cx="14" cy="42" rx="8" ry="4" transform="rotate(25 14 42)"/><ellipse cx="46" cy="42" rx="8" ry="4" transform="rotate(-25 46 42)"/></g><g stroke="#d9a39f" stroke-width=".8"><circle cx="30" cy="26" r="12" fill="#f3c9c6"/><circle cx="17" cy="33" r="9" fill="#fbf3e4"/><circle cx="43" cy="33" r="9" fill="#fbf3e4"/><circle cx="22" cy="18" r="8" fill="#efb6b4"/><circle cx="39" cy="18" r="8" fill="#f6dcd0"/><circle cx="30" cy="38" r="8" fill="#efb6b4"/></g><g fill="none" stroke="#c98d8d" stroke-width="1" stroke-linecap="round"><path d="M26 26q4-5 8 0q-4 5-6 0"/><path d="M19 18q3-3 6 0"/><path d="M36 18q3-3 6 0"/><path d="M27 38q3-3 6 0"/></g><g fill="#c9a460"><circle cx="17" cy="33" r="2"/><circle cx="43" cy="33" r="2"/></g></svg></div>
 <div class="treat fish" id="k-fish"><svg viewBox="0 0 46 24"><path d="M34 12L45 3Q42 12 45 21Z" fill="#7fa3b8" stroke="#55788c" stroke-width=".8" stroke-linejoin="round"/><path d="M2 12Q10 1 24 3Q34 5 37 12Q34 19 24 21Q10 23 2 12Z" fill="#a9c6d6" stroke="#55788c" stroke-width=".9"/><path d="M6 14Q16 21 30 18Q20 22 10 18Z" fill="#e9f1f4"/><path d="M19 4Q23 -1 28 4Z" fill="#7fa3b8" stroke="#55788c" stroke-width=".7"/><path d="M13 5.5Q16 12 13 18.5" fill="none" stroke="#55788c" stroke-width=".8"/><circle cx="8.5" cy="10" r="2" fill="#fff"/><circle cx="8.2" cy="10" r="1" fill="#1f1c1a"/><g fill="none" stroke="#7fa3b8" stroke-width=".7"><path d="M19 9q2 3 0 6M24 9q2 3 0 6M29 10q1.5 2 0 4"/></g></svg></div>
@@ -988,7 +997,14 @@ const Rise = (() => { const nop = { update() {} }; if (REDUCED || !CSS.supports(
     rf.style.setProperty("--c0", cut.toFixed(1) + "px"); rf.style.transform = `translate(${r.left.toFixed(1)}px,${(2 * Y - r.bottom).toFixed(1)}px)`; rf.style.width = r.width + "px"; rf.style.height = r.height + "px";
     const p = yes.style.getPropertyValue("--p"); if (p !== lastP) { lastP = p; rf.firstChild.firstChild.style.setProperty("--p", p || 1); }
     rf.classList.add("on"); } }; })();
-(function loop(t) { if (lenis) lenis.raf(t); updateP(); if (window.LiftReady) Cast.update(t); Rise.update(); requestAnimationFrame(loop); })(0);
+/* tipográfiai parallax: a szakaszok szemöldök-, cím- és bevezető sora egy kicsit eltérő sebességgel úszik át a képernyőn (csak translate, nincs elrendezés) */
+const TY = ["invite", "details", "program", "count-sec", "rsvp", "end"].map(id => { const s = document.getElementById(id); return s && { s, e: [s.querySelector(".eyebrow"), s.querySelector("h2"), s.querySelector(".lead")], k: [-.6, -.22, .32], last: [NaN, NaN, NaN] }; }).filter(Boolean);
+function typo() { if (REDUCED) return; const vh = innerHeight, A = innerWidth < 700 ? 9 : 18;
+  { const h = TY[2] && TY[2].e[1]; if (h) { const r = h.getBoundingClientRect(), f = (r.top + r.height / 2) / vh; if (f > -.3 && f < 1.3) { const sm3 = (x) => x * x * (3 - 2 * x), lit = sm3(Math.max(0, Math.min(1, 1 - Math.abs(f - .45) / .4))), sx = 100 - 100 * Math.max(0, Math.min(1, (.85 - f) / .7));
+    h.style.setProperty("--lit", lit.toFixed(3)); h.style.setProperty("--sx", sx.toFixed(1) + "%"); } } }
+  for (const o of TY) { const r = o.s.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) continue; const q = Math.max(-1, Math.min(1, (r.top + Math.min(160, r.height * .2) - vh * .5) / vh));
+    o.e.forEach((el, i) => { if (!el) return; const v = Math.round(q * A * o.k[i] * 4) / 4; if (v !== o.last[i]) { o.last[i] = v; el.style.translate = `0 ${v}px`; } }); } }
+(function loop(t) { if (lenis) lenis.raf(t); updateP(); typo(); if (window.LiftReady) Cast.update(t); Rise.update(); requestAnimationFrame(loop); })(0);
 
 /* ---------- hero: a kép követi az egeret ---------- */
 { const arch = $("#arch"); setTimeout(() => arch.classList.add("live"), 2600);
@@ -1044,13 +1060,13 @@ const Sky = (() => {
   const BAL = [[.575, .2, 1.75, [236, 184, 184], [252, 238, 224]], [.93, .46, .8, [160, 184, 152], [234, 240, 218]], [.4, .05, .7, [190, 178, 216], [250, 238, 204]]], BALN = [[.86, .55, 1.3, [236, 184, 184], [252, 238, 224]], [.1, .62, .8, [160, 184, 152], [234, 240, 218]]];
   const FP = [.18, .34, .6, 1.15], LT = [];
   // egyetlen kamera: a görgetés a szakaszok kikötőpontjai közt simán mozgatja a rétegeket, mélység szerint eltérő (k) mértékben
-  const KH = [.18, .32, .55, 1.55], KC = .08, KF = .14, KBB = .45, KMIST = [.4, .4, .8], KS = .02, FINE = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const KH = [.18, .32, .62, 1.8], KC = .08, KF = .14, KBB = .45, KMIST = [.4, .4, .8], KS = .02, FINE = matchMedia("(hover:hover) and (pointer:fine)").matches;
   const TXS = ['h1 .nm', 'h2', '.lead', '.eyebrow', '.hero-meta', '.hero-say', '.btn-hero', '.fine', '.yes', '.big-mono', '.foot-links', '.ribbon'], TXB = ['.cards', '.sheet', '.prog', '.ph', '.count'];
   let TXT = [], TXE = null, balA = [1, 1, 1], flockA = 1, DTt = .016, frameN = 0; const RG = document.createRange();
   const gatherTxt = () => { if (!TXE) TXE = [...TXS.flatMap(q => [...document.querySelectorAll(q)].map(e => [e, 0])), ...TXB.flatMap(q => [...document.querySelectorAll(q)].map(e => [e, 1]))]; TXT.length = 0;
     for (const [e, b] of TXE) { let r; if (b) r = e.getBoundingClientRect(); else { RG.selectNodeContents(e); r = RG.getBoundingClientRect(); } if (r.width > 0 && r.bottom > -60 && r.top < innerHeight + 60) TXT.push(r); } };
   const hitTxt = (x0, y0, x1, y1, pad) => { for (const r of TXT) if (x1 > r.left - pad && x0 < r.right + pad && y1 > r.top - pad && y0 < r.bottom + pad) return true; return false; };
-  let camX = 0, lastT = 0, PMX = .5, PMY = .5, SPR = 0, MAXS = 6000, TRV = 1800, ANC = [0, 1, 2, 3, 4, 5], VAL = [0, 0, 0, 0, 0, 0], SLP = [0, 0, 0, 0, 0, 0];
+  let camX = 0, VY = 0, pcX = 0, lastT = 0, PMX = .5, PMY = .5, SPR = 0, MAXS = 6000, TRV = 1800, ANC = [0, 1, 2, 3, 4, 5], VAL = [0, 0, 0, 0, 0, 0], SLP = [0, 0, 0, 0, 0, 0];
   const BCOL = [[238, 192, 160], [200, 186, 228], [246, 226, 150], [244, 178, 190], [176, 208, 226]];
   const mixK = (arr, tau) => { const i = Math.min(2, Math.floor(tau)), f = cl(tau - i), a = arr[i], b = arr[i + 1]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]; };
   const mixC = (a, b, f) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f], css = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a.toFixed(3)})`;
@@ -1069,13 +1085,39 @@ const Sky = (() => {
       return { x, y, r: .35 + Math.pow(R(), 3) * 1.6, ph: R() * 6.28, sp: .6 + R() * 2.2, warm: R() < .3 }; });
     flies = Array.from({ length: Math.round(14 + W / 70) }, () => ({ x: R(), y: .56 + R() * .4, ph: R() * 6.28, sp: .7 + R() * 1.3 }));
     clouds = Array.from({ length: 6 }, (_, i) => ({ x: R() * 1.4, y: .1 + R() * .42, s: .6 + R() * .9, v: .0035 + R() * .005, puffs: Array.from({ length: 6 }, () => [(R() - .5) * 2.2, (R() - .5) * .5, .6 + R() * .7]) })); }
-  function resize() { D = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * D); cv.height = Math.round(H * D); build(); }
-  const updMax = () => { MAXS = Math.max(H, document.documentElement.scrollHeight - H); TRV = (W < 700 ? 2.2 : 1.25) * W; const A = [0]; for (const id of ["invite", "details", "program", "rsvp", "end"]) { const e = document.getElementById(id); A.push(Math.max(A[A.length - 1] + 1, e ? e.getBoundingClientRect().top + scrollY : A[A.length - 1] + H)); }
-    A[5] = Math.max(A[4] + 1, Math.min(A[5], MAXS)); const V = [0, .17, .42, .58, .85, 1.25].map(v => v * TRV), d = []; for (let i = 0; i < 5; i++) d.push((V[i + 1] - V[i]) / (A[i + 1] - A[i]));
-    SLP = [d[0]]; for (let i = 1; i < 5; i++) SLP.push(d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i])); SLP.push(0); ANC = A; VAL = V; };
-  const camTarget = (sy) => { const A = ANC; if (sy <= A[0]) return VAL[0]; if (sy >= A[5]) return VAL[5]; let i = 0; while (sy > A[i + 1]) i++; const h = A[i + 1] - A[i], t = (sy - A[i]) / h, t2 = t * t, t3 = t2 * t;
+  function resize() { D = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * D); cv.height = Math.round(H * D); fgSize(); build(); }
+  const updMax = () => { MAXS = Math.max(H, document.documentElement.scrollHeight - H); TRV = (W < 700 ? 2.2 : 1.25) * W; const A = [0]; for (const id of ["invite", "details", "program", "count-sec", "rsvp", "end"]) { const e = document.getElementById(id); A.push(Math.max(A[A.length - 1] + 1, e ? e.getBoundingClientRect().top + scrollY : A[A.length - 1] + H)); }
+    A[6] = Math.max(A[5] + 1, Math.min(A[6], MAXS));
+    // keskeny kijelzőn a Kacsakő a visszaszámlálás és az „Ott leszel?” cím alatt teljes egészében a képen marad (a kamera ott megáll), majd az űrlap alatt kicsúszik
+    const tc = (A[4] - A[3]) / Math.max(1, A[5] - A[3]), hold = Math.min(1.2 * TRV, 1.25 * TRV - .78 * W + 124), V = (W < 600 ? [0, .17 * TRV, .42 * TRV, .58 * TRV, hold, hold, 1.25 * TRV + 190] : [0, .17, .42, .58, .58 + .27 * tc, .85, 1.25].map(v => v * TRV)), d = []; for (let i = 0; i < 6; i++) d.push((V[i + 1] - V[i]) / (A[i + 1] - A[i]));
+    SLP = [d[0]]; for (let i = 1; i < 6; i++) SLP.push(d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i])); SLP.push(0); ANC = A; VAL = V; };
+  const camTarget = (sy) => { const A = ANC, N = A.length - 1; if (sy <= A[0]) return VAL[0]; if (sy >= A[N]) return VAL[N]; let i = 0; while (sy > A[i + 1]) i++; const h = A[i + 1] - A[i], t = (sy - A[i]) / h, t2 = t * t, t3 = t2 * t;
     return (2 * t3 - 3 * t2 + 1) * VAL[i] + (t3 - 2 * t2 + t) * h * SLP[i] + (-2 * t3 + 3 * t2) * VAL[i + 1] + (t3 - t2) * h * SLP[i + 1]; };
-  const kk = (k) => REDUCED ? 1 : k, lx = (k) => camX * kk(k) + (REDUCED ? 0 : (PMX - .5) * 14 * Math.min(k, 1.55)), ly = (k) => REDUCED ? 0 : -(PMY - .5) * 5 * Math.min(k, 1.55) + (k > 1 ? (k - 1) * 10 : -(1 - k) * 6) * SPR;
+  const kk = (k) => REDUCED ? 1 : k, lx = (k) => camX * kk(k) + (REDUCED ? 0 : (PMX - .5) * 14 * Math.min(k, 1.55)), ly = (k) => REDUCED ? 0 : -(PMY - .5) * 5 * Math.min(k, 1.55) + (k > 1 ? (k - 1) * 10 : -(1 - k) * 6) * SPR + VY * (.3 + .7 * Math.min(k, 1.8) / 1.8);
+  // ---------- előtér: fűzfa, nád, fenyő — gyorsabb (FK) kamera, a szöveges oszlopot elhalványítja a maszk ----------
+  const fv = $("#fg"), f = fv ? fv.getContext("2d") : null, mc = document.createElement("canvas"), m2 = mc.getContext("2d"); let fgC = 0, fgDrawn = 1e9, fgT = 0, fgD = 0, FD = .8;
+  const FK = 1.95, hh = (n) => { const q = Math.sin(n * 127.1 + 31.7) * 43758.5453; return q - Math.floor(q); };
+  const fgSize = () => { fgDrawn = 1e9; if (!f) return; FD = Math.min(D, 1) * .8; fv.width = mc.width = Math.round(W * FD); fv.height = mc.height = Math.round(H * FD); m2.setTransform(FD, 0, 0, FD, 0, 0); m2.globalCompositeOperation = "source-over"; m2.clearRect(0, 0, W, H);
+    // a maszk az elfedés mértéke: középen (és mobilon szinte mindenütt) kitörli a rajzot, így a szöveg fölött sosem lóg semmi
+    const gr = (x0, y0, x1, y1, st) => { const q = m2.createLinearGradient(x0, y0, x1, y1); for (const [o, a] of st) q.addColorStop(o, `rgba(0,0,0,${a})`); return q; };
+    if (W >= 700) { m2.fillStyle = gr(0, 0, W, 0, [[0, 0], [.07, 0], [.17, 1], [.83, 1], [.93, 0], [1, 0]]); m2.fillRect(0, 0, W, H); m2.globalCompositeOperation = "destination-in"; m2.fillStyle = gr(0, 0, 0, H, [[0, 1], [.82, 1], [.865, 0], [1, 0]]); m2.fillRect(0, 0, W, H); }
+    else { m2.fillStyle = "#000"; m2.fillRect(0, 0, W, H); m2.globalCompositeOperation = "destination-out"; m2.fillStyle = gr(0, 0, 0, H, [[0, 0], [.89, 0], [.925, 1], [1, 1]]); m2.fillRect(0, 0, W, H);
+      for (const sx of [0, W]) { const q = m2.createRadialGradient(sx, 0, W * .2, sx, 0, W * .46); q.addColorStop(0, "rgba(0,0,0,1)"); q.addColorStop(1, "rgba(0,0,0,0)"); m2.fillStyle = q; m2.fillRect(sx ? W * .4 : 0, 0, W * .6, H * .5); } m2.globalCompositeOperation = "source-over"; } };
+  const fgDraw = (tau, dawn) => { if (!f || REDUCED) return; fgC = fgDrawn > 1e8 ? camX : fgC + (camX - fgC) * (1 - Math.exp(-DTt / .15)); if (Math.abs(fgC - fgDrawn) < .02 && Math.abs(tau - fgT) < .004 && Math.abs(dawn - fgD) < .004) return; fgDrawn = fgC; fgT = tau; fgD = dawn;
+    f.setTransform(FD, 0, 0, FD, 0, 0); f.globalCompositeOperation = "source-over"; f.clearRect(0, 0, W, H);
+    const sc = Math.max(.62, Math.min(1.3, H / 860)), P = Math.max(W, 760) * 2.4, base = mixC(TRC, [24, 38, 32], .5), lite = mixC(base, SKC, .28), X = (fr) => (((P * fr - fgC * FK) % P) + P) % P - P * .2;
+    const edge = (x) => 1 - sm(cl((Math.min(x, W - x) / W - .06) / .12)), reeds = (x, n, hmax, sp, sd) => { const e = W < 700 ? 0 : edge(x); hmax = W < 700 ? H * .07 : hmax * e + H * .1 * (1 - e); for (let i = 0; i < n; i++) { const bx = x + (i - n / 2) * sp * (.7 + .6 * hh(i + sd)), h = hmax * (.5 + .5 * hh(i * 3 + sd)), ln = (hh(i * 7 + sd) - .5) * hmax * .3; f.fillStyle = css(i % 3 ? base : lite, .94); f.beginPath(); f.moveTo(bx - 1.5, H + 3); f.quadraticCurveTo(bx + ln * .15, H - h * .5, bx + ln, H - h); f.quadraticCurveTo(bx + ln * .15 + 2.6, H - h * .5, bx + 2.2, H + 3); f.fill();
+        if (i % 4 === 1) { f.fillStyle = css(mixC(base, [96, 64, 48], .35)); f.beginPath(); f.ellipse(bx + ln * .9, H - h * .86, 2.7, 9 * sc, ln * .004, 0, TAU2); f.fill(); } } };
+    const willow = (x, sn, sd) => { const ax = x - 50 * sc * sn, bx = x + 190 * sc * sn, by = 46 * sc; f.strokeStyle = css(base, .95); f.lineWidth = 3.4 * sc; f.lineCap = "round"; f.beginPath(); f.moveTo(ax, -10); f.quadraticCurveTo(x + 60 * sc * sn, -14 * sc, bx, by); f.stroke();
+      for (let k = 0; k <= 15; k++) { const t = k / 15, px = (1 - t) * (1 - t) * ax + 2 * (1 - t) * t * (x + 60 * sc * sn) + t * t * bx, py = (1 - t) * (1 - t) * -10 + 2 * (1 - t) * t * -14 * sc + t * t * by, len = (60 + 170 * hh(k + sd)) * sc * (W < 700 ? .5 : 1) * (.55 + .45 * Math.sin(t * 2.6 + .4)), dx = (hh(k * 5 + sd) - .5) * 26;
+        f.strokeStyle = css(k % 2 ? base : lite, .9); f.lineWidth = 1.3 * sc; f.beginPath(); f.moveTo(px, py); f.quadraticCurveTo(px + dx * .3, py + len * .5, px + dx, py + len); f.stroke();
+        f.fillStyle = css(k % 2 ? lite : base, .9); f.beginPath(); for (let j = 1; j * 12 * sc < len; j++) { const q = j * 12 * sc / len, lx2 = px + dx * (q * q + .3 * q), ly2 = py + len * q; f.ellipse(lx2 + (j % 2 ? 3 : -3), ly2, 1.9 * sc, 6.5 * sc, (j % 2 ? .35 : -.35), 0, TAU2); } f.fill(); } };
+    const pine = (x, hgt) => { hgt = W < 700 ? H * .08 * (1 - sm(cl((Math.min(x, W - x) / W - .02) / .2))) : hgt * edge(x); if (hgt < 8) return; f.fillStyle = css(mixC(base, SKC, .18), .86); f.beginPath(); for (let k = 0; k < 4; k++) { const yt = H + 6 - hgt * (1 - k * .2), w = (hgt * .26) * (1 - k * .16), yb = H + 6 - hgt * (.62 - k * .2) + (k ? 0 : 40); f.moveTo(x - w, Math.min(H + 8, yb + hgt * .2)); f.lineTo(x, yt); f.lineTo(x + w, Math.min(H + 8, yb + hgt * .2)); } f.fill(); };
+    if (W >= 700) { willow(X(.1), 1, 11); willow(X(.68), -1, 67); }
+    reeds(X(.27), 7, H * .36, 11 * sc, 27); reeds(X(.83), 8, H * .32, 10 * sc, 83); reeds(X(.47), 4, H * .12, 14 * sc, 47);
+    pine(X(.54), H * .26); pine(X(.95), H * .2);
+    f.globalCompositeOperation = "destination-out"; f.drawImage(mc, 0, 0, W, H); f.globalCompositeOperation = "source-over"; };
+  { const sh = $("#sheet"); if (fv && sh) { const dim = () => { const r = sh.getBoundingClientRect(); fv.classList.toggle("dim", innerWidth < 700 && r.top < innerHeight * .93 && r.bottom > innerHeight * .9); }; addEventListener("scroll", dim, { passive: true }); addEventListener("resize", dim); } }
   addEventListener("resize", () => { resize(); updMax(); }); resize(); addEventListener("load", updMax); setInterval(updMax, 2000); setTimeout(updMax, 300);
   // ---------- budapesti táj: Duna, látkép, Kacsakő, cserkészpark (mind lapos, rétegzett sziluett) ----------
   let T = 0, NV = 0, SKC = [0, 0, 0], TKV = 0, YR = 0, RH = 0, TRC = [0, 0, 0], RIPC = [255, 255, 255], DAWN = 0, TAU = 0;
@@ -1168,22 +1210,45 @@ const Sky = (() => {
       g.strokeStyle = kk([48, 92, 160]); g.lineWidth = Math.max(.6, .7 * s); g.beginPath(); g.ellipse(x0 + (cx + rx * .56) * s, yb + (cy + ry * .42) * s, rx * .17 * s, ry * .13 * s, 0, 0, TAU2); g.ellipse(x0 + (cx + rx * .56) * s, yb + (cy + ry * .42) * s, rx * .3 * s, ry * .22 * s, 0, .2, 4.6); g.stroke(); };
     B(27, -39, 1.6, 4, BL); B(41, -39, 1.6, 4, BL); sign(34, -44, 17, 6.5, 9); B(110, -53, 1.6, 4, BL); B(134, -53, 1.6, 4, BL); sign(122, -60, 28, 10.5, 15);
     if (NV > .02) { for (let x = 0; x <= 152; x += 8) { lamp(x0 + x * s, yb + (x < 58 ? -35.5 : -46.5) * s + Math.sin(x * .8) * 1.2 * s, YR); } } TKV = tk0; };
-  const park = (pc, s, off1, W2) => { const Y = () => YR - 1, wob = Math.sin(T * 2.2);
-    const body = (c) => tn(mixC(c, SKC, .12));
-    if (!nar) { const mx = pc - 70 * s, my = Y(mx) + 4 * s; g.fillStyle = css(body([238, 228, 208])); g.fillRect(mx - 45 * s, my - 18 * s, 90 * s, 20 * s); g.fillStyle = css(body([168, 118, 104])); g.beginPath(); g.moveTo(mx - 51 * s, my - 18 * s); g.lineTo(mx - 38 * s, my - 29 * s); g.lineTo(mx + 38 * s, my - 29 * s); g.lineTo(mx + 51 * s, my - 18 * s); g.closePath(); g.fill();
+  // nagykovácsi cserkésztábor: kastély (csak asztali), zászlórúd, négy sátor, tábortűz fahasábokkal, füst és szikrák — saját tisztáson
+  const park = (pc, s) => { const Y = () => YR - 1, wob = Math.sin(T * 2.2), y0 = Y() + 2 * s, N = W < 700, body = (c) => mixC(c, SKC, TKV * .4), edge = css(mixC([116, 90, 62], SKC, TKV * .4), .95);
+    g.fillStyle = css(tn([198, 208, 152]), .5); g.beginPath(); g.ellipse(pc + (N ? 14 : -20) * s, y0 + .6 * s, (N ? 112 : 232) * s, 4.4 * s, 0, 0, TAU2); g.fill();
+    if (!N) { const mx = pc - 152 * s, my = y0 + 2 * s; g.fillStyle = css(body([238, 228, 208])); g.fillRect(mx - 45 * s, my - 18 * s, 90 * s, 20 * s); g.fillStyle = css(body([168, 118, 104])); g.beginPath(); g.moveTo(mx - 51 * s, my - 18 * s); g.lineTo(mx - 38 * s, my - 29 * s); g.lineTo(mx + 38 * s, my - 29 * s); g.lineTo(mx + 51 * s, my - 18 * s); g.closePath(); g.fill();
       g.fillStyle = css(body([244, 236, 218])); g.beginPath(); g.moveTo(mx - 13 * s, my - 18 * s); g.lineTo(mx - 13 * s, my - 26 * s); g.lineTo(mx, my - 37 * s); g.lineTo(mx + 13 * s, my - 26 * s); g.lineTo(mx + 13 * s, my - 18 * s); g.closePath(); g.fill();
-      g.fillStyle = css(mixC(tn([84, 92, 120]), [255, 206, 118], NV)); for (const wx of [-38, -26, -14, 8, 20, 32]) { g.fillRect(mx + wx * s, my - 13 * s, 4 * s, 6 * s); } g.fillRect(mx - 2 * s, my - 15 * s, 4 * s, 7 * s); }
-    const tx = [pc + 4 * s, pc + 36 * s, pc + 66 * s], tc = [[222, 214, 176], [198, 206, 160], [232, 204, 160]];
-    for (let k = 0; k < 3; k++) { const ty = Y(tx[k]) + 2 * s, ts = s * (k === 1 ? 1.1 : .95); g.fillStyle = css(body(tc[k])); g.beginPath(); g.moveTo(tx[k] - 14 * ts, ty); g.lineTo(tx[k], ty - 21 * ts); g.lineTo(tx[k] + 14 * ts, ty); g.closePath(); g.fill(); g.fillStyle = css(tn([70, 64, 70])); g.beginPath(); g.moveTo(tx[k] - 3.8 * ts, ty); g.lineTo(tx[k], ty - 10 * ts); g.lineTo(tx[k] + 3.8 * ts, ty); g.closePath(); g.fill(); }
-    const fx = pc + 100 * s, fy = Y(fx) + 2 * s; { const fx0 = pc - (nar ? 28 : 128) * s, fy0 = Y(fx0) + 2 * s; g.fillStyle = css(tn([160, 160, 168])); g.fillRect(fx0 - .7 * s, fy0 - 46 * s, 1.4 * s, 46 * s); g.fillStyle = css(tn([214, 90, 84])); g.beginPath(); g.moveTo(fx0 + .7 * s, fy0 - 45 * s); g.quadraticCurveTo(fx0 + 9 * s, fy0 + (-44 + wob * 1.2) * s, fx0 + (19 + wob * 1.5) * s, fy0 + (-41 + wob * 2) * s); g.quadraticCurveTo(fx0 + 9 * s, fy0 + (-39 + wob) * s, fx0 + .7 * s, fy0 - 38 * s); g.closePath(); g.fill(); }
-    glow(fx, fy - 7 * s, 22 * s, [255, 170, 70], .26 + .5 * NV); g.fillStyle = css(tn([112, 104, 110])); g.beginPath(); for (let k = 0; k < 6; k++) circ(fx + Math.cos(k * 1.05) * 5 * s, fy - 1 + Math.sin(k * 1.05) * 1.6 * s, 1.5 * s); g.fill();
-    const fl = Math.sin(T * 13) * 1.4 + Math.sin(T * 8.3) * 1.1; g.fillStyle = "rgba(255,172,68,.95)"; g.beginPath(); g.moveTo(fx - 4 * s, fy); g.quadraticCurveTo(fx - 4.5 * s, fy - 8 * s, fx + fl * .5 * s, fy - (15 + fl) * s); g.quadraticCurveTo(fx + 4.5 * s, fy - 8 * s, fx + 4 * s, fy); g.closePath(); g.fill(); g.fillStyle = "rgba(255,230,150,.95)"; g.beginPath(); g.moveTo(fx - 2 * s, fy); g.quadraticCurveTo(fx - 2 * s, fy - 5 * s, fx + fl * .3 * s, fy - (9 + fl * .6) * s); g.quadraticCurveTo(fx + 2 * s, fy - 5 * s, fx + 2 * s, fy); g.closePath(); g.fill();
-    g.lineCap = "round"; g.lineWidth = Math.max(1, 1.5 * s); for (let k = 0; k < 8; k++) { g.strokeStyle = css([200, 198, 206], .3 * (1 - k / 8)); g.beginPath(); g.moveTo(fx + Math.sin(T * .8 + (k - 1) * .7) * (k - 1) * 1.6 * s, fy - (15 + (k - 1) * 5.5) * s); g.lineTo(fx + Math.sin(T * .8 + k * .7) * k * 1.6 * s, fy - (15 + k * 5.5) * s); g.stroke(); }
-    if (NV > .05) { g.fillStyle = "rgb(255,200,104)"; for (let k = 0; k < 7; k++) { const ph = (T * .6 + k * .31) % 1; g.globalAlpha = (1 - ph) * NV; g.beginPath(); g.arc(fx + Math.sin(k * 7 + ph * 5) * 9 * s * ph, fy - 14 * s - ph * 36 * s, 1.1 * s + .3, 0, TAU2); g.fill(); } g.globalAlpha = 1; } };
+      g.fillStyle = css(mixC(tn([84, 92, 120]), [255, 206, 118], NV)); for (const wx of [-38, -26, -14, 8, 20, 32]) g.fillRect(mx + wx * s, my - 13 * s, 4 * s, 6 * s); g.fillRect(mx - 2 * s, my - 15 * s, 4 * s, 7 * s); }
+    // zászlórúd lengő háromszögzászlóval
+    { const fx0 = pc - 64 * s; g.fillStyle = css(tn([150, 150, 160])); g.fillRect(fx0 - .8 * s, y0 - 84 * s, 1.6 * s, 84 * s); g.beginPath(); circ(fx0, y0 - 85 * s, 1.9 * s); g.fill(); g.fillStyle = css(tn([214, 90, 84])); g.beginPath(); g.moveTo(fx0 + .8 * s, y0 - 81 * s); g.quadraticCurveTo(fx0 + 12 * s, y0 + (-80 + wob * 1.6) * s, fx0 + (26 + wob * 2) * s, y0 + (-75 + wob * 2.4) * s); g.quadraticCurveTo(fx0 + 12 * s, y0 + (-70 + wob) * s, fx0 + .8 * s, y0 - 68 * s); g.closePath(); g.fill(); }
+    // sátrak: A-alakú, krémes-khaki vászon, sötét ajtónyílással, gerinc- és kötélvonalakkal
+    const tent = (x, w, h, c) => { const yb = y0 + (h > 29 ? 1.4 * s : 0); g.fillStyle = css(body(c)); g.beginPath(); g.moveTo(x - w / 2, yb); g.lineTo(x, yb - h); g.lineTo(x + w / 2, yb); g.closePath(); g.fill();
+      g.fillStyle = css(tn([120, 98, 70]), .2); g.beginPath(); g.moveTo(x, yb - h); g.lineTo(x + w / 2, yb); g.lineTo(x + w * .05, yb); g.closePath(); g.fill();
+      g.fillStyle = css(mixC([78, 62, 52], SKC, TKV * .25)); g.beginPath(); g.moveTo(x - w * .14, yb); g.lineTo(x, yb - h * .56); g.lineTo(x + w * .14, yb); g.closePath(); g.fill();
+      if (NV > .05) { g.fillStyle = `rgba(255,190,104,${(.62 * NV).toFixed(3)})`; g.fill(); }
+      g.strokeStyle = edge; g.lineWidth = Math.max(.8, .8 * s); g.beginPath(); g.moveTo(x - w / 2, yb); g.lineTo(x, yb - h); g.lineTo(x + w / 2, yb); g.stroke();
+      g.lineWidth = Math.max(.5, .5 * s); g.beginPath(); g.moveTo(x, yb - h); g.lineTo(x - w * .82, yb + .3 * s); g.moveTo(x, yb - h); g.lineTo(x + w * .82, yb + .3 * s); g.stroke(); g.fillStyle = edge; g.fillRect(x - .6 * s, yb - h - 3 * s, 1.2 * s, 3.4 * s); };
+    tent(pc - 30 * s, 36 * s, 27 * s, [236, 224, 188]); tent(pc + 48 * s, 34 * s, 26 * s, [242, 226, 190]); tent(pc + 9 * s, 40 * s, 31 * s, [248, 236, 204]);
+    // tábortűz: keresztbe tett farönkök, kőkör, lobogó láng, vékony füst, szikrák
+    const fx = pc + 92 * s, fy = y0 + 1 * s; glow(fx, fy - 9 * s, 52 * s, [255, 170, 70], .22 + .55 * NV);
+    g.fillStyle = css(tn([128, 120, 124])); g.beginPath(); for (let k = 0; k < 9; k++) circ(fx + Math.cos(k * .7) * 9.5 * s, fy + .2 * s + Math.sin(k * .7) * 1.4 * s, 1.6 * s); g.fill();
+    g.strokeStyle = css(tn([92, 64, 44])); g.lineWidth = 2.6 * s; g.lineCap = "round"; g.beginPath(); g.moveTo(fx - 9 * s, fy + .4 * s); g.lineTo(fx + 7 * s, fy - 2.6 * s); g.moveTo(fx - 7 * s, fy - 2.6 * s); g.lineTo(fx + 9 * s, fy + .4 * s); g.stroke();
+    const fl = Math.sin(T * 13) * 1.5 + Math.sin(T * 8.3) * 1.2, flame = (w, h, col, lean) => { g.fillStyle = col; g.beginPath(); g.moveTo(fx - w * s, fy - s); g.quadraticCurveTo(fx - w * 1.1 * s, fy - h * .5 * s, fx + (lean + fl * .6) * s, fy - (h + fl) * s); g.quadraticCurveTo(fx + w * 1.1 * s, fy - h * .5 * s, fx + w * s, fy - s); g.closePath(); g.fill(); };
+    flame(6.5, 27, "rgba(255,150,56,.96)", 1.4); flame(4.4, 19, "rgba(255,200,92,.97)", -.8); flame(2.2, 11, "rgba(255,240,176,.98)", .4);
+    g.lineWidth = Math.max(1.2, 2 * s); for (let k = 0; k < 9; k++) { g.strokeStyle = css([204, 200, 210], .34 * (1 - k / 9)); g.beginPath(); g.moveTo(fx + 2 * s + Math.sin(T * .8 + (k - 1) * .7) * (k - 1) * 1.7 * s + (k - 1) * 1.2 * s, fy - (30 + (k - 1) * 6.5) * s); g.lineTo(fx + 2 * s + Math.sin(T * .8 + k * .7) * k * 1.7 * s + k * 1.2 * s, fy - (30 + k * 6.5) * s); g.stroke(); }
+    g.fillStyle = "rgb(255,200,104)"; for (let k = 0; k < 6; k++) { const ph = REDUCED ? .3 + k * .1 : (T * .55 + k * .37) % 1; g.globalAlpha = (1 - ph) * (.35 + .65 * NV); g.beginPath(); g.arc(fx + Math.sin(k * 7 + ph * 5) * 11 * s * ph, fy - 20 * s - ph * 46 * s, 1.2 * s + .3, 0, TAU2); g.fill(); } g.globalAlpha = 1; };
+  // kirándulóhajó: fehér, lassan siklik a folyón, halk hullámnyommal, alkonyatkor meleg ablakfényekkel
+  const boat = (x, yb, L, a) => { if (a < .02) return; const s = L / 100, bob = REDUCED ? 0 : Math.sin(T * 1.3) * .5 * s, wc = tn([250, 250, 246]), bl = tn([104, 146, 196]); g.save(); g.translate(x, yb + bob); g.globalAlpha = a;
+    g.fillStyle = css(tn([110, 130, 168]), .14); g.beginPath(); g.ellipse(0, 3.4 * s, 50 * s, 2.3 * s, 0, 0, TAU2); g.fill();
+    g.strokeStyle = css(RIPC, .5); g.lineWidth = Math.max(.8, .9 * s); g.lineCap = "round"; g.beginPath(); [[1.2, 30], [2.4, 52], [3.6, 70]].forEach(([dy, l]) => { g.moveTo(-47 * s, dy * s); g.lineTo(-(47 + l) * s, (dy + .1) * s); }); g.moveTo(50 * s, 1.6 * s); g.lineTo(60 * s, 2.2 * s); g.stroke();
+    g.fillStyle = css(wc); g.beginPath(); g.moveTo(-50 * s, -5 * s); g.lineTo(54 * s, -6.5 * s); g.lineTo(45 * s, 2 * s); g.lineTo(-45 * s, 2 * s); g.closePath(); g.fill();
+    g.fillStyle = css(bl); g.beginPath(); g.moveTo(-48 * s, -1.4 * s); g.lineTo(51 * s, -2.8 * s); g.lineTo(48 * s, -.6 * s); g.lineTo(-46 * s, .6 * s); g.closePath(); g.fill();
+    g.fillStyle = css(wc); g.fillRect(-35 * s, -16 * s, 64 * s, 11 * s); g.fillRect(-23 * s, -23 * s, 38 * s, 7.2 * s); g.fillStyle = css(tn([196, 206, 220])); g.fillRect(-38 * s, -17.6 * s, 70 * s, 1.8 * s); g.fillRect(-26 * s, -24.6 * s, 44 * s, 1.8 * s);
+    g.fillStyle = css(bl); g.fillRect(2 * s, -32 * s, 6 * s, 8 * s); g.fillStyle = css(wc); g.fillRect(2 * s, -29 * s, 6 * s, 1.6 * s);
+    const wcl = css(mixC(tn([84, 98, 130]), [255, 208, 120], NV)); g.fillStyle = wcl; for (let k = 0; k < 8; k++) g.fillRect((-31 + k * 8) * s, -13.4 * s, 4.4 * s, 4.2 * s); for (let k = 0; k < 4; k++) g.fillRect((-19 + k * 8.4) * s, -21 * s, 4.4 * s, 3.4 * s);
+    g.strokeStyle = css(tn([150, 160, 176])); g.lineWidth = Math.max(.5, .6 * s); g.beginPath(); g.moveTo(-40 * s, -6 * s); g.lineTo(-40 * s, -15 * s); g.stroke(); g.fillStyle = css(tn([214, 90, 84])); g.beginPath(); g.moveTo(-40 * s, -15 * s); g.lineTo(-47 * s, -13.4 * s); g.lineTo(-40 * s, -11.8 * s); g.closePath(); g.fill();
+    g.restore(); if (NV > .02) for (const [lx2, ly2] of [[-27, -11.4], [-11, -11.4], [5, -11.4], [-9, -19.4]]) lamp(x + lx2 * s, yb + bob + ly2 * s, yb + 2 * s); };
   // a Duna: gradiens, hullámfodrok, a nap/hold fényoszlopa, a lámpák tükröződése, kavicshajítás
   const river = (yR, rh, W2) => { const q = g.createLinearGradient(0, yR, 0, yR + rh); q.addColorStop(0, css(mixC(mixK(C.rT, TAU), DW.riT, DAWN))); q.addColorStop(1, css(mixC(mixK(C.rB, TAU), DW.riB, DAWN))); g.fillStyle = q; g.fillRect(0, yR, W2, rh + 80);
     g.fillStyle = css(RIPC, .22); g.fillRect(0, yR, W2, 1.2);
-    for (let par = 0; par < 2; par++) { g.strokeStyle = css(RIPC, .3 * (.65 + .35 * Math.sin(T * 1.3 + par * 3))); g.lineWidth = 1.2; g.beginPath(); for (let k = par; k < rp.length; k += 2) { const o = rp[k], y = yR + 5 + (rh - 10) * Math.pow(o.d, 1.3), x = ((((o.x + T * o.sp * (.3 + o.d) - camX * kk(1 + .45 * o.d)) % (W2 + 80)) + W2 + 80) % (W2 + 80)) - 40, l = o.l * (.5 + o.d); g.moveTo(x, y); g.lineTo(x + l, y); } g.stroke(); } };
+    for (let par = 0; par < 2; par++) { g.strokeStyle = css(RIPC, .3 * (.65 + .35 * Math.sin(T * 1.3 + par * 3))); g.lineWidth = 1.2; g.beginPath(); for (let k = par; k < rp.length; k += 2) { const o = rp[k], y = yR + 5 + (rh - 10) * Math.pow(o.d, 1.3), x = ((((o.x + T * o.sp * (.3 + o.d) - camX * kk(1 + .8 * o.d)) % (W2 + 80)) + W2 + 80) % (W2 + 80)) - 40, l = o.l * (.5 + o.d); g.moveTo(x, y); g.lineTo(x + l, y); } g.stroke(); } };
   const refl = (x, c, al, w, yR, rh) => { if (al < .02) return; g.fillStyle = css(c); for (let j = 0; j < 14; j++) { const f = j / 13, y = yR + 3 + (rh - 8) * f, ww = w * (.35 + f * .9) * (.75 + .25 * Math.sin(T * 1.7 + j * 2.1)), xo = Math.sin(T * .9 + j * 1.3) * (2 + f * 4); g.globalAlpha = al * (1 - f * .4) * (.55 + .45 * Math.pow(Math.sin(T * 2.3 + j * 1.7), 2)); g.fillRect(x + xo - ww / 2, y, ww, 1.4 + f * 1.6); } g.globalAlpha = 1; };
   const flush = (yR, rh) => { if (NV > .02 && LT.length) { g.fillStyle = "rgb(255,208,128)"; g.globalAlpha = .2 * NV; g.beginPath(); for (let k = 0; k < LT.length; k += 3) circ(LT[k], LT[k + 1], 3.6); g.fill(); g.globalAlpha = NV; g.beginPath(); for (let k = 0; k < LT.length; k += 3) circ(LT[k], LT[k + 1], 1.25); g.fill();
       g.globalAlpha = .38 * NV; for (let k = 0; k < LT.length; k += 3) { const y2 = 2 * LT[k + 2] - LT[k + 1], sh = Math.sin(T * 2 + k); if (y2 > yR + rh) continue; g.fillRect(LT[k] - .7 + sh * 1.2, y2, 1.4, 4 + Math.abs(sh) * 4); } g.globalAlpha = 1; } LT.length = 0; };
@@ -1195,14 +1260,14 @@ const Sky = (() => {
       if (tt >= stone.ts[n]) { stone = null; nextStone = T + 6 + Math.random() * 6; } else { let j = 1; while (tt > stone.ts[j]) j++; const f = (tt - stone.ts[j - 1]) / (stone.ts[j] - stone.ts[j - 1]), x = lerp(stone.xs[j - 1], stone.xs[j], f), y = lerp(stone.ys[j - 1], stone.ys[j], f) - 4 * f * (1 - f) * 26 * Math.pow(.62, j - 1) * (.5 + u * .5);
         g.fillStyle = css(tn([88, 90, 102])); g.beginPath(); g.ellipse(x, y, 3.4, 1.7, -.2, 0, TAU2); g.fill(); } }
     rips = rips.filter(r => T - r.t0 < 1.8); g.lineWidth = 1.1; for (const r of rips) { const a = (T - r.t0) / 1.8, rx = (4 + a * 30) * (.6 + u * .4); g.strokeStyle = css(col, .6 * (1 - a)); g.beginPath(); g.ellipse(r.x, r.y, rx, rx * .3, 0, 0, TAU2); g.stroke(); if (a > .18) { g.strokeStyle = css(col, .4 * (1 - a)); g.beginPath(); g.ellipse(r.x, r.y, rx * .55, rx * .165, 0, 0, TAU2); g.stroke(); } } };
-  function scene(bv, W2) { g.globalAlpha = 1; const yb = YR + 1, vs = nar ? .8 : u, ks = Math.max(1, 1.3 * u), cx = (w) => (w + 60) * u * hc - lx(1), vx = TRV * 1.25 + (nar ? -W2 * .78 : W2 * .01) - lx(1), kx0 = vx + 228 * vs, cs = nar ? .8 : 1, ps = nar ? .72 : 1.15 * u, pgx = TRV * 1.25 + (nar ? .5 : .67) * W2 - lx(1);
+  function scene(bv, W2) { g.globalAlpha = 1; const yb = YR + 1, vs = nar ? .8 : u, ks = Math.max(1, 1.3 * u), cx = (w) => (w + 60) * u * hc - lx(1), vx = TRV * 1.25 + (nar ? -W2 * .78 + 52 : W2 * .01) - lx(1), kx0 = vx + 228 * vs, cs = nar ? .8 : 1, ps = nar ? .72 : 1.15 * u, pgx = TRV * 1.25 + (nar ? .5 * W2 + 190 : .67 * W2) - lx(1);
     const dk = !nar && W2 >= 900, wX = (nar ? cx(110) : W2 * .055 - lx(1)), bX = (nar ? cx(450) : W2 * (dk ? .6 : .42) - lx(1)), pX = (nar ? W2 * .8 : W2 * (dk ? .47 : .21)) - lx(1);
     const DK = !nar && W2 >= 900, bg = DK ? 1.3 : 1, sk0 = SKC, farC = DK ? mixC(SKC, [128, 124, 160], .42 * DAWN) : SKC, nearC = DK ? mixC(SKC, [100, 100, 136], .6 * DAWN) : SKC;
     SKC = farC; if (wX > -90 * bg && wX < W2 + 90 * bg) wheel(wX, yb, u * (nar ? .66 : .85) * bg); if (pX > -240 * bg && pX < W2 + 240 * bg) parl(pX, yb, u * (nar ? .62 : .72) * bg); SKC = sk0;
-    { const pcx = (nar ? .6 : .8) * W2 + .58 * TRV - lx(1); if (pcx > -260 && pcx < W2 + 260) park(pcx, Math.max(.8, u), 0, W2); }
+    { const pcx = (nar ? .65 * TRV : .8 * TRV - 10) - lx(1); if (pcx > -420 && pcx < W2 + 420) park(pcx, nar ? 1.1 : Math.max(.8, u) * 1.4); }
     if (vx < W2 + 20) { village(vx, yb, vs); kiosk(kx0, yb - 1, ks); }
     if (pgx > -330 * ps && pgx < W2 + 400 * ps) pergola(pgx, yb, ps);
-    river(YR, RH, W2); refl(sunRX, sunRC, sunRA * .65, 8 * u, YR, RH); refl(W2 * .17, [225, 232, 255], moonRA * .5, 6 * u, YR, RH);
+    river(YR, RH, W2); { const Ws = W2 * (nar ? .5 : .36), ph = REDUCED ? .5 : (((T * (nar ? 9 : 11) / Ws) % 1) + 1) % 1, bx = (nar ? .35 : .2) * W2 + .56 * TRV - lx(1.12) + (ph - .5) * Ws; if (bx > -140 && bx < W2 + 140) boat(bx, YR + RH * (nar ? .84 : .3), nar ? 56 : 96 * Math.max(.8, u), sm(cl(ph / .14)) * sm(cl((1 - ph) / .14))); } refl(sunRX, sunRC, sunRA * .65, 8 * u, YR, RH); refl(W2 * .17, [225, 232, 255], moonRA * .5, 6 * u, YR, RH);
     SKC = nearC; if (bX > -300 * bg && bX < W2 + 300 * bg) bridge(bX, u * (nar ? .58 : .74) * bg); SKC = sk0; flush(YR, RH); if (vx < W2) skip(kx0 + 40 * ks, YR, RH); g.globalAlpha = 1; }
   const GL = K("#fcfaf5", "#fff0e2", "#fbeaf0"); let glassKey = "";
   let shown = false, sunRX = 0, sunRA = 0, sunRC = [255, 240, 200], moonRA = 0;
@@ -1213,7 +1278,7 @@ const Sky = (() => {
     { const tq = Math.round(tau * 50) / 50; if (tq !== castKey) { castKey = tq; const i = Math.min(2, Math.floor(tq)), f = tq - i, L = (v) => v[i] + (v[i + 1] - v[i]) * f, br = L([1, 1, .92, .8]), sa = L([1, 1.05, .9, .78]), w = L([0, .16, 0, 0]), c = L([0, 0, .13, .25]); if (!castEl) castEl = document.querySelector(".cast"); if (castEl) castEl.style.setProperty("--cg", tq < .02 ? "none" : `brightness(${br.toFixed(3)}) saturate(${sa.toFixed(3)}) sepia(${w.toFixed(3)})`); } }
     { const tc = mixC(mixK(C.top, tau), DW.top, dawn), vk = (tc[0] | 0) + "," + (tc[1] | 0) + "," + (tc[2] | 0); if (vk !== veilKey) { veilKey = vk; document.documentElement.style.setProperty("--veil", vk); } }
     { const gc = mixK(GL, Math.min(tau, 1.999)), gk = (gc[0] | 0) + "," + (gc[1] | 0) + "," + (gc[2] | 0); if (gk !== glassKey) { glassKey = gk; document.documentElement.style.setProperty("--glass", `rgba(${gk},.74)`); } }
-    { const dt = Math.min(.1, Math.max(.001, t - lastT)); DTt = dt; if ((frameN++ % 3) === 0) gatherTxt(); lastT = t; const tg = camTarget(sy); camX = (first || REDUCED) ? tg : camX + (tg - camX) * (1 - Math.exp(-dt * 8)); const pe = 1 - Math.exp(-dt * 3.6), on = FINE && !REDUCED; PMX += ((on ? px / W : .5) - PMX) * pe; PMY += ((on ? py / H : .5) - PMY) * pe; SPR = Math.min(1, sy / MAXS); }
+    { const dt = Math.min(.1, Math.max(.001, t - lastT)); DTt = dt; if ((frameN++ % 3) === 0) gatherTxt(); lastT = t; const tg = camTarget(sy); camX = (first || REDUCED) ? tg : camX + (tg - camX) * (1 - Math.exp(-dt * 8)); { const vt = 0; pcX = camX; VY += (vt - VY) * (1 - Math.exp(-dt * 5)); if (Math.abs(VY) < .02 && vt === 0) VY = 0; } const pe = 1 - Math.exp(-dt * 3.6), on = FINE && !REDUCED; PMX += ((on ? px / W : .5) - PMX) * pe; PMY += ((on ? py / H : .5) - PMY) * pe; SPR = Math.min(1, sy / MAXS); }
     T = t; TAU = tau; DAWN = dawn; NV = cl((tau - 1.2) / 1); SKC = mixC(mixK(C.sk, tau), nar ? [206, 209, 225] : DW.sk, dawn); { const i = Math.min(2, Math.floor(tau)); TKV = Math.max(lerp(TK[i], TK[i + 1], cl(tau - i)), dawn * .32); }
     YR = H * (nar ? .875 : .85); window.WATERY = YR + ly(1); RH = H * .935 - YR; SKC = mixC(SKC, hz, .12); TRC = mixC(mixK(C.tr, tau), DW.tr, dawn); RIPC = mixK(C.rp, tau);
     { const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, css(mixC(mixK(C.top, tau), DW.top, dawn))); q.addColorStop(.36, css(mixC(mixK(C.up, tau), DW.up, dawn))); q.addColorStop(.64, css(mixC(mixK(C.lo, tau), DW.lo, dawn))); q.addColorStop(.8, css(hz)); q.addColorStop(1, css(hz)); g.fillStyle = q; g.fillRect(0, 0, W, H); }
@@ -1280,8 +1345,9 @@ const Sky = (() => {
         g.fill(); g.strokeStyle = "rgba(90,70,70,.7)"; g.lineWidth = 1; g.beginPath(); g.moveTo(0, -s2 * .45); g.lineTo(0, s2 * .5); g.stroke(); g.restore(); } }
     // szentjánosbogarak
     { const fv = cl((tau - 1.35) / .8); if (fv > 0) for (const f of flies) { const a = fv * Math.pow(.5 + .5 * Math.sin(t * f.sp + f.ph), 2); glow((f.x + Math.sin(t * .31 + f.ph) * .03) * W, (f.y + Math.cos(t * .23 + f.ph * 2) * .025) * H, 9, [255, 228, 130], a * .95); } }
+    fgDraw(tau, dawn);
   }
-  return { draw, skip: () => { nextStone = 0; }, probe: () => ({ camX, maxS: MAXS, trv: TRV, anc: ANC, k: { ridge0: KH[0], ridge1: KH[1], ridge2: KH[2], bank: 1, near: KH[3] } }) };
+  return { draw, skip: () => { nextStone = 0; }, probe: () => ({ camX, fg: fgC, maxS: MAXS, trv: TRV, anc: ANC, k: { ridge0: KH[0], ridge1: KH[1], ridge2: KH[2], bank: 1, near: KH[3] } }) };
 })();
 
 /* ---------- élő szereplők: a pár, a kutya és a cica ---------- */
@@ -1638,13 +1704,23 @@ function openEnvelope() {
   }, 2350);
 }
 // a leselkedő cica: kinéz a boríték mögül; ha közelítesz, lehúzza a fejét, és máshol bukkan fel
-{ const ic = $("#i-cat"), st = $(".env-stage"), spots = [6, 28, 50, 72]; let cur = 3, timer = 0, busy = false;
+{ const ic = $("#i-cat"), st = $(".env-stage");
+  // a cica a boríték bármelyik szélén kikukucskálhat, a feje mindig kifelé néz (fent 0°, jobbra 90°, balra -90°, lent 180°); a doboz bal/felső helye a stage %-ában
+  const SP = [[6, "t"], [28, "t"], [50, "t"], [72, "t"], [24, "l"], [52, "l"], [28, "r"], [62, "r"], [50, "b"], [72, "b"]].map(([v, e], k) => ({ k, e, v, w: e === "t" ? .125 : .0833,
+    css: e === "t" ? [v + "%", "-23%", "0deg"] : e === "b" ? [v + "%", "89.1%", "180deg"] : e === "r" ? ["93.7%", (v - 16.95) + "%", "90deg"] : ["-14.7%", (v - 16.95) + "%", "-90deg"] }));
+  let cur = SP[3], timer = 0, busy = false;
+  // csak ott jelenik meg, ahol van hely: oldalt legalább ~40 px margó, alul a „Koppints…” szöveg/„Kihagyom” gomb fölött
+  const roomOk = (sp) => { const r = st.getBoundingClientRect(), peek = r.width * .15 + 6; if (sp.e === "l" || sp.e === "r") return Math.min(r.left, innerWidth - r.right) >= Math.max(40, peek);
+    if (sp.e === "b") { const b = $(".i-bot"), bt = b ? b.getBoundingClientRect().top : innerHeight; return bt - r.bottom >= peek && sp.v > 40; } return true; };
+  const pick = () => { const L = SP.filter(sp => sp !== cur && roomOk(sp)); let t = L.reduce((a, sp) => a + sp.w, 0), x = Math.random() * t; for (const sp of L) { x -= sp.w; if (x <= 0) return sp; } return L[0]; };
+  const place = (sp) => { cur = sp; ic.style.transition = "none"; ic.style.setProperty("--cx", sp.css[0]); ic.style.setProperty("--cy", sp.css[1]); ic.style.setProperty("--rot", sp.css[2]); void ic.offsetWidth; ic.style.transition = ""; };
   const up = () => { ic.classList.remove("fast"); ic.classList.add("up"); busy = false; clearTimeout(timer); timer = setTimeout(() => move(false), 3400 + Math.random() * 2600); };
   const move = (scared) => { if (busy) return; busy = true; clearTimeout(timer); ic.classList.toggle("fast", scared); ic.classList.remove("up");
-    setTimeout(() => { let n; do n = (Math.random() * spots.length) | 0; while (n === cur); cur = n; ic.style.setProperty("--cx", spots[n] + "%"); setTimeout(up, scared ? 450 + Math.random() * 500 : 350); }, scared ? 340 : 540); };
-  ic.style.setProperty("--cx", spots[cur] + "%"); setTimeout(up, 2600);
-  const shy = (e) => { if (opened || busy || !ic.classList.contains("up")) return; const r = st.getBoundingClientRect(), w = r.width * .21, x = r.left + r.width * spots[cur] / 100 + w / 2, y = r.top - r.height * .23 + w * .5;
-    if (Math.hypot(e.clientX - x, e.clientY - y) < w * 1.1) move(true); };
+    setTimeout(() => { place(pick()); setTimeout(up, scared ? 450 + Math.random() * 500 : 350); }, scared ? 340 : 540); };
+  place(cur); setTimeout(up, 2600);
+  // találat: a cica tényleges képernyő-téglalapja alapján, a fej pontján (kifelé néző oldal), érintésre is
+  const shy = (e) => { if (opened || busy || !ic.classList.contains("up")) return; const r = ic.getBoundingClientRect(), wc = ic.offsetWidth * 1.1, dir = { "0deg": [0, -1], "90deg": [1, 0], "-90deg": [-1, 0], "180deg": [0, 1] }[cur.css[2]], hx = r.left + r.width / 2 + dir[0] * Math.max(r.width, r.height) * .22, hy = r.top + r.height / 2 + dir[1] * Math.max(r.width, r.height) * .22;
+    if (Math.hypot(e.clientX - hx, e.clientY - hy) < wc) move(true); };
   intro.addEventListener("pointermove", shy, { passive: true }); intro.addEventListener("pointerdown", shy, { passive: true }); }
 env.addEventListener("click", openEnvelope);
 env.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openEnvelope(); } });
