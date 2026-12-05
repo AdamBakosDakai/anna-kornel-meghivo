@@ -570,6 +570,14 @@ textarea{resize:none}
   #end{padding-bottom:calc(25vh + 24px + env(safe-area-inset-bottom))}
   #count-sec{padding-bottom:calc(16vh + 36px)}
 }
+/* alacsony asztali kijelző (pl. 1280×720): a nyitókép férjen ki a tájsáv fölé */
+@media(min-width:861px) and (max-height:820px){
+  #hero{padding-top:74px;padding-bottom:19vh}
+  h1{font-size:min(14.5vw,19.5vh)}
+  .hero-say{margin-top:.8rem;font-size:1.22rem;max-width:30rem}
+  #hero .btn-hero{margin-top:1rem}
+  .arch{width:min(100%,calc(64vh * .74));margin-inline:auto}
+}
 </style>
 </head>
 <body>
