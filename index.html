@@ -534,6 +534,40 @@ section .wrap::before,#hero .hero-grid>div:first-child::before{content:"";positi
   .hero-meta{font-size:.62rem;letter-spacing:.18em}
   .hero-say{font-size:.98rem;margin-top:.5rem;line-height:1.35}
 }
+/* polish 6: fallen letter above the form card */
+#rsvp .center{position:relative;z-index:6}
+/* polish 5: glass ribbon */
+.ribbon{background:var(--glass);border-top:1px solid rgba(255,255,255,.7);border-bottom:1px solid rgba(255,255,255,.7);box-shadow:none;backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1)}
+.ribbon::before,.ribbon::after{background:rgba(210,178,124,.28)}
+/* polish 4: countdown in one row on mobile */
+@media(max-width:700px){
+  .count{flex-wrap:nowrap;gap:8px}
+  .cu{gap:.5rem;min-width:0}
+  .cu b{min-width:0;width:clamp(58px,19vw,80px);height:clamp(70px,22vw,92px);font-size:clamp(1.8rem,8vw,2.4rem);border-radius:12px}
+  .cu small{font-size:.54rem;letter-spacing:.2em}
+}
+/* polish 3: stationery form */
+input,textarea{font-variant-numeric:lining-nums}
+textarea{resize:none}
+.chip:hover span{border-color:var(--gold)}
+.chip input:checked+span{background:#f1e2bd;border-color:var(--gold);color:#3a2f1c;box-shadow:0 4px 12px -8px rgba(178,138,79,.7)}
+.check input{-webkit-appearance:none;appearance:none;display:grid;place-content:center;width:1.1rem;height:1.1rem;margin:.3em 0 0;border:1px solid var(--gold);border-radius:3px;background:rgba(255,255,255,.7);cursor:pointer;flex:none;transition:background .2s}
+.check input::after{content:"";width:.3rem;height:.58rem;border:solid var(--gold);border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(45deg) scale(0);transition:transform .15s}
+.check input:checked{background:#f6ecd2}
+.check input:checked::after{transform:translateY(-1px) rotate(45deg) scale(1)}
+.check input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:700px){.chips{gap:.44rem}.chip span{font-size:.775rem;padding:.46em .92em}}
+/* polish 2: header veil */
+.bar::before{content:"";position:fixed;top:0;left:0;right:0;height:96px;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--glass) 55%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+@media(max-width:700px){.bar::before{height:84px}}
+/* polish 1: smaller cast on mobile */
+@media(max-width:700px){
+  .cast-couple{height:15.5vh}
+  .cast-dog{width:45px}
+  .cast-cat{width:39px}
+  #end{padding-bottom:calc(15.5vh + 24px + env(safe-area-inset-bottom))}
+  #count-sec{padding-bottom:calc(16vh + 36px)}
+}
 </style>
 </head>
 <body>
