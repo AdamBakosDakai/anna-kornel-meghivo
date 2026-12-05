@@ -1097,7 +1097,7 @@ const Sky = (() => {
   // ---------- előtér: fűzfa, nád, fenyő — gyorsabb (FK) kamera, a szöveges oszlopot elhalványítja a maszk ----------
   const fv = $("#fg"), f = fv ? fv.getContext("2d") : null, mc = document.createElement("canvas"), m2 = mc.getContext("2d"); let fgC = 0, fgDrawn = 1e9, fgT = 0, fgD = 0, FD = .8;
   const FK = 1.95, hh = (n) => { const q = Math.sin(n * 127.1 + 31.7) * 43758.5453; return q - Math.floor(q); };
-  const fgSize = () => { fgDrawn = 1e9; if (!f) return; FD = Math.min(D, 1) * .8; fv.width = mc.width = Math.round(W * FD); fv.height = mc.height = Math.round(H * FD); m2.setTransform(FD, 0, 0, FD, 0, 0); m2.globalCompositeOperation = "source-over"; m2.clearRect(0, 0, W, H);
+  const fgSize = () => { fgDrawn = 1e9; if (!f) return; FD = Math.min(D, 2); fv.width = mc.width = Math.round(W * FD); fv.height = mc.height = Math.round(H * FD); m2.setTransform(FD, 0, 0, FD, 0, 0); m2.globalCompositeOperation = "source-over"; m2.clearRect(0, 0, W, H);
     // a maszk az elfedés mértéke: középen (és mobilon szinte mindenütt) kitörli a rajzot, így a szöveg fölött sosem lóg semmi
     const gr = (x0, y0, x1, y1, st) => { const q = m2.createLinearGradient(x0, y0, x1, y1); for (const [o, a] of st) q.addColorStop(o, `rgba(0,0,0,${a})`); return q; };
     if (W >= 700) { m2.fillStyle = gr(0, 0, W, 0, [[0, 0], [.07, 0], [.17, 1], [.83, 1], [.93, 0], [1, 0]]); m2.fillRect(0, 0, W, H); m2.globalCompositeOperation = "destination-in"; m2.fillStyle = gr(0, 0, 0, H, [[0, 1], [.82, 1], [.865, 0], [1, 0]]); m2.fillRect(0, 0, W, H); }
@@ -1216,8 +1216,14 @@ const Sky = (() => {
     if (!N) { const mx = pc - 152 * s, my = y0 + 2 * s; g.fillStyle = css(body([238, 228, 208])); g.fillRect(mx - 45 * s, my - 18 * s, 90 * s, 20 * s); g.fillStyle = css(body([168, 118, 104])); g.beginPath(); g.moveTo(mx - 51 * s, my - 18 * s); g.lineTo(mx - 38 * s, my - 29 * s); g.lineTo(mx + 38 * s, my - 29 * s); g.lineTo(mx + 51 * s, my - 18 * s); g.closePath(); g.fill();
       g.fillStyle = css(body([244, 236, 218])); g.beginPath(); g.moveTo(mx - 13 * s, my - 18 * s); g.lineTo(mx - 13 * s, my - 26 * s); g.lineTo(mx, my - 37 * s); g.lineTo(mx + 13 * s, my - 26 * s); g.lineTo(mx + 13 * s, my - 18 * s); g.closePath(); g.fill();
       g.fillStyle = css(mixC(tn([84, 92, 120]), [255, 206, 118], NV)); for (const wx of [-38, -26, -14, 8, 20, 32]) g.fillRect(mx + wx * s, my - 13 * s, 4 * s, 6 * s); g.fillRect(mx - 2 * s, my - 15 * s, 4 * s, 7 * s); }
-    // zászlórúd lengő háromszögzászlóval
-    { const fx0 = pc - 64 * s; g.fillStyle = css(tn([150, 150, 160])); g.fillRect(fx0 - .8 * s, y0 - 84 * s, 1.6 * s, 84 * s); g.beginPath(); circ(fx0, y0 - 85 * s, 1.9 * s); g.fill(); g.fillStyle = css(tn([214, 90, 84])); g.beginPath(); g.moveTo(fx0 + .8 * s, y0 - 81 * s); g.quadraticCurveTo(fx0 + 12 * s, y0 + (-80 + wob * 1.6) * s, fx0 + (26 + wob * 2) * s, y0 + (-75 + wob * 2.4) * s); g.quadraticCurveTo(fx0 + 12 * s, y0 + (-70 + wob) * s, fx0 + .8 * s, y0 - 68 * s); g.closePath(); g.fill(); }
+    // zászlórúd lengedező, feliratos zászlóval (fecskefarkú, a rúdtól távolodva egyre jobban hullámzik)
+    { const fx0 = pc - 64 * s, ft = y0 - 97 * s, fw = 92 * s, fh = 25 * s, wv = (u) => Math.sin(T * 2.4 - u * 5.2) * 2.6 * s * u + Math.sin(T * 1.3 - u * 2.1) * 1.2 * s * u, NS = 22;
+      g.fillStyle = css(tn([150, 150, 160])); g.fillRect(fx0 - .9 * s, ft - 3 * s, 1.8 * s, y0 - ft + 3 * s); g.beginPath(); circ(fx0, ft - 4 * s, 2 * s); g.fill();
+      g.fillStyle = css(tn([196, 84, 78])); g.beginPath(); g.moveTo(fx0 + .9 * s, ft); for (let k = 1; k <= NS; k++) { const u = k / NS; g.lineTo(fx0 + .9 * s + fw * u, ft + wv(u)); }
+      g.lineTo(fx0 + .9 * s + fw * .9, ft + fh * .5 + wv(.9)); for (let k = NS; k >= 0; k--) { const u = k / NS; g.lineTo(fx0 + .9 * s + fw * u, ft + fh + wv(u)); } g.closePath(); g.fill();
+      g.fillStyle = css(tn([150, 58, 58]), .28); for (const u0 of [.3, .62]) { g.beginPath(); g.moveTo(fx0 + fw * u0, ft + wv(u0)); g.lineTo(fx0 + fw * (u0 + .1), ft + wv(u0 + .1)); g.lineTo(fx0 + fw * (u0 + .1), ft + fh + wv(u0 + .1)); g.lineTo(fx0 + fw * u0, ft + fh + wv(u0)); g.closePath(); g.fill(); }
+      const fpx = Math.max(6.2, 7 * s); g.font = `500 ${fpx}px "Cinzel",serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = css(mixC([255, 244, 224], SKC, TKV * .35));
+      for (const [txt, ry] of [["NAGYKOVÁCSI", .31], ["CSERKÉSZPARK", .71]]) { const sp = fpx * .09, ws = [...txt].map(c => g.measureText(c).width + sp), tw = ws.reduce((a, b) => a + b, 0); let x = fx0 + fw * .455 - tw / 2; for (let k = 0; k < txt.length; k++) { const cx = x + ws[k] / 2, u = (cx - fx0) / fw; g.fillText(txt[k], cx, ft + fh * ry + wv(u)); x += ws[k]; } } }
     // sátrak: A-alakú, krémes-khaki vászon, sötét ajtónyílással, gerinc- és kötélvonalakkal
     const tent = (x, w, h, c) => { const yb = y0 + (h > 29 ? 1.4 * s : 0); g.fillStyle = css(body(c)); g.beginPath(); g.moveTo(x - w / 2, yb); g.lineTo(x, yb - h); g.lineTo(x + w / 2, yb); g.closePath(); g.fill();
       g.fillStyle = css(tn([120, 98, 70]), .2); g.beginPath(); g.moveTo(x, yb - h); g.lineTo(x + w / 2, yb); g.lineTo(x + w * .05, yb); g.closePath(); g.fill();
@@ -1581,10 +1587,10 @@ const Cast = (() => {
         if (c.length) cat.act = { kind: "letter", t0: t, el: c[(Math.random() * c.length) | 0], hit: false }; } }
     if (!cat.act && !REDUCED && cat.annaDone && cat.poke) { cat.poke = false;
       if (!inR) { const c = $$(".ch, h1 .et, .eyebrow, .ico, .arch-tag, #crest, .btn-hero, .cu, .lead, .fc small, .fc b, .prog li, .foot-links a, .yes, #big-mono").filter(e => { if (e.dataset.off || e.closest("#intro")) return false; const r = e.getBoundingClientRect();
-          return r.top > 70 && r.bottom < vh * .82 && r.left > kb.width + 10 && r.right < vw - 10 && r.width > 6 && r.width < vw * .7 && getComputedStyle(e).opacity > .9 && getComputedStyle(e.closest("[data-p]") || e).opacity > .9; });
+          return r.top > 56 && r.bottom < vh * .93 && r.left > kb.width + 10 && r.right < vw - 10 && r.width > 6 && r.width < vw * .7 && getComputedStyle(e).opacity > .9 && getComputedStyle(e.closest("[data-p]") || e).opacity > .9; });
         // a betűk sokan vannak, ezért a nagyobb elemek kapnak nagyobb súlyt
         const big = c.filter(e => !e.classList.contains("ch")), pool = big.length && Math.random() < .65 ? big : c;
-        if (pool.length) cat.act = { kind: "letter", t0: t, el: pool[(Math.random() * pool.length) | 0], hit: false }; } }
+        if (pool.length) cat.act = { kind: "letter", t0: t, el: pool[(Math.random() * pool.length) | 0], hit: false }; else { const q = kEl.getBoundingClientRect(); say("Miau!", q.left + q.width * .7, q.top - 8); } } else { const q = kEl.getBoundingClientRect(); say("Miau!", q.left + q.width * .7, q.top - 8); } }
     const hx = kEl.offsetLeft + kb.width / 2, lerp2 = (a, b, u) => lerp(a, b, cl(u));
     // mancs: lendületet vesz, megáll a levegőben, aztán gyorsan odacsap; könyökben hajlik
     const armA = (x) => x < 0 || x > 1.3 ? null : x, mx2 = (a, b, u) => [lerp(a[0], b[0], cl(u)), lerp(a[1], b[1], cl(u))];
