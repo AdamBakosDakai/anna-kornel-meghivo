@@ -658,7 +658,7 @@ textarea{resize:none}
     <div class="wrap">
       <svg class="orn rise" data-p viewBox="0 0 150 22" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M0 14h52M98 14h52"/><path d="M63 14a12 12 0 0 1 24 0"/><path d="M60 18q3-2.5 6 0t6 0t6 0t6 0t6 0t6 0"/></svg>
       <p class="eyebrow rise" data-p>Meghívó</p>
-      <h2 class="tilt-up" data-p>Egy nap, amit <em>veled</em><br>szeretnénk megélni</h2>
+      <h2 class="tilt-up" data-p>Egy nap, amit <em>veled</em><br>szeretnénk ünnepelni</h2>
       <p class="lead tilt-up" data-p>Anna és Kornél <span id="s-date"></span> kimondja az igent. Gyere el, koccints velünk, és táncolj hajnalig.</p>
       <figure class="ph" data-p id="ph"><img src="kornel-anna.jpg" alt="Anna és Kornél közös fotója" loading="lazy"></figure>
     </div>
@@ -723,7 +723,7 @@ textarea{resize:none}
           <div id="formwrap">
             <form id="form" novalidate>
               <fieldset>
-                <legend>Te</legend>
+                <legend>Adataid</legend>
                 <div class="field"><label for="i-name">Név</label><input type="text" id="i-name" name="name" autocomplete="name" placeholder="Teljes neved" required></div>
                 <div class="field"><label for="i-email">E-mail</label><input type="email" id="i-email" name="email" autocomplete="email" placeholder="nev@pelda.hu" required></div>
                 <div class="field"><span class="lbl" id="att-l">Eljössz?</span>
@@ -734,31 +734,27 @@ textarea{resize:none}
               </fieldset>
               <div id="yes-only" style="display:grid;gap:1.7rem">
                 <fieldset>
-                  <legend>Vendégek</legend>
-                  <div class="row2">
-                    <div class="field"><label for="i-plus">Kísérőd neve</label><input type="text" id="i-plus" name="plusOne" placeholder="Üresen, ha egyedül jössz"></div>
-                    <div class="field"><label for="i-kids">Veled érkező gyerekek</label><input type="number" id="i-kids" name="kids" min="0" max="10" value="0" inputmode="numeric"></div>
-                  </div>
+                  <legend>Kísérő</legend>
+                  <div class="field"><label for="i-plus">Kísérőd neve</label><input type="text" id="i-plus" name="plusOne" placeholder="Hagyd üresen, ha egyedül jössz"></div>
                 </fieldset>
                 <fieldset>
                   <legend>Étel és allergiák</legend>
                   <div class="field"><span class="lbl" id="menu-l">Főétel</span>
                     <div class="chips" role="radiogroup" aria-labelledby="menu-l">
                       <label class="chip"><input type="radio" name="menu" value="Hús" checked><span>Hús</span></label>
-                      <label class="chip"><input type="radio" name="menu" value="Hal"><span>Hal</span></label>
                       <label class="chip"><input type="radio" name="menu" value="Vegetáriánus"><span>Vegetáriánus</span></label>
                       <label class="chip"><input type="radio" name="menu" value="Vegán"><span>Vegán</span></label>
                     </div></div>
-                  <div class="field"><span class="lbl" id="alg-l">Allergiák és intoleranciák</span><span class="hint">Jelöld be mindet, ami rád vagy a kísérődre vonatkozik.</span>
+                  <div class="field"><span class="lbl" id="alg-l">Allergiák és intoleranciák</span><span class="hint">Jelöld be, ami rád vagy a kísérődre vonatkozik. Ha más is van, írd meg lent.</span>
                     <div class="chips" id="allergens" role="group" aria-labelledby="alg-l"></div></div>
-                  <div class="field"><label for="i-diet">Amit még tudnia kell a konyhának</label><textarea id="i-diet" name="dietNotes" placeholder="pl. a kísérőm cöliákiás"></textarea></div>
+                  <div class="field"><label for="i-diet">Egyéb, amit a konyhának tudnia kell</label><textarea id="i-diet" name="dietNotes" placeholder="pl. a kísérőm cöliákiás"></textarea></div>
                 </fieldset>
                 <fieldset>
                   <legend>Érkezés</legend>
                   <div class="field"><span class="lbl" id="tr-l">Mivel jössz?</span>
                     <div class="chips" role="radiogroup" aria-labelledby="tr-l">
                       <label class="chip"><input type="radio" name="travel" value="Autó" checked><span>Autó</span></label>
-                      <label class="chip"><input type="radio" name="travel" value="Vonat"><span>Vonat</span></label>
+                      <label class="chip"><input type="radio" name="travel" value="Tömegközlekedés"><span>Tömegközlekedés</span></label>
                       <label class="chip"><input type="radio" name="travel" value="Fuvar kellene"><span>Fuvar kellene</span></label>
                     </div></div>
                   <div class="row2" id="ride-box">
@@ -810,7 +806,7 @@ textarea{resize:none}
       <span class="big-mono foil" data-p id="big-mono"></span>
       <h2 class="tilt-up" data-p style="margin-top:.4em">Alig várjuk, hogy <em>lássunk</em></h2>
       <p class="lead rise" data-p style="margin-inline:auto" id="end-line"></p>
-      <div class="foot-links" style="position:relative;z-index:1"><a href="#rsvp">Visszajelzés</a><button id="replay">Boríték újra</button></div>
+      <div class="foot-links" style="position:relative;z-index:1"><a href="#rsvp">Visszajelzés</a><button id="replay">Vissza a borítékhoz</button></div>
     </div>
   </section>
 </main>
@@ -828,9 +824,9 @@ const CONFIG = {
   countdownTo: "2027-09-01T00:00:00+02:00", // TODO: a szertartás pontos időpontja
   year: "2027", month: "szeptember",
   place: "Csillagfény Bár",
-  country: "Magyarország",
+  placeNote: "Vízparti helyszín",
   rsvpBy: "2027. május 1.",           // TODO: visszajelzési határidő
-  dress: "Ünnepi nyári",
+  dress: "Elegáns",
   dressNote: "Olyan cipőben gyere, amiben táncolni is tudsz.",
   schedule: [                         // TODO: valódi időpontok
     ["15:00", "Szertartás"],
@@ -873,13 +869,13 @@ $("#h-date").textContent = CONFIG.date; $("#h-place").textContent = CONFIG.place
 $("#tag-year").textContent = CONFIG.year; $("#tag-month").textContent = CONFIG.month;
 $("#s-date").textContent = CONFIG.dateLong;
 $("#d-date").textContent = CONFIG.date; $("#d-date-n").textContent = CONFIG.dateExact ? "" : "A pontos napot hamarosan megírjuk.";
-$("#d-place").textContent = CONFIG.place; $("#d-place-n").textContent = CONFIG.country;
+$("#d-place").textContent = CONFIG.place; $("#d-place-n").textContent = CONFIG.placeNote;
 $("#d-dress").textContent = CONFIG.dress; $("#d-dress-n").textContent = CONFIG.dressNote;
 CONFIG.schedule.forEach(([t, w], i) => { const li = document.createElement("li"), tm = document.createElement("time"), sp = document.createElement("span"); li.style.setProperty("--i", i); tm.textContent = t; sp.textContent = w; li.append(tm, sp); $("#prog").append(li); });
 $("#prog-note").textContent = CONFIG.scheduleFinal ? "" : "Az időpontok még változhatnak.";
-$("#count-note").textContent = CONFIG.dateExact ? "" : "Szeptember elsejéig számolunk, amíg a pontos nap ki nem derül.";
+$("#count-note").textContent = CONFIG.dateExact ? "" : "Amíg nincs meg a pontos nap, szeptember elsejéig számolunk.";
 $("#rsvp-lead").textContent = `Kérjük, jelezz vissza eddig: ${CONFIG.rsvpBy}`;
-$("#end-line").textContent = `${CONFIG.date} · ${CONFIG.place}, ${CONFIG.country}`;
+$("#end-line").textContent = `${CONFIG.date} · ${CONFIG.place}`;
 
 /* ---------- viaszpecsét ---------- */
 {
@@ -1741,23 +1737,23 @@ if (!REDUCED) intro.addEventListener("pointermove", (e) => { if (opened) return;
   else showIntro(); }
 
 /* ---------- űrlap ---------- */
-const ALLERGENS = ["Glutén", "Rákfélék", "Tojás", "Hal", "Földimogyoró", "Szója", "Tej / laktóz", "Diófélék", "Zeller", "Mustár", "Szezámmag", "Szulfitok", "Csillagfürt", "Puhatestűek"];
+const ALLERGENS = ["Glutén", "Laktóz", "Tojás", "Diófélék", "Földimogyoró", "Szója", "Hal", "Rákfélék"];
 ALLERGENS.forEach((a) => { const l = document.createElement("label"); l.className = "chip"; const i = document.createElement("input"); i.type = "checkbox"; i.name = "allergens"; i.value = a; const s = document.createElement("span"); s.textContent = a; l.append(i, s); $("#allergens").append(l); });
 const form = $("#form"), F = form.elements, KEY = "ka-rsvp", sheet = $("#sheet");
 const sync = () => { $("#yes-only").style.display = F.attending.value === "yes" ? "grid" : "none";
   const tv = F.travel.value, car = tv === "Autó", ride = tv === "Fuvar kellene"; $("#ride-box").style.display = car || ride ? "" : "none"; $("#seats-f").style.display = car ? "" : "none";
-  $("#ride-note").style.display = car || ride ? "" : "none"; $("#ride-note").textContent = car ? "Ha van szabad helyed, összekötünk valakivel, akinek fuvar kell." : "Megpróbálunk összekötni valakivel, aki a közeledből indul autóval."; };
+  $("#ride-note").style.display = car || ride ? "" : "none"; $("#ride-note").textContent = car ? "Ha van szabad helyed, szólunk, ha valakinek fuvar kell." : "Megpróbálunk találni valakit, aki a közeledből indul autóval."; };
 form.addEventListener("change", sync); sync();
 form.addEventListener("change", (e) => { if (e.target.name === "menu") Cast.menu(e.target.value, e.target.closest("label")); });
 function collect() {
   const yes = F.attending.value === "yes", r = { name: F.name.value.trim(), email: F.email.value.trim(), attending: yes, message: F.message.value.trim() };
-  if (yes) Object.assign(r, { plusOne: F.plusOne.value.trim(), kids: Math.max(0, parseInt(F.kids.value, 10) || 0), menu: F.menu.value,
-    allergens: [...form.querySelectorAll("input[name=allergens]:checked")].map(i => i.value), dietNotes: F.dietNotes.value.trim(), travel: F.travel.value, seats: F.travel.value === "Autó" ? Math.max(0, Math.min(8, parseInt(F.seats.value, 10) || 0)) : 0, from: F.travel.value === "Vonat" ? "" : F.from.value.trim(), needsRoom: F.needsRoom.checked, song: F.song.value.trim() });
+  if (yes) Object.assign(r, { plusOne: F.plusOne.value.trim(), menu: F.menu.value,
+    allergens: [...form.querySelectorAll("input[name=allergens]:checked")].map(i => i.value), dietNotes: F.dietNotes.value.trim(), travel: F.travel.value, seats: F.travel.value === "Autó" ? Math.max(0, Math.min(8, parseInt(F.seats.value, 10) || 0)) : 0, from: F.travel.value === "Tömegközlekedés" ? "" : F.from.value.trim(), needsRoom: F.needsRoom.checked, song: F.song.value.trim() });
   return r;
 }
 function summaryText(r) {
   const L = [`${K.toUpperCase()} & ${A.toUpperCase()} ESKÜVŐ · VISSZAJELZÉS ${r.code}`, `Név: ${r.name}`, `E-mail: ${r.email}`, `Ott lesz: ${r.attending ? "IGEN" : "nem"}`];
-  if (r.attending) { L.push(`Kísérő: ${r.plusOne || "—"}`, `Gyerekek: ${r.kids || 0}`, `Főétel: ${r.menu}`, `Allergiák: ${r.allergens && r.allergens.length ? r.allergens.join(", ") : "nincs"}`);
+  if (r.attending) { L.push(`Kísérő: ${r.plusOne || "—"}`, `Főétel: ${r.menu}`, `Allergiák: ${r.allergens && r.allergens.length ? r.allergens.join(", ") : "nincs"}`);
     if (r.dietNotes) L.push(`A konyhának: ${r.dietNotes}`); L.push(`Érkezés: ${r.travel}`); if (r.travel === "Autó") L.push(`Szabad hely az autóban: ${r.seats || 0} fő`); if (r.from) L.push(`Indulás innen: ${r.from}`); L.push(`Szállás kell: ${r.needsRoom ? "igen" : "nem"}`); if (r.song) L.push(`Dal: ${r.song}`); }
   if (r.message) L.push(`Üzenet: ${r.message}`); return L.join("\n");
 }
@@ -1792,9 +1788,9 @@ $("#copy-btn").addEventListener("click", () => { const text = $("#summary").text
   try { navigator.clipboard.writeText(text).then(() => { msg.textContent = "Kimásolva. Illeszd be egy üzenetbe, és küldd el a párnak."; }, fb); } catch { fb(); } });
 $("#edit-btn").addEventListener("click", () => { const r = store.get(KEY); if (!r) return;
   F.name.value = r.name; F.email.value = r.email; F.attending.value = r.attending ? "yes" : "no";
-  if (r.attending) { F.plusOne.value = r.plusOne || ""; F.kids.value = r.kids || 0; if (r.menu) F.menu.value = r.menu;
+  if (r.attending) { F.plusOne.value = r.plusOne || ""; if (r.menu) F.menu.value = r.menu;
     form.querySelectorAll("input[name=allergens]").forEach(i => i.checked = (r.allergens || []).includes(i.value));
-    F.dietNotes.value = r.dietNotes || ""; F.song.value = r.song || ""; if (["Autó", "Vonat", "Fuvar kellene"].includes(r.travel)) F.travel.value = r.travel; F.seats.value = r.seats || 0; F.from.value = r.from || ""; F.needsRoom.checked = !!r.needsRoom; }
+    F.dietNotes.value = r.dietNotes || ""; F.song.value = r.song || ""; if (["Autó", "Tömegközlekedés", "Fuvar kellene"].includes(r.travel)) F.travel.value = r.travel; F.seats.value = r.seats || 0; F.from.value = r.from || ""; F.needsRoom.checked = !!r.needsRoom; }
   F.message.value = r.message || ""; sync(); flipTo(false); });
 $("#new-btn").addEventListener("click", () => { store.del(KEY); form.reset(); sync(); flipTo(false); });
 { const saved = store.get(KEY); if (saved && saved.code && saved.name) { fillDone(saved); $("#formwrap").hidden = true; $("#done").hidden = false; } }
