@@ -838,7 +838,7 @@ const CONFIG = {
   ],
   scheduleFinal: false,
   code: "KA27",
-  submitUrl: "",                      // opcionális JSON POST végpont (pl. Google Apps Script)
+  submitUrl: "",                      // a visszajelzés-háttér címe; üresen az űrlap csak helyben ment
   sendTo: "Annának vagy Kornélnak",
   // Zene: ha üres, a böngésző játssza Pachelbel D-dúr kánonját (közkincs).
   // Saját felvételhez adj meg egy mp3 útvonalat, pl. "zene.mp3".
@@ -1817,6 +1817,7 @@ if (!REDUCED) intro.addEventListener("pointermove", (e) => { if (opened) return;
 const ALLERGENS = ["Glutén", "Laktóz", "Tojás", "Diófélék", "Földimogyoró", "Szója", "Hal", "Rákfélék"];
 ALLERGENS.forEach((a) => { const l = document.createElement("label"); l.className = "chip"; const i = document.createElement("input"); i.type = "checkbox"; i.name = "allergens"; i.value = a; const s = document.createElement("span"); s.textContent = a; l.append(i, s); $("#allergens").append(l); });
 const form = $("#form"), F = form.elements, KEY = "ka-rsvp", sheet = $("#sheet");
+let urlCode = "";
 const sync = () => { $("#yes-only").style.display = F.attending.value === "yes" ? "grid" : "none";
   const tv = F.travel.value, car = tv === "Autó", ride = tv === "Fuvar kellene"; $("#ride-box").style.display = car || ride ? "" : "none"; $("#seats-f").style.display = car ? "" : "none";
   $("#ride-note").style.display = car || ride ? "" : "none"; $("#ride-note").textContent = car ? "Ha van szabad helyed, szólunk, ha valakinek fuvar kell." : "Megpróbálunk találni valakit, aki a közeledből indul autóval."; };
@@ -1838,7 +1839,7 @@ function fillDone(r) {
   $("#tk-status").textContent = r.sent ? "Elküldve" : "Még el kell küldened";
   $("#tk-title").innerHTML = r.attending ? "Köszönjük, <em>várunk!</em>" : "Hiányozni <em>fogsz</em>";
   $("#tk-code").textContent = r.code;
-  $("#send-hint").textContent = r.sent ? "A visszajelzésed megérkezett hozzánk." : `Utolsó lépés: másold ki a visszajelzésed, és küldd el ${CONFIG.sendTo}.`;
+  $("#send-hint").textContent = r.sent ? "A visszajelzésed megérkezett hozzánk. E-mailben küldtünk egy linket, amivel később módosíthatod." : `Utolsó lépés: másold ki a visszajelzésed, és küldd el ${CONFIG.sendTo}.`;
   const dl = $("#tk-dl"); dl.textContent = ""; const rows = [["Vendég", r.name], ["Válasz", r.attending ? "Ott leszek" : "Nem tudok eljönni"]];
   if (r.attending) { if (r.plusOne) rows.push(["Kísérő", r.plusOne]); rows.push(["Főétel", r.menu], ["Allergiák", r.allergens && r.allergens.length ? r.allergens.join(", ") : "Nincs"]); }
   rows.push(["Dátum", CONFIG.date], ["Helyszín", CONFIG.place]);
@@ -1856,21 +1857,40 @@ form.addEventListener("submit", async (e) => {
   e.preventDefault(); const err = $("#form-err"); err.textContent = ""; const r = collect();
   if (!r.name) { err.textContent = "Írd be a neved, hogy tudjuk, ki jön."; F.name.focus(); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)) { err.textContent = "Adj meg egy érvényes e-mail-címet, például nev@pelda.hu."; F.email.focus(); return; }
-  const prev = store.get(KEY); r.code = (prev && prev.code) || `${CONFIG.code}-${Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, "X")}`; r.at = new Date().toISOString(); r.sent = false;
-  if (CONFIG.submitUrl) { try { const res = await fetch(CONFIG.submitUrl, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(r) }); r.sent = res.ok; } catch { r.sent = false; } }
+  const prev = store.get(KEY), newCode = () => `${CONFIG.code}-${Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, "X")}`;
+  r.code = urlCode || (prev && prev.code) || newCode(); r.at = new Date().toISOString(); r.sent = false;
+  if (CONFIG.submitUrl) {
+    const post = async () => { try { const res = await fetch(CONFIG.submitUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(r) }); const j = await res.json().catch(() => null); return { ok: !!(res.ok && j && j.ok === true), error: j && j.error }; } catch { return { ok: false }; } };
+    let out = await post();
+    if (!out.ok && out.error === "code_taken") { r.code = newCode(); urlCode = ""; out = await post(); }
+    r.sent = out.ok;
+  }
   store.set(KEY, r); fillDone(r); flipTo(true); if (r.attending) setTimeout(() => Cast.celebrate(), 1100);
 });
 $("#copy-btn").addEventListener("click", () => { const text = $("#summary").textContent, msg = $("#copy-msg");
   const fb = () => { const s = getSelection(), rg = document.createRange(); rg.selectNodeContents($("#summary")); s.removeAllRanges(); s.addRange(rg); msg.textContent = "Kijelöltük. Másold ki Ctrl+C vagy ⌘C billentyűvel."; };
   try { navigator.clipboard.writeText(text).then(() => { msg.textContent = "Kimásolva. Illeszd be egy üzenetbe, és küldd el a párnak."; }, fb); } catch { fb(); } });
-$("#edit-btn").addEventListener("click", () => { const r = store.get(KEY); if (!r) return;
+function fillForm(r) {
   F.name.value = r.name; F.email.value = r.email; F.attending.value = r.attending ? "yes" : "no";
   if (r.attending) { F.plusOne.value = r.plusOne || ""; if (r.menu) F.menu.value = r.menu;
     form.querySelectorAll("input[name=allergens]").forEach(i => i.checked = (r.allergens || []).includes(i.value));
     F.dietNotes.value = r.dietNotes || ""; F.song.value = r.song || ""; if (["Autó", "Tömegközlekedés", "Fuvar kellene"].includes(r.travel)) F.travel.value = r.travel; F.seats.value = r.seats || 0; F.from.value = r.from || ""; F.needsRoom.checked = !!r.needsRoom; }
-  F.message.value = r.message || ""; sync(); flipTo(false); });
+  F.message.value = r.message || ""; sync();
+}
+$("#edit-btn").addEventListener("click", () => { const r = store.get(KEY); if (!r) return; fillForm(r); flipTo(false); });
 $("#new-btn").addEventListener("click", () => { store.del(KEY); form.reset(); sync(); flipTo(false); });
 { const saved = store.get(KEY); if (saved && saved.code && saved.name) { fillDone(saved); $("#formwrap").hidden = true; $("#done").hidden = false; } }
+/* szerkesztő link: ?k=KÓD – az e-mail-cím a második zár */
+{ const k = (new URLSearchParams(location.search).get("k") || "").toUpperCase();
+  if (CONFIG.submitUrl && /^[A-Z0-9]{2,8}-[A-Z0-9]{4}$/.test(k)) {
+    urlCode = k; $("#formwrap").hidden = false; $("#done").hidden = true;
+    const note = document.createElement("p"); note.className = "hint"; note.id = "edit-note"; note.setAttribute("aria-live", "polite");
+    note.textContent = "A válaszod módosításához írd be az e-mail-címed, amivel visszajeleztél.";
+    form.querySelector("fieldset legend").after(note); F.email.focus({ preventScroll: true });
+    F.email.addEventListener("change", async () => { const em = F.email.value.trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return;
+      let j = null; try { const res = await fetch(`${CONFIG.submitUrl}${CONFIG.submitUrl.includes("?") ? "&" : "?"}k=${encodeURIComponent(k)}&e=${encodeURIComponent(em)}`); j = await res.json(); } catch {}
+      if (j && j.ok && j.name !== undefined) { const r = Object.assign({}, j); delete r.ok; r.code = k; r.sent = true; store.set(KEY, r); fillForm(r); note.textContent = "Betöltöttük a korábbi válaszod. Módosítsd, majd küldd el újra."; }
+      else note.textContent = "Ehhez az e-mail-címhez nem találtunk választ ezzel a kóddal."; }); } }
 </script>
 </body>
 </html>
