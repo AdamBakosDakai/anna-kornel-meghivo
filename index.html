@@ -76,6 +76,7 @@ main{position:relative;z-index:1;overflow-x:clip}
 .fl-out i{background:linear-gradient(180deg,#f2eadb 0%,#e9dfcd 100%)}
 .fl-in{transform:rotateX(180deg)}
 .fl-in i{background-color:#8d9c82}
+.flap>div.fl-in i{clip-path:polygon(0 100%,100% 100%,54% 4%,50% 0,46% 4%)}
 .fl-in i.liner{position:absolute}
 .seal{position:absolute;left:50%;top:60%;width:23%;aspect-ratio:1;transform:translate(-50%,-50%) translateZ(5px);filter:drop-shadow(0 4px 5px rgba(60,10,18,.45));transition:transform .3s}
 .env:hover .seal{transform:translate(-50%,-50%) translateZ(5px) scale(1.05)}
@@ -1116,41 +1117,112 @@ const Sky = (() => {
   { const sh = $("#sheet"); if (fv && sh) { const dim = () => { const r = sh.getBoundingClientRect(); fv.classList.toggle("dim", innerWidth < 700 && r.top < innerHeight * .93 && r.bottom > innerHeight * .9); }; addEventListener("scroll", dim, { passive: true }); addEventListener("resize", dim); } }
   addEventListener("resize", () => { resize(); updMax(); }); resize(); addEventListener("load", updMax); setInterval(updMax, 2000); setTimeout(updMax, 300);
   // ---------- budapesti táj: Duna, látkép, Kacsakő, cserkészpark (mind lapos, rétegzett sziluett) ----------
-  let T = 0, NV = 0, SKC = [0, 0, 0], TKV = 0, YR = 0, RH = 0, TRC = [0, 0, 0], RIPC = [255, 255, 255], DAWN = 0, TAU = 0;
+  let T = 0, NV = 0, HZ = [0, 0, 0], SKC = [0, 0, 0], TKV = 0, YR = 0, RH = 0, TRC = [0, 0, 0], RIPC = [255, 255, 255], DAWN = 0, TAU = 0;
   const tn = (c) => mixC(c, SKC, TKV), kc = (c, a = 1) => css(tn(c), a);
   const lamp = (x, y, ym) => { LT.push(x, y, ym); };
   const circ = (x, y, r) => { g.moveTo(x + r, y); g.arc(x, y, r, 0, TAU2); };
   const tree = (x, yb, h, r, pop) => { g.fillStyle = css(mixC(TRC, SKC, .25)); g.fillRect(x - 1.1, yb - h * .5, 2.2, h * .5); g.fillStyle = css(TRC); g.beginPath();
     if (pop) { g.moveTo(x + r * .5, yb - h * .55); g.ellipse(x, yb - h * .58, r * .5, h * .5, 0, 0, TAU2); } else { circ(x, yb - h, r); circ(x - r * .75, yb - h + r * .45, r * .78); circ(x + r * .75, yb - h + r * .4, r * .82); circ(x, yb - h - r * .45, r * .7); } g.fill(); };
-  const parl = (cx, yb, s) => { const P = (pts) => { pts.forEach(([x, y], k) => (k ? g.lineTo : g.moveTo).call(g, cx + x * s, yb + y * s)); g.closePath(); }; g.fillStyle = css(SKC); g.beginPath();
-    P([[-150, 0], [-150, -26], [150, -26], [150, 0]]);
-    P([[-46, -26], [-46, -45], [46, -45], [46, -26]]); P([[-23, -45], [-23, -63], [23, -63], [23, -45]]);
-    g.moveTo(cx - 23 * s, yb - 63 * s); g.bezierCurveTo(cx - 27 * s, yb - 84 * s, cx - 7 * s, yb - 94 * s, cx, yb - 100 * s); g.bezierCurveTo(cx + 7 * s, yb - 94 * s, cx + 27 * s, yb - 84 * s, cx + 23 * s, yb - 63 * s); g.closePath();
-    P([[-4, -100], [-4, -108], [4, -108], [4, -100]]); P([[-1.8, -108], [0, -150], [1.8, -108]]);
-    for (const sg of [-1, 1]) {
-      P([[sg * 47, -26], [sg * 47, -86], [sg * 57, -86], [sg * 57, -26]]); P([[sg * 45.5, -86], [sg * 52, -120], [sg * 58.5, -86]]);
-      P([[sg * 24, -63], [sg * 24, -72], [sg * 30, -72], [sg * 30, -63]]); P([[sg * 23.5, -72], [sg * 27, -88], [sg * 30.5, -72]]);
-      P([[sg * 118, -26], [sg * 118, -44], [sg * 150, -44], [sg * 150, -26]]); P([[sg * 116, -44], [sg * 134, -64], [sg * 152, -44]]);
-      P([[sg * 118, -44], [sg * 118, -52], [sg * 122, -52], [sg * 122, -44]]); P([[sg * 146, -44], [sg * 146, -52], [sg * 150, -52], [sg * 150, -44]]); }
-    for (let x = 66; x <= 110; x += 8) for (const sg of [-1, 1]) P([[sg * (x - 2.6), -26], [sg * x, -38], [sg * (x + 2.6), -26]]);
-    g.fill();
-    if (NV > .02) { for (let x = -140; x <= 140; x += 20) lamp(cx + x * s, yb - 11 * s, YR); lamp(cx, yb - 89 * s, YR); lamp(cx - 12 * s, yb - 56 * s, YR); lamp(cx + 12 * s, yb - 56 * s, YR); } };
+  // ---------- látkép: statikus sokszög-készletek (egységkoordináták, felfelé negatív y), egyszer építve ----------
+  const mkSet = () => { const a = [], ar = (p) => { let s = 0; for (let i = 0, n = p.length; i < n; i++) { const q = p[(i + 1) % n]; s += p[i][0] * q[1] - q[0] * p[i][1]; } return s; };
+    a.add = (p) => { if (ar(p) < 0) p = p.slice().reverse(); a.push(p.flat()); }; a.hole = (p) => { if (ar(p) > 0) p = p.slice().reverse(); a.push(p.flat()); };
+    a.rect = (x0, y0, x1, y1) => a.add([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]); a.sym = (p) => { a.add(p); a.add(p.map(([x, y]) => [-x, y])); }; a.rsym = (x0, y0, x1, y1) => { a.rect(x0, y0, x1, y1); a.rect(-x1, y0, -x0, y1); }; return a; };
+  const fillSet = (sets, ox, oy, sx, sy) => { g.beginPath(); for (const set of sets) for (const p of set) { g.moveTo(ox + p[0] * sx, oy + p[1] * sy); for (let i = 2; i < p.length; i += 2) g.lineTo(ox + p[i] * sx, oy + p[i + 1] * sy); g.closePath(); } g.fill(); };
+  const crs = (pts, n) => { const o = []; for (let i = 0; i < pts.length - 1; i++) { const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)]; for (let k = 0; k < n; k++) { const t = k / n, t2 = t * t, t3 = t2 * t, f = (j) => .5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3); o.push([f(0), f(1)]); } } o.push(pts[pts.length - 1]); return o; };
+  const hillY = (pr, x) => { for (let i = 0; i < pr.length - 1; i++) if (x <= pr[i + 1][0]) return pr[i][1] + (pr[i + 1][1] - pr[i][1]) * (x - pr[i][0]) / (pr[i + 1][0] - pr[i][0]); return 0; };
+  // Országház: a folyóparti homlokzat, 1 egység ~ 1,1 m (268 m hosszú, ~100 m magas)
+  const PL = (() => { const pl = mkSet(), wl = mkSet(), ra = mkSet(), ww = mkSet(), pn = mkSet(), rb = mkSet(), hi = mkSet(), pd = mkSet(), win = mkSet();
+    pl.rect(-153, -5, 153, 2); wl.rect(-118, -28, 118, -5); ra.sym([[37, -28], [40, -33.5], [112, -33.5], [116, -28]]);
+    for (let x = 50; x < 112; x += 7.2) { rb.sym([[x - 3.4, -28], [x, -35.5], [x + 3.4, -28]]); pn.sym([[x + 2.7, -28], [x + 3.6, -32], [x + 4.5, -28]]); }
+    ww.rect(-38, -41, 38, -5); ww.rect(-22, -62, 22, -40); ww.rsym(37, -62, 44, -5); ww.rsym(36.2, -68, 44.8, -62); ww.rsym(22.6, -70, 25.4, -40); ww.rect(-2.6, -96, 2.6, -89);
+    ww.sym([[37, -68], [40.5, -84], [44, -68]]); ww.rsym(116, -41, 152, -5); ww.rsym(60, -47, 98, -5);
+    ww.rsym(58.8, -60, 62.2, -47); ww.rsym(95.8, -60, 99.2, -47); ww.rsym(65, -55, 67.4, -47); ww.rsym(90.6, -55, 93, -47); ww.rsym(115.4, -52, 118.8, -41); ww.rsym(149.2, -52, 152.6, -41);
+    rb.add([[-40, -41], [-34, -45.5], [34, -45.5], [40, -41]]);
+    rb.sym([[58, -47], [67, -65], [91, -65], [100, -47]]); rb.sym([[114.5, -41], [123, -57], [145, -57], [153.5, -41]]);
+    for (const x of [60.5, 97.5, 117.1, 150.9]) rb.sym([[x - 1.9, x > 100 ? -52 : -60], [x, x > 100 ? -66 : -78], [x + 1.9, x > 100 ? -52 : -60]]);
+    for (const x of [66.2, 91.8]) rb.sym([[x - 1.5, -55], [x, -63], [x + 1.5, -55]]);
+    const dl = [[-20, -62], [-21, -67], [-20, -73], [-17, -79], [-12.5, -84.5], [-7.5, -89], [-3.5, -92.5], [-1, -95], [0, -97]];
+    rb.add(dl.concat(dl.slice(0, -1).reverse().map(([x, y]) => [-x, y]))); hi.add(dl.concat([[0, -62]]));
+    rb.add([[-3.3, -96], [0, -102], [3.3, -96]]); pd.add([[-.8, -102], [0, -114], [.8, -102]]); pd.sym([[22.4, -70], [24, -79], [25.6, -70]]); pd.sym([[39.8, -84], [40.5, -92], [41.2, -84]]);
+    for (let x = 52.5; x < 114; x += 6.4) { win.rsym(x - 1, -13.5, x + 1, -5); win.rsym(x - .8, -20.5, x + .8, -15.5); win.rsym(x - .8, -26, x + .8, -22); }
+    for (const x of [-30, -22, -14, -6, 6, 14, 22, 30]) { win.rect(x - 1.5, -37, x + 1.5, -26); win.rect(x - 1.1, -23, x + 1.1, -15); win.rect(x - 1.5, -13.5, x + 1.5, -5); }
+    for (let x = -15; x <= 15; x += 5) win.rect(x - .9, -59, x + .9, -45);
+    for (let x = 122; x <= 146; x += 6) { win.rsym(x - 1, -37, x + 1, -29); win.rsym(x - 1, -24, x + 1, -16); win.rsym(x - 1.2, -13.5, x + 1.2, -5); }
+    for (const x of [64, 76, 86, 94]) { win.rsym(x - 1, -42, x + 1, -34); win.rsym(x - 1, -30, x + 1, -22); } win.rsym(40.2, -58, 40.8, -42); win.rsym(40, -66.5, 41, -63);
+    return { pl, wl, ra, ww, pn, rb, hi, pd, win, A: [pl, wl, ww, ra, rb], pls: [pl, wl], rfs: [ra, rb] }; })();
+  // Lánchíd: a torony a deck-szintre (y = 0) van igazítva; E = hídfő, T = tornyok távolsága a középtől
+  const BR = (() => { const tw = mkSet(), tl = mkSet(), td = mkSet(), ab = mkSet(), ln = mkSet(), sL = mkSet(), sR = mkSet(), pt = mkSet();
+    tw.rect(-10, 0, 10, 12); tw.rect(-12, 10, 12, 14); tw.add([[-8, 0], [-7.2, -30], [-6.6, -44], [6.6, -44], [7.2, -30], [8, 0]]); tw.rect(-8.4, -47.5, 8.4, -44); tw.add([[-6.2, -47.5], [-4.4, -51], [-1.5, -53.5], [1.5, -53.5], [4.4, -51], [6.2, -47.5]]);
+    tw.hole([[-4.5, 0], [-4.5, -8], [-3.9, -10.3], [-2.4, -12], [-.8, -12.9], [.8, -12.9], [2.4, -12], [3.9, -10.3], [4.5, -8], [4.5, 0]]);
+    tl.add([[-8, 0], [-7.2, -30], [-6.6, -44], [-4.4, -44], [-4.9, -30], [-5.6, 0]]); td.add([[8, 0], [7.2, -30], [6.6, -44], [4.4, -44], [4.9, -30], [5.6, 0]]);
+    ab.rsym(141, -9, 161, 14); ab.rsym(139.4, -11.2, 162.6, -9); ln.rsym(128.5, -5, 138, 0); ln.sym([[129.5, -5], [130.3, -7.6], [132.4, -8.8], [135.4, -8.2], [137.2, -6.4], [137.2, -5]]);
+    sL.add([[-150, -9], [-214, -9], [-217, -6], [-232, -6], [-235, -2], [-250, -2], [-253, 3], [-268, 3], [-271, 8.5], [-282, 8.5], [-286, 14], [-150, 14]]);
+    sR.add(crs([[150, -9], [168, -11], [190, -20], [215, -29], [240, -32], [262, -28], [284, -17], [306, -4], [324, 8], [338, 14]], 5).concat([[338, 14], [150, 14]]));
+    pt.add([[176, 8], [176, -2], [178, -5.4], [183, -7.4], [188, -5.4], [190, -2], [190, 8]]);
+    return { tw: [tw], tl: [tl], td: [td], ab: [ab], ln: [ln], sL: [sL], sR: [sR], pt: [pt] }; })();
+  // Buda: Gellért-hegy (Citadella, Szabadság-szobor) és a Várhegy (palota, Mátyás-templom, Halászbástya)
+  const BU = (() => { const gel = mkSet(), gb = mkSet(), ch = mkSet(), cb = mkSet(), cr2 = mkSet(), cw = mkSet();
+    const gp = [[-215, 0], [-190, 12], [-150, 44], [-110, 82], [-70, 100], [-20, 106], [30, 102], [90, 88], [160, 62], [230, 30], [290, 10], [330, 0]];
+    gel.add(crs(gp, 5).map(([x, h]) => [x, -h]).concat([[330, 16], [-215, 16]]));
+    gb.add([[-40, -103], [-37, -111], [-31, -113.5], [40, -113.5], [47, -111], [51, -103]]); gb.rect(24, -121, 33, -113); gb.rect(-12, -118, -4, -113); gb.add([[-13, -118], [-8, -123], [-3, -118]]); gb.add([[23, -121], [28.5, -126], [34, -121]]);
+    gb.rect(-27.5, -128, -20.5, -113); gb.add([[-26.4, -128], [-25.6, -136], [-24.6, -139.4], [-23.4, -139.4], [-22.4, -136], [-21.6, -128]]); gb.rect(-24.7, -142, -23.3, -139); gb.add([[-24.1, -138], [-23.1, -138], [-21.4, -146.4], [-22.4, -146.8]]); gb.add([[-23.6, -146.2], [-21, -146.8], [-21.8, -149.4], [-23.2, -149]]);
+    const cp = [[-225, 0], [-205, 8], [-180, 30], [-150, 52], [-120, 62], [-80, 66], [60, 67], [130, 64], [180, 52], [215, 30], [250, 10], [285, 0]];
+    ch.add(crs(cp, 5).map(([x, h]) => [x, -h]).concat([[285, 16], [-225, 16]]));
+    cb.rect(18, -84, 172, -50); cb.rect(18, -92, 42, -50); cb.rect(150, -90, 174, -48); cb.rect(82, -100, 108, -82);
+    cr2.add([[16, -92], [30, -99], [44, -92]]); cr2.add([[148, -90], [162, -97], [176, -90]]); cr2.add([[80, -100], [79, -104], [83, -111], [95, -118], [107, -111], [111, -104], [110, -100]]); cr2.add([[93.4, -118], [93.4, -125], [96.6, -125], [96.6, -118]]); cr2.add([[93, -125], [95, -131], [97, -125]]);
+    cb.rect(-92, -84, -30, -50); cr2.add([[-94, -84], [-84, -101], [-40, -101], [-28, -84]]); cb.rect(-36, -122, -20, -50); cr2.add([[-37, -122], [-28, -158], [-19, -122]]);
+    for (const x of [-80, -68, -56, -46]) cr2.add([[x - 1.6, -99.5], [x, -105], [x + 1.6, -99.5]]); cr2.add([[-37, -122], [-35.4, -131], [-33.8, -122]]); cr2.add([[-22, -122], [-20.4, -131], [-18.8, -122]]);
+    cw.rect(-150, -66, -96, -48); for (const [x, hh] of [[-142, 10], [-130, 10], [-118, 15], [-106, 10]]) { cw.rect(x - 3.4, -66 - hh, x + 3.4, -64); cw.add([[x - 4.2, -66 - hh], [x, -66 - hh - 11], [x + 4.2, -66 - hh]]); }
+    for (let x = -148; x < -96; x += 6) cw.rect(x, -69, x + 2.6, -66);
+    return { gel, gb, ch, cb, cr2, cw }; })();
+  const parl = (cx, yb, s) => { const w0 = SKC, lc = mixC(w0, [255, 250, 240], .2 - .12 * NV), rc = mixC(w0, [34, 32, 64], .2), dc = mixC(w0, [40, 40, 84], .3);
+    g.fillStyle = css(lc); fillSet(PL.pls, cx, yb, s, s); fillSet([PL.pl], cx, yb, s, s); g.fillStyle = css(rc); fillSet([PL.ra], cx, yb, s, s); g.fillStyle = css(w0); fillSet([PL.ww], cx, yb, s, s);
+    g.fillStyle = css(lc); fillSet([PL.pn], cx, yb, s, s); g.fillStyle = css(rc); fillSet([PL.rb, PL.pd], cx, yb, s, s); g.fillStyle = css(mixC(rc, [255, 246, 232], .3 - .2 * NV)); fillSet([PL.hi], cx, yb, s, s);
+    g.fillStyle = css(dc, .5 * (1 - NV * .8)); fillSet([PL.win], cx, yb, s, s);
+    if (NV > .02) { g.fillStyle = "rgb(255,206,124)"; g.globalAlpha = .85 * NV; fillSet([PL.win], cx, yb, s, s); g.globalAlpha = 1; for (let x = -135; x <= 135; x += 30) lamp(cx + x * s, yb - 11 * s, YR); lamp(cx, yb - 86 * s, YR); } };
+  const parlR = (cx, yb, s) => { const q = g.createLinearGradient(0, yb, 0, yb + 62 * s); q.addColorStop(0, css(SKC, .34)); q.addColorStop(1, css(SKC, 0)); g.fillStyle = q; fillSet(PL.A, cx, yb + 1, s, -s * .5);
+    if (NV > .02) { g.fillStyle = "rgb(255,196,110)"; for (let j = 0; j < 8; j++) { g.globalAlpha = .3 * NV * (1 - j / 9); g.fillRect(cx - (140 - j * 6) * s + Math.sin(T * 1.2 + j * 2.3) * 4 * s, yb + (3 + j * 5.4) * s, (280 - j * 12) * s, 2.4 * s); } g.globalAlpha = 1; }
+    g.fillStyle = css(RIPC, .3); for (let j = 0; j < 9; j++) { const y = yb + (3 + j * 6.2) * s * .8, wb = Math.sin(T * 1.4 + j * 1.9) * 5 * s; g.fillRect(cx - (150 - j * 9) * s + wb, y, (300 - j * 18) * s, Math.max(.8, 1.1 * s)); } };
   const wheel = (cx, yb, s) => { const R = 44, hx = cx, hy = yb - (R + 10) * s, rot = T * .03; g.strokeStyle = css(SKC); g.lineWidth = Math.max(1, 1.5 * s); g.beginPath(); g.arc(hx, hy, R * s, 0, TAU2); g.moveTo(hx + R * .55 * s, hy); g.arc(hx, hy, R * .55 * s, 0, TAU2);
     for (let k = 0; k < 12; k++) { const a = rot + k * Math.PI / 6; g.moveTo(hx, hy); g.lineTo(hx + Math.cos(a) * R * s, hy + Math.sin(a) * R * s); }
     g.moveTo(hx - 30 * s, yb); g.lineTo(hx, hy); g.lineTo(hx + 30 * s, yb); g.moveTo(hx - 18 * s, yb - 16 * s); g.lineTo(hx + 18 * s, yb - 16 * s); g.stroke();
     g.fillStyle = css(SKC); g.beginPath(); for (let k = 0; k < 12; k++) { const a = rot + k * Math.PI / 6, gx = hx + Math.cos(a) * R * s, gy = hy + Math.sin(a) * R * s; circ(gx, gy + 3.6 * s, 3.4 * s); if (NV > .02) lamp(gx, gy + 3.6 * s, YR); } g.fill(); };
   const qy = (y0, cy, y1, t) => (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1;
-  const bridge = (cx, s) => { const dy = YR + 9 * s, top = dy - 66 * s, base = YR + 18 * s, tp = top - 2 * s, xl = cx - 115 * s, xr = cx + 115 * s, E = 215 * s; g.fillStyle = css(SKC); g.beginPath();
-    for (const sg of [-1, 1]) { const px = cx + sg * 115 * s; g.rect(px - 11 * s, top, 22 * s, base - top); g.moveTo(px - 14 * s, top); g.lineTo(px + 14 * s, top); g.lineTo(px + 10 * s, top - 6 * s); g.lineTo(px - 10 * s, top - 6 * s); g.closePath();
-      g.moveTo(px - 6 * s, dy + 5 * s); g.lineTo(px - 6 * s, dy - 14 * s); g.arc(px, dy - 14 * s, 6 * s, Math.PI, TAU2); g.lineTo(px + 6 * s, dy + 5 * s); g.closePath(); }
-    g.fill("evenodd"); g.fillRect(cx - E, dy, 2 * E, 3.6 * s);
-    g.strokeStyle = css(SKC); g.lineWidth = Math.max(1, 1.3 * s); const cy = 2 * (dy - 13 * s) - tp; g.beginPath(); g.moveTo(xl, tp); g.quadraticCurveTo(cx, cy, xr, tp);
-    for (const sg of [-1, 1]) { const x0 = cx + sg * 115 * s, x1 = cx + sg * E, y1 = dy - 2 * s, c1 = (tp + y1) / 2 + 14 * s; g.moveTo(x0, tp); g.quadraticCurveTo((x0 + x1) / 2, c1, x1, y1); }
-    g.stroke(); g.lineWidth = Math.max(.6, .8 * s); g.beginPath();
-    for (let x = xl + 9 * s; x < xr - 5 * s; x += 10 * s) { g.moveTo(x, qy(tp, cy, tp, (x - xl) / (xr - xl))); g.lineTo(x, dy); }
-    for (const sg of [-1, 1]) { const x0 = cx + sg * 115 * s, x1 = cx + sg * E, y1 = dy - 2 * s, c1 = (tp + y1) / 2 + 14 * s; for (let k = 1; k < 9; k++) { const t2 = k / 9; g.moveTo(x0 + (x1 - x0) * t2, qy(tp, c1, y1, t2)); g.lineTo(x0 + (x1 - x0) * t2, dy); } }
-    g.stroke();
-    if (NV > .02) { for (let x = -E + 6 * s; x <= E; x += 17 * s) lamp(cx + x, dy - 3 * s, dy + 6 * s); for (let x = xl + 20 * s; x < xr; x += 30 * s) lamp(x, qy(tp, cy, tp, (x - xl) / (xr - xl)), dy + 6 * s); } };
+  const bridge = (cxN, cxF, s) => { const dy = YR + 10 * s, base = dy + 14 * s, E = 150 * s, TW = 105 * s, N = SKC, Fc = mixC(N, HZ, .45), fx = cxF + 9 * s, fdy = dy - 3.2 * s, fs = s * .93, fT = 105 * fs, fE = 150 * fs;
+    const cab = (cx, d, k, lw, sw) => { const tp = d - 50 * k, c = d + 32 * k, TT = 105 * k, E2 = 150 * k, sc = (tp + d - 5 * k) / 2 + 7 * k; g.lineWidth = lw; g.beginPath(); g.moveTo(cx - TT, tp); g.quadraticCurveTo(cx, c, cx + TT, tp);
+      for (const sg of [-1, 1]) { g.moveTo(cx + sg * TT, tp); g.quadraticCurveTo(cx + sg * (TT + E2) / 2, sc, cx + sg * E2, d - 5 * k); } g.stroke(); g.lineWidth = sw; g.beginPath();
+      for (let x = -96; x <= 96; x += 8) g.moveTo(cx + x * k, qy(tp, c, tp, (x + 105) / 210)), g.lineTo(cx + x * k, d);
+      for (const sg of [-1, 1]) for (let x = 113; x < 148; x += 7.5) g.moveTo(cx + sg * x * k, qy(tp, sc, d - 5 * k, (x - 105) / 45)), g.lineTo(cx + sg * x * k, d); g.stroke(); };
+    // hátsó (távolabbi) lánc- és toronysík: világosabb, kicsit följebb és eltolva
+    g.strokeStyle = css(Fc, .9); g.fillStyle = css(Fc); cab(fx, fdy, fs, Math.max(.9, 1.15 * s), Math.max(.5, .6 * s));
+    for (const sg of [-1, 1]) fillSet(BR.tw, fx + sg * fT, fdy, fs, fs);
+    g.fillRect(fx - fE, fdy, 2 * fE, 2.6 * s);
+    // pályatest: a két sík között világosabb útfelület
+    g.fillStyle = css(mixC(N, HZ, .28)); g.beginPath(); g.moveTo(cxN - E, dy); g.lineTo(cxN + E, dy); g.lineTo(fx + fE, fdy + 2.6 * s); g.lineTo(fx - fE, fdy + 2.6 * s); g.closePath(); g.fill();
+    g.fillStyle = css(N); g.fillRect(cxN - E, dy, 2 * E, 3.8 * s); g.fillRect(cxN - E, dy - 1.1 * s, 2 * E, Math.max(.7, .8 * s));
+    // közeli sík
+    g.strokeStyle = css(N); cab(cxN, dy, s, Math.max(1.1, 1.45 * s), Math.max(.6, .7 * s));
+    for (const sg of [-1, 1]) { const tx = cxN + sg * TW; g.fillStyle = css(N); fillSet(BR.tw, tx, dy, s, s); g.fillStyle = css(mixC(N, [255, 248, 236], .22 - .14 * NV)); fillSet(BR.tl, tx, dy, s, s); g.fillStyle = css(mixC(N, [20, 20, 50], .25)); fillSet(BR.td, tx, dy, s, s); }
+    g.fillStyle = css(N); fillSet(BR.ab, cxN, dy, s, s); fillSet(BR.ln, cxN, dy, s, s); g.fillStyle = css(mixC(N, HZ, .22)); fillSet(BR.sR, cxN, dy, s, s); g.fillStyle = css(mixC(N, [20, 20, 50], .3)); fillSet(BR.pt, cxN, dy, s, s); g.fillStyle = css(mixC(N, [255, 246, 232], .26 - .16 * NV)); fillSet(BR.sL, cxN, dy, s, s);
+    { const q = g.createLinearGradient(0, base, 0, base + 22 * s); q.addColorStop(0, css(N, .26)); q.addColorStop(1, css(N, 0)); g.fillStyle = q; fillSet(BR.sR, cxN, base, s, -s * .6); fillSet(BR.sL, cxN, base, s, -s * .6); }
+    // lábazati hab és a pillérek tükörképe
+    g.fillStyle = css(RIPC, .45); for (const sg of [-1, 1]) { const tx = cxN + sg * TW; g.fillRect(tx - 14 * s, base + 1, 28 * s, Math.max(1, 1.1 * s)); }
+    g.fillStyle = css(N); for (const sg of [-1, 1]) { const tx = cxN + sg * TW; for (let j = 0; j < 7; j++) { const ww = (21 - j * 1.4) * s * (.82 + .18 * Math.sin(T * 1.6 + j * 2 + sg)); g.globalAlpha = .22 * (1 - j / 7); g.fillRect(tx - ww / 2 + Math.sin(T * 1.1 + j) * 1.5 * s, base + (2 + j * 3.2) * s, ww, 2.3 * s); } }
+    g.globalAlpha = .12; g.fillRect(cxN - E, base + 6 * s, 2 * E, 1.6 * s); g.globalAlpha = 1;
+    if (NV > .02) { for (let x = -E + 4 * s; x <= E; x += 14 * s) lamp(cxN + x, dy - 3 * s, dy + 6 * s); for (const sg of [-1, 1]) { lamp(cxN + sg * TW, dy - 7 * s, dy + 10 * s); lamp(cxN + sg * TW, dy - 52 * s, dy + 10 * s); } } };
+  const mistFoot = (x0, x1, yb, h) => { const q = g.createLinearGradient(0, yb - h, 0, yb); q.addColorStop(0, css(HZ, 0)); q.addColorStop(1, css(HZ, .38)); g.fillStyle = q; g.fillRect(x0, yb - h, x1 - x0, h + 2); };
+  const gellert = (x, yb, s) => { const c = mixC(SKC, HZ, .6); g.fillStyle = css(c); fillSet([BU.gel], x, yb + 4, s, s); g.fillStyle = css(mixC(c, [60, 60, 104], .1)); fillSet([BU.gb], x, yb + 4, s, s); mistFoot(x - 215 * s, x + 330 * s, yb, 45 * s);
+    if (NV > .02) { lamp(x + 6 * s, yb - 108 * s, YR); lamp(x + 22 * s, yb - 108 * s, YR); } };
+  const castleHill = (x, yb, s) => { const c = mixC(SKC, HZ, .3), b = mixC(c, [255, 250, 242], .24 * (1 - NV * .9)), r = mixC(c, [44, 42, 80], .16);
+    g.fillStyle = css(c); fillSet([BU.ch], x, yb + 4, s, s); g.fillStyle = css(b); fillSet([BU.cb], x, yb + 4, s, s); g.fillStyle = css(mixC(b, [255, 255, 255], .3 * (1 - NV))); fillSet([BU.cw], x, yb + 4, s, s); g.fillStyle = css(r); fillSet([BU.cr2], x, yb + 4, s, s); mistFoot(x - 225 * s, x + 285 * s, yb, 34 * s);
+    if (NV > .02) { for (const [lx2, ly2] of [[40, -72], [62, -72], [120, -72], [150, -72], [-70, -72], [-58, -72], [-128, -74], [-110, -74], [-26, -100]]) lamp(x + lx2 * s, yb + ly2 * s, YR); } };
+  const hillR = (set, x, yb, s, h, a) => { const q = g.createLinearGradient(0, yb, 0, yb + h); q.addColorStop(0, css(SKC, a)); q.addColorStop(1, css(SKC, 0)); g.fillStyle = q; fillSet(set, x, yb + 1, s, -s * .4); };
+  const pestRow = (yb, sc, x0, x1, ox, W2) => { const cw = 11 * sc, i0 = Math.max(Math.ceil(x0 / cw), Math.floor((ox - 30) / cw)), i1 = Math.min(Math.floor(x1 / cw), Math.ceil((ox + W2 + 30) / cw)); g.fillStyle = css(mixC(SKC, HZ, .3)); g.beginPath();
+    for (let i = i0; i <= i1; i++) { const wx = i * cw, h1 = Math.sin(i * 127.1) * 43758.5453, r = h1 - Math.floor(h1), ed = Math.min(1, (wx - x0) / (90 * sc), (x1 - wx) / (90 * sc)), h = (7 + r * 17) * sc * (.35 + .65 * ed), x = wx - ox;
+      g.rect(x, yb - h, cw + .6, h + 2); if (r > .55) { g.moveTo(x - .5, yb - h); g.lineTo(x + cw * .5, yb - h - (3 + r * 4) * sc); g.lineTo(x + cw + 1, yb - h); g.closePath(); } } g.fill(); };
+  const quay = (yb, sc, xa, xb, ox, W2) => { const a = Math.max(-8, xa - ox), b = Math.min(W2 + 8, xb - ox); if (b <= a) return; const qh = 3.6 * sc, dk2 = mixC(SKC, [30, 30, 64], .2);
+    g.fillStyle = css(mixC(SKC, [255, 246, 232], .28 - .18 * NV)); g.fillRect(a, yb - qh, b - a, qh + 1.2); g.fillStyle = css(dk2, .8); g.fillRect(a, yb - .4, b - a, 1.6);
+    const sp = 44 * sc; g.fillStyle = css(dk2); g.beginPath(); for (let k = Math.ceil(Math.max(xa, ox - 10) / sp); k * sp <= Math.min(xb, ox + W2 + 10); k++) { const x = k * sp - ox; g.rect(x - .5 * sc, yb - qh - 6 * sc, Math.max(.8, sc), 6 * sc); circ(x, yb - qh - 7 * sc, 1.5 * sc); if (NV > .02) lamp(x, yb - qh - 7 * sc, YR); } g.fill(); };
   const castle = (x, y, s) => { const body = tn(mixC([236, 230, 224], SKC, .25)); g.fillStyle = css(body); g.beginPath(); g.rect(x - 40 * s, y - 9 * s, 80 * s, 10 * s);
     for (const [dx, h] of [[-36, 17], [-18, 14], [0, 24], [18, 14], [36, 17]]) { g.moveTo(x + (dx - 5) * s, y - 8 * s); g.lineTo(x + dx * s, y - (8 + h) * s); g.lineTo(x + (dx + 5) * s, y - 8 * s); g.closePath(); }
     g.rect(x + 58 * s, y - 40 * s, 10 * s, 41 * s); g.moveTo(x + 56 * s, y - 40 * s); g.lineTo(x + 63 * s, y - 70 * s); g.lineTo(x + 70 * s, y - 40 * s); g.closePath(); g.rect(x + 46 * s, y - 20 * s, 12 * s, 21 * s); g.moveTo(x + 44 * s, y - 20 * s); g.lineTo(x + 52 * s, y - 33 * s); g.lineTo(x + 60 * s, y - 20 * s); g.closePath(); g.fill(); };
@@ -1263,14 +1335,19 @@ const Sky = (() => {
         g.fillStyle = css(tn([88, 90, 102])); g.beginPath(); g.ellipse(x, y, 3.4, 1.7, -.2, 0, TAU2); g.fill(); } }
     rips = rips.filter(r => T - r.t0 < 1.8); g.lineWidth = 1.1; for (const r of rips) { const a = (T - r.t0) / 1.8, rx = (4 + a * 30) * (.6 + u * .4); g.strokeStyle = css(col, .6 * (1 - a)); g.beginPath(); g.ellipse(r.x, r.y, rx, rx * .3, 0, 0, TAU2); g.stroke(); if (a > .18) { g.strokeStyle = css(col, .4 * (1 - a)); g.beginPath(); g.ellipse(r.x, r.y, rx * .55, rx * .165, 0, 0, TAU2); g.stroke(); } } };
   function scene(bv, W2) { g.globalAlpha = 1; const yb = YR + 1, vs = nar ? .8 : u, ks = Math.max(1, 1.3 * u), cx = (w) => (w + 60) * u * hc - lx(1), vx = TRV * 1.25 + (nar ? -W2 * .78 + 52 : W2 * .01) - lx(1), kx0 = vx + 228 * vs, cs = nar ? .8 : 1, ps = nar ? .72 : 1.15 * u, pgx = TRV * 1.25 + (nar ? .5 * W2 + 190 : .67 * W2) - lx(1);
-    const dk = !nar && W2 >= 900, wX = (nar ? cx(110) : W2 * .055 - lx(1)), bX = (nar ? cx(450) : W2 * (dk ? .6 : .42) - lx(1)), pX = (nar ? W2 * .8 : W2 * (dk ? .47 : .21)) - lx(1);
-    const DK = !nar && W2 >= 900, bg = DK ? 1.3 : 1, sk0 = SKC, farC = DK ? mixC(SKC, [128, 124, 160], .42 * DAWN) : SKC, nearC = DK ? mixC(SKC, [100, 100, 136], .6 * DAWN) : SKC;
-    SKC = farC; if (wX > -90 * bg && wX < W2 + 90 * bg) wheel(wX, yb, u * (nar ? .66 : .85) * bg); if (pX > -240 * bg && pX < W2 + 240 * bg) parl(pX, yb, u * (nar ? .62 : .72) * bg); SKC = sk0;
+    const DK = !nar && W2 >= 900, bg = DK ? 1.3 : 1, sk0 = SKC, farC = mixC(SKC, [128, 124, 160], (DK ? .42 : .3) * DAWN), nearC = mixC(SKC, [100, 100, 136], (DK ? .6 : .45) * DAWN);
+    const wX = (nar ? cx(110) : W2 * .055 - lx(1)), pS = u * (nar ? .62 : .78) * bg, pX = W2 * (nar ? .8 : DK ? .355 : .22) - lx(1), bS = u * (nar ? .95 : .7) * bg, bX0 = W2 * (nar ? .26 : DK ? .565 : .5), bXn = bX0 - lx(1.16), bXf = bX0 - lx(1.07);
+    const hs = u * (nar ? .55 : .85), gX = W2 * (nar ? .93 : .165) - lx(.62), cX = W2 * (nar ? .42 : .66) - lx(.72), gS = hs * .82, o92 = lx(.92), o104 = lx(1.04);
+    SKC = farC; if (gX > -230 * gS && gX < W2 + 340 * gS) gellert(gX, yb, gS); if (cX > -240 * hs && cX < W2 + 300 * hs) castleHill(cX, yb, hs);
+    pestRow(yb, u * (nar ? .6 : .9), -120, bX0 - 70 * bS, o92, W2);
+    if (wX > -90 * bg && wX < W2 + 90 * bg) wheel(wX, yb, u * (nar ? .66 : .85) * bg); if (pX > -160 * pS && pX < W2 + 160 * pS) parl(pX, yb, pS); SKC = sk0;
+    quay(yb, u * (nar ? .8 : 1) * bg * .8, -240, bX0 + 180 * bS, o104, W2);
     { const pcx = (nar ? .65 * TRV : .8 * TRV - 10) - lx(1); if (pcx > -420 && pcx < W2 + 420) park(pcx, nar ? 1.1 : Math.max(.8, u) * 1.4); }
     if (vx < W2 + 20) { village(vx, yb, vs); kiosk(kx0, yb - 1, ks); }
     if (pgx > -330 * ps && pgx < W2 + 400 * ps) pergola(pgx, yb, ps);
     river(YR, RH, W2); { const Ws = W2 * (nar ? .5 : .36), ph = REDUCED ? .5 : (((T * (nar ? 9 : 11) / Ws) % 1) + 1) % 1, bx = (nar ? .35 : .2) * W2 + .56 * TRV - lx(1.12) + (ph - .5) * Ws; if (bx > -140 && bx < W2 + 140) boat(bx, YR + RH * (nar ? .84 : .3), nar ? 56 : 96 * Math.max(.8, u), sm(cl(ph / .14)) * sm(cl((1 - ph) / .14))); } refl(sunRX, sunRC, sunRA * .65, 8 * u, YR, RH); refl(W2 * .17, [225, 232, 255], moonRA * .5, 6 * u, YR, RH);
-    SKC = nearC; if (bX > -300 * bg && bX < W2 + 300 * bg) bridge(bX, u * (nar ? .58 : .74) * bg); SKC = sk0; flush(YR, RH); if (vx < W2) skip(kx0 + 40 * ks, YR, RH); g.globalAlpha = 1; }
+    SKC = farC; if (pX > -160 * pS && pX < W2 + 160 * pS) parlR(pX, yb, pS); if (cX > -240 * hs && cX < W2 + 300 * hs) hillR([BU.ch], cX, yb, hs, 40 * hs, .14); if (gX > -230 * gS && gX < W2 + 340 * gS) hillR([BU.gel], gX, yb, gS, 40 * gS, .1);
+    SKC = nearC; if (bXn > -460 * bS && bXn < W2 + 460 * bS) bridge(bXn, bXf, bS); SKC = sk0; flush(YR, RH); if (vx < W2) skip(kx0 + 40 * ks, YR, RH); g.globalAlpha = 1; }
   const GL = K("#fcfaf5", "#fff0e2", "#fbeaf0"); let glassKey = "";
   let shown = false, sunRX = 0, sunRA = 0, sunRC = [255, 240, 200], moonRA = 0;
   let veilKey = '', castKey = -1, castEl = null;
@@ -1282,7 +1359,7 @@ const Sky = (() => {
     { const gc = mixK(GL, Math.min(tau, 1.999)), gk = (gc[0] | 0) + "," + (gc[1] | 0) + "," + (gc[2] | 0); if (gk !== glassKey) { glassKey = gk; document.documentElement.style.setProperty("--glass", `rgba(${gk},.74)`); } }
     { const dt = Math.min(.1, Math.max(.001, t - lastT)); DTt = dt; if ((frameN++ % 3) === 0) gatherTxt(); lastT = t; const tg = camTarget(sy); camX = (first || REDUCED) ? tg : camX + (tg - camX) * (1 - Math.exp(-dt * 8)); { const vt = 0; pcX = camX; VY += (vt - VY) * (1 - Math.exp(-dt * 5)); if (Math.abs(VY) < .02 && vt === 0) VY = 0; } const pe = 1 - Math.exp(-dt * 3.6), on = FINE && !REDUCED; PMX += ((on ? px / W : .5) - PMX) * pe; PMY += ((on ? py / H : .5) - PMY) * pe; SPR = Math.min(1, sy / MAXS); }
     T = t; TAU = tau; DAWN = dawn; NV = cl((tau - 1.2) / 1); SKC = mixC(mixK(C.sk, tau), nar ? [206, 209, 225] : DW.sk, dawn); { const i = Math.min(2, Math.floor(tau)); TKV = Math.max(lerp(TK[i], TK[i + 1], cl(tau - i)), dawn * .32); }
-    YR = H * (nar ? .875 : .85); window.WATERY = YR + ly(1); RH = H * .935 - YR; SKC = mixC(SKC, hz, .12); TRC = mixC(mixK(C.tr, tau), DW.tr, dawn); RIPC = mixK(C.rp, tau);
+    YR = H * (nar ? .875 : .85); window.WATERY = YR + ly(1); RH = H * .935 - YR; SKC = mixC(SKC, hz, .12); HZ = hz; TRC = mixC(mixK(C.tr, tau), DW.tr, dawn); RIPC = mixK(C.rp, tau);
     { const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, css(mixC(mixK(C.top, tau), DW.top, dawn))); q.addColorStop(.36, css(mixC(mixK(C.up, tau), DW.up, dawn))); q.addColorStop(.64, css(mixC(mixK(C.lo, tau), DW.lo, dawn))); q.addColorStop(.8, css(hz)); q.addColorStop(1, css(hz)); g.fillStyle = q; g.fillRect(0, 0, W, H); }
     // csillagok, tejút, hullócsillagok
     const sv = cl((tau - 1.85) / .9);
@@ -1337,7 +1414,7 @@ const Sky = (() => {
           for (let n = n0; n <= n1; n++) { const h1 = Math.sin(n * 127.1 + i * 31.7) * 43758.5453, r1 = h1 - Math.floor(h1); if (r1 < .42) continue; const wx = n * sp2 + r1 * sp2 * .8, x = wx - off, y = ridge(i, wx) + 3, hh = (9 + r1 * 16) * (.5 + d * .9), ww = hh * .32;
             g.moveTo(x - ww, y); g.lineTo(x, y - hh); g.lineTo(x + ww, y); } g.fill(); }
         g.globalAlpha = 1;
-        if (i === 0 && !nar) { const bw = W * .84, cs = .9 * u; castle(bw - off, ridge(0, bw) + 3, cs); }
+        
         g.restore(); }
       g.globalAlpha = 1; }
     // pillangók: késő délelőtt a dombok felett lebegnek
@@ -1700,9 +1777,9 @@ function openEnvelope() {
     stage.append(fly); card.style.visibility = "hidden";
     const dy = innerHeight / 2 - (r.top + r.height / 2), sc = Math.min(1.25, (innerWidth * .9) / r.width);
     $(".env-stage").animate([{ transform: "none", opacity: 1 }, { transform: "translateY(70vh) rotateX(50deg) rotateZ(-8deg)", opacity: 0 }], { duration: 1100, easing: "cubic-bezier(.5,0,.9,.5)", ...F });
-    fly.animate([{ transform: "translateY(0) rotateY(0deg) scale(1)" }, { transform: `translateY(${dy * .6}px) translateZ(120px) rotateY(180deg) scale(${(1 + sc) / 2})`, offset: .5 }, { transform: `translateY(${dy}px) rotateY(360deg) scale(${sc})` }], { duration: 1500, easing: "cubic-bezier(.4,0,.2,1)", ...F });
+    fly.animate([{ transform: "translateY(0) rotateY(0deg) scale(1)" }, { transform: `translateY(${dy * .6}px) translateZ(120px) rotateY(-9deg) scale(${(1 + sc) / 2})`, offset: .5 }, { transform: `translateY(${dy}px) rotateY(0deg) scale(${sc})` }], { duration: 1500, easing: "cubic-bezier(.4,0,.2,1)", ...F });
     setTimeout(() => {
-      fly.animate([{ transform: `translateY(${dy}px) rotateY(360deg) scale(${sc})`, opacity: 1 }, { transform: `translateY(${dy}px) rotateY(360deg) scale(${sc * 9})`, opacity: 1, offset: .8 }, { transform: `translateY(${dy}px) rotateY(360deg) scale(${sc * 11})`, opacity: 0 }], { duration: 1100, easing: "cubic-bezier(.6,0,.9,.4)", ...F });
+      fly.animate([{ transform: `translateY(${dy}px) rotateY(0deg) scale(${sc})`, opacity: 1 }, { transform: `translateY(${dy}px) rotateY(0deg) scale(${sc * 9})`, opacity: 1, offset: .8 }, { transform: `translateY(${dy}px) rotateY(0deg) scale(${sc * 11})`, opacity: 0 }], { duration: 1100, easing: "cubic-bezier(.6,0,.9,.4)", ...F });
       fly.querySelectorAll(".c-in").forEach(c => c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, ...F }));
       setTimeout(() => { openPage(false); setTimeout(() => { fly.remove(); card.style.visibility = ""; $(".env-stage").getAnimations().forEach(a => a.cancel()); }, 950); }, 700);
     }, 2350);
