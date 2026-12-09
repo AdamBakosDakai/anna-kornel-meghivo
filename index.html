@@ -6,22 +6,12 @@
 <title>Anna & Kornél · Meghívó</title>
 <meta name="description" content="Anna és Kornél esküvője – 2027. szeptember, Csillagfény Bár.">
 <meta name="theme-color" content="#f5efe4">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
-<link rel="preload" as="image" href="kornel-anna.jpg">
-<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script defer src="js/config.js"></script>
-<script defer src="js/util.js"></script>
-<script defer src="js/content.js"></script>
-<script defer src="js/music.js"></script>
-<script defer src="js/page.js"></script>
-<script defer src="js/sky.js"></script>
-<script defer src="js/cast.js"></script>
-<script defer src="js/intro.js"></script>
-<script defer src="js/form.js"></script>
-<script defer src="js/main.js"></script>
+<link rel="preload" as="font" type="font/woff2" href="fonts/pinyon-script-normal-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/bodoni-moda-normal-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/jost-normal-latin.woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" href="kornel-anna.webp" imagesrcset="kornel-anna-800.webp 800w, kornel-anna.webp 1500w" imagesizes="(max-width:700px) 80vw, 45vw">
+<link rel="stylesheet" href="css/site.min.css?v=a678ced9df">
+<script defer src="js/site.min.js?v=634e4c0afa"></script>
 </head>
 <body>
 <canvas id="petals" aria-hidden="true"></canvas>
@@ -79,7 +69,7 @@
       <div class="arch-scene">
         <div class="arch" id="arch">
           <div class="arch-line b"></div><div class="arch-line"></div>
-          <div class="arch-img"><img src="kornel-anna.jpg" alt="Anna és Kornél összebújva nevet"></div>
+          <div class="arch-img"><picture><source type="image/webp" srcset="kornel-anna-800.webp 800w, kornel-anna.webp 1500w" sizes="(max-width:700px) 80vw, 45vw"><img src="kornel-anna.jpg" width="1500" height="1008" alt="Anna és Kornél összebújva nevet"></picture></div>
           <div class="crest" id="crest"></div>
           <div class="arch-tag"><b id="tag-year"></b><small id="tag-month"></small></div>
         </div>
@@ -94,7 +84,7 @@
       <p class="eyebrow rise" data-p>Meghívó</p>
       <h2 class="tilt-up" data-p>Egy nap, amit <em>veled</em><br>szeretnénk ünnepelni</h2>
       <p class="lead tilt-up" data-p>Anna és Kornél <span id="s-date"></span> kimondja az igent. Gyere el, koccints velünk, és táncolj hajnalig.</p>
-      <figure class="ph" data-p id="ph"><img src="kornel-anna.jpg" alt="Anna és Kornél közös fotója" loading="lazy"></figure>
+      <figure class="ph" data-p id="ph"><picture><source type="image/webp" srcset="kornel-anna-800.webp 800w, kornel-anna.webp 1500w" sizes="(max-width:700px) 80vw, 45vw"><img src="kornel-anna.jpg" width="1500" height="1008" alt="Anna és Kornél közös fotója" loading="lazy"></picture></figure>
     </div>
   </section>
 
