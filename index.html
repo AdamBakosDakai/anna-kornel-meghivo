@@ -10,8 +10,8 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/bodoni-moda-normal-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/jost-normal-latin.woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" href="kornel-anna.webp" imagesrcset="kornel-anna-800.webp 800w, kornel-anna.webp 1500w" imagesizes="(max-width:700px) 80vw, 45vw">
-<link rel="stylesheet" href="css/site.min.css?v=54e7d87b8b">
-<script defer src="js/site.min.js?v=5d4eca5be5"></script>
+<link rel="stylesheet" href="css/site.min.css?v=ee3eac7a11">
+<script defer src="js/site.min.js?v=6e4c6e437d"></script>
 </head>
 <body>
 <canvas id="petals" aria-hidden="true"></canvas>
@@ -44,6 +44,13 @@
 </div>
 
 <canvas class="sky" id="sky" aria-hidden="true"></canvas><canvas class="fg" id="fg" aria-hidden="true"></canvas>
+<div id="wedding-guests" aria-hidden="true">
+  <svg viewBox="0 0 680 136" preserveAspectRatio="none"><use href="#guest-shore"/></svg>
+  <div class="guest-stage">
+    <i class="guest-orsi"></i><i class="guest-balazs"></i><i class="guest-pair"></i>
+    <div class="guest-walk"></div><div class="guest-flight"></div>
+  </div>
+</div>
 <div class="cast" aria-hidden="true"><div class="cast-ring" id="k-ring"><svg viewBox="0 0 40 26"><path d="M3 12Q3 5 10 5H30Q37 5 37 12V18Q37 24 30 24H10Q3 24 3 18Z" fill="#fbf3e4" stroke="#d5c8b2"/><path d="M3 14Q20 19 37 14" fill="none" stroke="#e6d9c2"/><path d="M3 8l-2 5M37 8l2 5" stroke="#c9a460" stroke-width="1.4" stroke-linecap="round"/><circle cx="16.5" cy="9" r="5" fill="none" stroke="#c9a460" stroke-width="2"/><circle cx="23.5" cy="9" r="5" fill="none" stroke="#e3c27c" stroke-width="2"/><circle cx="23.5" cy="3.6" r="1.5" fill="#fff"/></svg></div>
 <div class="toss" id="k-toss"><svg viewBox="0 0 60 72"><path d="M27 44L22 70M33 44L38 70M30 44V71" stroke="#6d8463" stroke-width="3" stroke-linecap="round"/><path d="M21 50Q30 56 39 50L37 56Q30 60 23 56Z" fill="#f3d3cc" stroke="#d9a39f" stroke-width=".8"/><g fill="#8fa283"><ellipse cx="9" cy="30" rx="9" ry="4.5" transform="rotate(-30 9 30)"/><ellipse cx="51" cy="30" rx="9" ry="4.5" transform="rotate(30 51 30)"/><ellipse cx="30" cy="8" rx="5" ry="8"/><ellipse cx="14" cy="42" rx="8" ry="4" transform="rotate(25 14 42)"/><ellipse cx="46" cy="42" rx="8" ry="4" transform="rotate(-25 46 42)"/></g><g stroke="#d9a39f" stroke-width=".8"><circle cx="30" cy="26" r="12" fill="#f3c9c6"/><circle cx="17" cy="33" r="9" fill="#fbf3e4"/><circle cx="43" cy="33" r="9" fill="#fbf3e4"/><circle cx="22" cy="18" r="8" fill="#efb6b4"/><circle cx="39" cy="18" r="8" fill="#f6dcd0"/><circle cx="30" cy="38" r="8" fill="#efb6b4"/></g><g fill="none" stroke="#c98d8d" stroke-width="1" stroke-linecap="round"><path d="M26 26q4-5 8 0q-4 5-6 0"/><path d="M19 18q3-3 6 0"/><path d="M36 18q3-3 6 0"/><path d="M27 38q3-3 6 0"/></g><g fill="#c9a460"><circle cx="17" cy="33" r="2"/><circle cx="43" cy="33" r="2"/></g></svg></div>
 <div class="treat fish" id="k-fish"><svg viewBox="0 0 46 24"><path d="M34 12L45 3Q42 12 45 21Z" fill="#7fa3b8" stroke="#55788c" stroke-width=".8" stroke-linejoin="round"/><path d="M2 12Q10 1 24 3Q34 5 37 12Q34 19 24 21Q10 23 2 12Z" fill="#a9c6d6" stroke="#55788c" stroke-width=".9"/><path d="M6 14Q16 21 30 18Q20 22 10 18Z" fill="#e9f1f4"/><path d="M19 4Q23 -1 28 4Z" fill="#7fa3b8" stroke="#55788c" stroke-width=".7"/><path d="M13 5.5Q16 12 13 18.5" fill="none" stroke="#55788c" stroke-width=".8"/><circle cx="8.5" cy="10" r="2" fill="#fff"/><circle cx="8.2" cy="10" r="1" fill="#1f1c1a"/><g fill="none" stroke="#7fa3b8" stroke-width=".7"><path d="M19 9q2 3 0 6M24 9q2 3 0 6M29 10q1.5 2 0 4"/></g></svg></div>
@@ -169,34 +176,109 @@
 
   <section id="rsvp">
     <div class="wrap">
-      <div class="center" style="margin-bottom:clamp(26px,5vh,48px)">
-        <svg class="orn rise" data-p viewBox="0 0 150 22" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 14h52M98 14h52"/><path d="M63 14a12 12 0 0 1 24 0"/><path d="M60 18q3-2.5 6 0t6 0t6 0t6 0t6 0t6 0"/></svg>
-      <p class="eyebrow rise" data-p>Visszajelzés</p>
+      <div class="center">
+        <p class="eyebrow rise" data-p>Visszajelzés</p>
         <h2 class="tilt-up" data-p>Ott <em>leszel?</em></h2>
         <p class="lead rise" data-p id="rsvp-lead"></p>
       </div>
       <div class="flipper">
         <div class="sheet tilt-up ornate" data-p id="sheet">
+          <svg class="reply-lake" aria-hidden="true" focusable="false" viewBox="0 0 680 136" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="lake-sky" x2="0" y2="1">
+                <stop stop-color="#b2b6cb"/><stop offset=".48" stop-color="#ecc8bd"/><stop offset="1" stop-color="#ffdfad"/>
+              </linearGradient>
+              <linearGradient id="lake-water" x2="0" y2="1">
+                <stop stop-color="#eeb79f"/><stop offset=".48" stop-color="#dfc5bc"/><stop offset="1" stop-color="#fffaf0"/>
+              </linearGradient>
+              <radialGradient id="lake-light"><stop stop-color="#fff5c3"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></radialGradient>
+              <path id="lake-star" d="M0-6Q.5-.5 4 0Q.5.5 0 6Q-.5.5-4 0Q-.5-.5 0-6" fill="#fffadc"/>
+              <path id="lake-pine" d="M0 0L-3 12L-1 11L-6 22L-3 21L-9 33L-5 32L-11 45H11L5 32L9 33L3 21L6 22L1 11L3 12Z"/>
+              <g id="lake-shore">
+                <path d="M0 26Q42 18 105 53T244 77L254 82H0Z" fill="#736a80" opacity=".49"/>
+                <g fill="#4a6465">
+                  <path d="M0 25Q62 37 98 57Q147 73 222 80L214 84H0Z"/>
+                  <use href="#lake-pine" transform="translate(68 13) scale(1.25)"/><use href="#lake-pine" x="85" y="21"/>
+                  <use href="#lake-pine" x="57" y="14"/><use href="#lake-pine" x="128" y="29"/>
+                  <use href="#lake-pine" transform="translate(139 42) scale(.8)"/><use href="#lake-pine" transform="translate(118 49) scale(.6)"/>
+                  <use href="#lake-pine" transform="translate(175 56) scale(.54)"/><use href="#lake-pine" transform="translate(184 49) scale(.72)"/>
+                </g>
+                <g fill="#253f41">
+                  <path d="M0 39Q75 62 110 75T210 85Q104 95 0 90Z"/>
+                  <use href="#lake-pine" transform="translate(28 0) scale(1.65)"/><use href="#lake-pine" x="45" y="20"/>
+                  <use href="#lake-pine" x="103" y="38"/><use href="#lake-pine" transform="translate(93 46) scale(.75)"/>
+                  <use href="#lake-pine" transform="translate(151 57) scale(.55)"/>
+                </g>
+                <path d="M-25 0Q28 43 68 13Q123 60 184 49" stroke="#76634f" stroke-width=".8" fill="none"/>
+                <path d="M-25 0Q28 43 68 13Q123 60 184 49" stroke="#ffedac" stroke-width="3.5" stroke-dasharray=".1 16" stroke-linecap="round" fill="none"/>
+              </g>
+              <g id="lake-swan">
+                <path d="M253 76Q270 79 284 76Q299 73 312 80C309 66 302 38 322 38Q333 37 335 48L330 50C321 43 314 49 319 62C327 77 342 83 331 95Q316 107 278 99Q263 94 253 76Z" fill="#fffdf3" stroke="#ae8272" stroke-width="1.2"/>
+                <path d="M330 44Q335 45 336 50L331 51Q328 50 330 44Z" fill="#3e3940"/>
+                <path d="M335 48L340 56L331 51Z" fill="#c77a46"/>
+                <circle cx="328" cy="44" r="1.45" fill="#292739"/>
+                <path d="M317 85Q300 68 280 72L260 68Q267 80 275 81L268 80Q275 88 284 89L278 89Q295 99 316 91" fill="#fffae9" stroke="#d7ae91" stroke-linejoin="round"/>
+                <path d="M276 76Q290 78 300 84M284 84Q297 89 307 88" stroke="#e5c4a4" stroke-linecap="round" fill="none"/>
+              </g>
+              <g id="lake-grass" fill="#476455">
+                <path d="M0 136Q5 104 25 86L15 124Q27 102 52 100L23 131Q55 111 79 119L30 136ZM48 136Q87 102 123 109Q91 115 73 136Z"/>
+                <path d="M33 136Q49 95 86 82M47 135Q84 89 144 99M90 136Q111 114 166 112" fill="none" stroke="#617868" stroke-width="1.8"/>
+                <path d="M56 104Q52 89 67 82Q69 95 56 104M70 92Q77 79 94 82Q83 92 70 92M61 99Q83 85 91 99Q79 105 61 99M92 106Q104 92 125 104Q112 111 92 106M128 118Q132 102 153 109Q144 117 128 118Z" fill="#879474"/>
+                <g fill="#ffedcb" stroke="#c28e56" stroke-width=".8">
+                  <circle cx="40" cy="104" r="4"/><circle cx="33" cy="109" r="3"/><circle cx="47" cy="109" r="3"/>
+                  <circle cx="95" cy="101" r="3"/><circle cx="144" cy="98" r="3"/><circle cx="161" cy="112" r="2.5"/>
+                </g>
+              </g>
+            </defs>
+            <g id="guest-shore">
+            <path fill="url(#lake-sky)" d="M0 0H680V88H0Z"/>
+            <ellipse cx="340" cy="60" rx="171" ry="99" fill="url(#lake-light)"/>
+            <circle cx="340" cy="59" r="40" fill="#fff4cc"/>
+            <path d="M0 63Q107 10 227 57T432 60T680 36V87H0Z" fill="#c09094" opacity=".5"/>
+            <path d="M0 48Q103 40 245 72T461 66T680 45V85H0Z" fill="#807888" opacity=".67"/>
+            <path fill="url(#lake-water)" d="M0 80H680V136H0Z"/>
+            <path d="M261 85H419M289 92H390M311 105H369M326 119H357M337 126H344" fill="none" stroke="#fff4be" stroke-width="3" stroke-linecap="round"/>
+            <use href="#lake-shore"/><use href="#lake-shore" transform="translate(680 0) scale(-1 1)"/>
+            <use href="#lake-star" x="226" y="28"/><use href="#lake-star" x="262" y="49"/>
+            <use href="#lake-star" x="416" y="16"/><use href="#lake-star" x="438" y="40"/>
+            <use href="#lake-star" x="285" y="15"/><use href="#lake-star" x="391" y="38"/>
+            <path d="M139 94H231M448 94H516M258 104H337M343 104H422M284 111H320M361 111H401M188 106H211M450 115H482" stroke="#bd8f81" stroke-width="1.5" opacity=".7" stroke-linecap="round"/>
+            <path d="M206 90H254M234 99H268M405 99H438M428 89H488M290 108H389M317 115H362" fill="none" stroke="#fffbe9" stroke-width="2.1" stroke-linecap="round"/>
+            </g>
+            <use href="#lake-swan"/><use href="#lake-swan" transform="translate(680 0) scale(-1 1)"/>
+            <use href="#lake-grass"/><use href="#lake-grass" transform="translate(680 0) scale(-1 1)"/>
+          </svg>
           <div id="formwrap">
             <form id="form" novalidate>
-              <div id="progress" tabindex="-1" aria-live="polite"></div>
-              <fieldset>
+              <div id="progress" tabindex="-1" aria-live="polite" aria-atomic="true">
+                <span class="step-label"></span>
+                <ol class="step-track" aria-hidden="true">
+                  <li><b>1</b>Részvétel</li>
+                  <li><b>2</b>Vacsora</li>
+                  <li><b>3</b><span>Érkezés</span></li>
+                </ol>
+              </div>
+              <fieldset class="identity">
                 <legend>Adataid</legend>
-                <div class="field"><label for="i-name">Név</label><input type="text" id="i-name" name="name" autocomplete="name" placeholder="Teljes neved" required></div>
-                <div class="field"><label for="i-email">E-mail</label><input type="email" id="i-email" name="email" autocomplete="email" placeholder="nev@pelda.hu" required></div>
-                <div class="field"><span class="lbl" id="att-l">Eljössz?</span>
+                <div class="field"><label for="i-name">Neved</label><input type="text" id="i-name" name="name" autocomplete="name" placeholder="Teljes neved" required></div>
+                <div class="field"><label for="i-email">E-mail-címed</label><input type="email" id="i-email" name="email" autocomplete="email" placeholder="nev@pelda.hu" required></div>
+                <div class="field attendance"><span class="lbl" id="att-l">Eljössz?</span>
                   <div class="chips" role="radiogroup" aria-labelledby="att-l">
                     <label class="chip"><input type="radio" name="attending" value="yes" checked><span>Igen, ott leszek</span></label>
-                    <label class="chip"><input type="radio" name="attending" value="no"><span>Sajnos nem tudok</span></label>
+                    <label class="chip"><input type="radio" name="attending" value="no"><span>Sajnos nem</span></label>
                   </div></div>
               </fieldset>
-              <div id="yes-only" style="display:grid;gap:1.7rem">
+              <div id="yes-only">
                 <fieldset data-step="2">
                   <legend>Kísérő</legend>
-                  <div class="field"><label for="i-plus">Kísérőd neve</label><input type="text" id="i-plus" name="plusOne" placeholder="Hagyd üresen, ha egyedül jössz"></div>
+                  <div class="field">
+                    <label for="i-plus">Kísérőd neve</label>
+                    <input type="text" id="i-plus" name="plusOne" placeholder="Hagyd üresen, ha egyedül jössz">
+                    <div id="dance-status" role="status" aria-atomic="true"></div>
+                  </div>
                 </fieldset>
                 <fieldset data-step="2">
-                  <legend>Étel és allergiák</legend>
+                  <legend>A te vacsorád</legend>
                   <div class="field"><span class="lbl" id="menu-l">Főétel</span>
                     <div class="chips" role="radiogroup" aria-labelledby="menu-l">
                       <label class="chip"><input type="radio" name="menu" value="Hús" checked><span>Hús</span></label>
@@ -208,7 +290,7 @@
                   <div class="field"><label for="i-diet">Egyéb, amit a konyhának tudnia kell</label><textarea id="i-diet" name="dietNotes" placeholder="pl. zellerallergia"></textarea></div>
                 </fieldset>
                 <fieldset data-step="2" id="guest-food" hidden>
-                  <legend>A kísérőd étele és allergiái</legend>
+                  <legend>A kísérőd vacsorája</legend>
                   <div class="field"><span class="lbl" id="guestMenu-l">Főétel</span>
                     <div class="chips" role="radiogroup" aria-labelledby="guestMenu-l">
                       <label class="chip"><input type="radio" name="guestMenu" value="Hús" checked><span>Hús</span></label>
